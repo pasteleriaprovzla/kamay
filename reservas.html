@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#080706">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reservas">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Reservas Online</title>
+<link rel="preload" as="image" href="/fondo2.png">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -17,802 +18,1870 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://lzeulzoztkpljvqjdxak.supabase.co" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+/* ---------------------------------------------------------------
+   KAMAY · Barber booking
+   Design system: espresso, brass, oxblood, ivory appointment slip
+   --------------------------------------------------------------- */
+
+:root{
+  --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --font-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
 :root[data-theme="dark"]{
-  --bg:#060606; --surface:rgba(16,16,18,.88); --surface-2:rgba(26,26,30,.92); --surface-hover:#252529;
-  --text:#f5f0e8; --text-muted:#a39b8c;
-  --accent:#c9a961; --accent-contrast:#0a0a0a;
-  --accent-soft:rgba(201,169,97,.16); --accent-glow:rgba(201,169,97,.32);
-  --border:rgba(255,255,255,.11); --success:#2ecc71; --danger:#e74c3c;
-  --bg-overlay:radial-gradient(ellipse at 50% 15%, var(--accent-soft), transparent 55%), linear-gradient(180deg, rgba(6,6,6,.68) 0%, rgba(6,6,6,.86) 100%);
-  --shadow:0 12px 34px rgba(0,0,0,.52);
+  --bg:#080706;
+  --bg-2:#0d0b09;
+  --panel-top:rgba(21,18,14,.94);
+  --panel-bottom:rgba(11,9,7,.97);
+  --panel-solid:#100e0b;
+  --surface:rgba(255,255,255,.035);
+  --surface-2:rgba(255,255,255,.06);
+  --surface-hover:rgba(255,255,255,.09);
+  --text:#f3ecdf;
+  --text-muted:#b7ab9a;
+  --text-dim:#877c6e;
+  --accent:#cba76a;
+  --accent-contrast:#1a1207;
+  --accent-soft:rgba(203,167,106,.13);
+  --accent-glow:rgba(203,167,106,.26);
+  --accent-line:color-mix(in srgb, var(--accent) 30%, transparent);
+  --accent-line-strong:color-mix(in srgb, var(--accent) 55%, transparent);
+  --line:rgba(243,236,223,.12);
+  --line-strong:rgba(243,236,223,.22);
+  --oxblood:#a44b40;
+  --success:#82bf98;
+  --danger:#e08476;
+  --warn:#d7a64b;
+  --paper:#f2e8d6;
+  --paper-2:#e8dcc8;
+  --paper-ink:#1d1711;
+  --paper-muted:#746656;
+  --hole:#0e0c09;
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+  --shadow-soft:0 14px 34px rgba(0,0,0,.32);
+  --bg-overlay:
+    radial-gradient(72% 52% at 20% 9%, rgba(203,167,106,.12), transparent 64%),
+    linear-gradient(180deg, rgba(8,7,6,.66) 0%, rgba(8,7,6,.86) 48%, rgba(8,7,6,.97) 100%);
 }
 :root[data-theme="light"]{
-  --bg:#faf7f2; --surface:rgba(255,255,255,.90); --surface-2:rgba(241,236,228,.92); --surface-hover:#e8e1d5;
-  --text:#171717; --text-muted:#6c665d;
-  --accent:#9a7116; --accent-contrast:#ffffff;
-  --accent-soft:rgba(154,113,22,.12); --accent-glow:rgba(154,113,22,.24);
-  --border:rgba(0,0,0,.10); --success:#229954; --danger:#c0392b;
-  --bg-overlay:linear-gradient(180deg, rgba(250,247,242,.84) 0%, rgba(250,247,242,.93) 100%);
-  --shadow:0 10px 28px rgba(0,0,0,.09);
+  --bg:#f2ece2;
+  --bg-2:#e9e0d3;
+  --panel-top:rgba(255,250,243,.94);
+  --panel-bottom:rgba(248,241,231,.97);
+  --panel-solid:#fbf6ed;
+  --surface:rgba(27,21,16,.045);
+  --surface-2:rgba(27,21,16,.075);
+  --surface-hover:rgba(27,21,16,.11);
+  --text:#1b1510;
+  --text-muted:#6d6052;
+  --text-dim:#958878;
+  --accent:#8c641e;
+  --accent-contrast:#fffaf0;
+  --accent-soft:rgba(140,100,30,.12);
+  --accent-glow:rgba(140,100,30,.2);
+  --accent-line:color-mix(in srgb, var(--accent) 28%, transparent);
+  --accent-line-strong:color-mix(in srgb, var(--accent) 52%, transparent);
+  --line:rgba(27,21,16,.14);
+  --line-strong:rgba(27,21,16,.25);
+  --oxblood:#8e3d33;
+  --success:#2f7d57;
+  --danger:#aa473b;
+  --warn:#936912;
+  --paper:#fffaf0;
+  --paper-2:#f4ebdc;
+  --paper-ink:#1d1711;
+  --paper-muted:#746656;
+  --hole:#f7f0e5;
+  --shadow:0 26px 70px rgba(51,37,20,.18);
+  --shadow-soft:0 12px 28px rgba(51,37,20,.12);
+  --bg-overlay:
+    radial-gradient(70% 50% at 20% 5%, rgba(255,250,240,.55), transparent 65%),
+    linear-gradient(180deg, rgba(242,236,226,.8) 0%, rgba(242,236,226,.93) 48%, #f2ece2 100%);
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;touch-action:manipulation}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{min-height:100%}
 body{
-  position:relative; isolation:isolate;
-  font-family:'Inter',sans-serif;
-  background:var(--bg); color:var(--text);
+  position:relative;
+  isolation:isolate;
+  font-family:var(--font-ui,'Archivo',system-ui,sans-serif);
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:.004em;
+  background:var(--bg);
+  color:var(--text);
   -webkit-font-smoothing:antialiased;
-  padding-top:env(safe-area-inset-top);
-  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
 }
 body::before{
-  content:''; position:fixed; inset:0; z-index:-2;
-  background:url('/fondo2.png') center center / cover no-repeat;
+  content:'';position:fixed;inset:0;z-index:-2;
+  background:url('/fondo2.png') center 28% / cover no-repeat;
+  filter:saturate(.9) brightness(.82);
+  transform:scale(1.015);
   pointer-events:none;
 }
 body::after{
-  content:''; position:fixed; inset:0; z-index:-1;
+  content:'';position:fixed;inset:0;z-index:-1;
   background:var(--bg-overlay);
   pointer-events:none;
 }
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;border:none;background:none}
+button{cursor:pointer;border:none;background:none;text-align:inherit}
+a{color:inherit}
+img{display:block}
+::selection{background:var(--accent);color:var(--accent-contrast)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:not-allowed}
 .hidden{display:none!important}
 
-/* Loader inicial */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(243,236,223,.16);border:2px solid transparent;background-clip:content-box;border-radius:99px}
+
+/* Icons */
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{
+  width:1.05em;height:1.05em;flex:none;display:inline-block;
+  vertical-align:-.16em;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.icon--fill{fill:currentColor;stroke:none}
+
+/* ---------------------------------------------------------------
+   Loader
+   --------------------------------------------------------------- */
 .page-loader{
-  position:fixed; inset:0; z-index:900;
-  background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-  transition:opacity .28s ease, visibility .28s ease;
+  position:fixed;inset:0;z-index:1000;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(52% 42% at 50% 38%, var(--accent-soft), transparent 64%),
+    var(--bg);
+  transition:opacity .48s ease, visibility 0s linear 0s;
 }
-.page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loader-ring{
-  width:46px; height:46px; border-radius:50%;
-  border:3px solid rgba(255,255,255,.14);
-  border-top-color:var(--accent);
-  animation:spin .75s linear infinite;
+.page-loader::before{
+  content:'';position:absolute;inset:22px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  pointer-events:none;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.loader-bar{width:120px;height:2px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;position:relative}
-.loader-bar::after{
-  content:''; position:absolute; top:0; left:0; width:45%; height:100%;
-  background:linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation:sweep 1s ease-in-out infinite;
+.page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none;display:grid!important;transition:opacity .48s ease,visibility 0s linear .48s}
+.loader-inner{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:24px;text-align:center;
+  transition:opacity .3s ease, transform .5s cubic-bezier(.22,1,.36,1);
 }
-@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.page-loader.hidden .loader-inner{opacity:0;transform:translateY(-12px) scale(.975)}
+.loader-mark{position:relative;width:92px;height:92px;display:grid;place-items:center;margin-bottom:2px}
+.loader-mark::before,.loader-mark::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.loader-mark::before{inset:0;border:1px solid var(--accent-line)}
+.loader-mark::after{inset:7px;border:1px dashed color-mix(in srgb, var(--accent) 20%, transparent);animation:spin 22s linear infinite}
+.loader-logo{
+  width:60px;height:60px;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;
+  background:var(--panel-solid);color:var(--accent);
+  border:1px solid var(--accent-line-strong);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:24px;line-height:1;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.45);
+}
+.loader-logo img{width:100%;height:100%;object-fit:cover}
+.loader-logo .icon{width:26px;height:26px}
+.loader-brand{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:30px;line-height:1.05;letter-spacing:-.01em;
+  color:var(--text);
+}
+.loader-pole{
+  width:148px;height:4px;border-radius:99px;
+  background:repeating-linear-gradient(115deg,
+    var(--accent) 0 8px,
+    var(--paper) 8px 16px,
+    var(--oxblood) 16px 24px);
+  background-size:34px 34px;
+  animation:poleShift 1.1s linear infinite;
+  box-shadow:0 0 18px var(--accent-soft);
+}
+.loader-text{font-size:11.5px;letter-spacing:.06em;color:var(--text-dim)}
 
-/* Shell */
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 36px}
+/* ---------------------------------------------------------------
+   App shell
+   --------------------------------------------------------------- */
+.app-shell{
+  position:relative;z-index:1;
+  width:100%;max-width:640px;
+  margin:0 auto;
+  padding:calc(22px + env(safe-area-inset-top)) 16px calc(38px + env(safe-area-inset-bottom));
+}
+.main-col{min-width:0}
+.wrap{width:100%}
 
-/* Banner PWA iOS */
-.ios-banner{
-  display:flex; align-items:center; gap:12px;
-  padding:12px 14px; border-radius:16px; margin-bottom:16px;
-  background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow);
-  font-size:12.5px; line-height:1.4;
-}
-.ios-banner-icon{
-  width:38px; height:38px; border-radius:10px; overflow:hidden; flex-shrink:0;
-  background:#111; border:1px solid var(--border);
-  display:grid; place-items:center;
-  font-family:'Syncopate',sans-serif; font-weight:700; font-size:13px; color:var(--accent);
-}
-.ios-banner-icon img{width:100%;height:100%;object-fit:cover;display:block}
-.ios-banner-text{flex:1;min-width:0}
-.ios-banner-text strong{display:block;font-size:13px;margin-bottom:2px}
-.ios-banner-text span{color:var(--text-muted)}
-.ios-banner-close{
-  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-  color:var(--text-muted);background:var(--surface-2);flex-shrink:0;font-size:14px;
-}
+.side{position:relative;margin-bottom:18px}
+.side-inner{width:100%}
 
-/* Header */
-.hero{
-  text-align:center; padding:12px 6px 20px;
-  transition:all .24s ease;
-}
-.hero.compact{
-  display:flex; align-items:center; gap:12px; text-align:left;
-  padding:4px 2px 14px;
+/* Storefront sign / header */
+.hero{padding:0 2px 16px;text-align:left}
+.hero-logo-wrap{position:relative;width:max-content;flex:none}
+.hero-logo-wrap::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  pointer-events:none;
 }
 .hero-logo{
-  width:76px; height:76px; border-radius:22px; margin:0 auto 14px;
-  background:var(--surface-2); overflow:hidden; flex-shrink:0;
-  border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow:0 12px 32px var(--accent-glow);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Syncopate',sans-serif; font-weight:700; font-size:24px; color:var(--accent);
+  width:62px;height:62px;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 15%, #221c15, #0a0806);
+  border:1px solid var(--accent-line-strong);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:23px;line-height:1;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.5),0 16px 34px -18px rgba(0,0,0,.9);
 }
-.hero.compact .hero-logo{
-  width:46px; height:46px; border-radius:14px; margin:0;
-  font-size:15px;
-  box-shadow:0 6px 18px var(--accent-glow);
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero{
+  display:grid;grid-template-columns:62px minmax(0,1fr);
+  align-items:center;gap:15px;
 }
-.hero-logo img{width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;display:block}
-.hero-info{min-width:0; flex:1}
+.hero-info{min-width:0}
 .hero-brand{
-  font-family:'Syncopate',sans-serif; font-weight:700;
-  font-size:24px; letter-spacing:.18em; line-height:1.2;
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;
+  font-size:clamp(30px,7.4vw,38px);
+  line-height:.98;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
 }
-.hero.compact .hero-brand{font-size:17px; letter-spacing:.15em}
 .hero-tagline{
-  font-family:'Playfair Display',serif; font-style:italic;
-  color:var(--text-muted); font-size:14.5px; margin-top:6px;
+  font-size:12px;
+  color:var(--text-muted);
+  margin-top:4px;
+  letter-spacing:.015em;
 }
-.hero.compact .hero-tagline{font-size:12.5px; margin-top:2px}
-.hero.compact .hero-welcome, .hero.compact .hero-meta{display:none!important}
 .hero-welcome{
-  font-size:13px; color:var(--text-muted); margin-top:10px; line-height:1.5;
-  max-width:440px; margin-left:auto; margin-right:auto;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;
+  font-size:12.5px;line-height:1.5;color:var(--text-muted);
+  margin-top:8px;max-width:44ch;
 }
 .hero-meta{
-  display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px;
+  display:flex;align-items:center;gap:7px 14px;
+  flex-wrap:nowrap;overflow-x:auto;
+  margin-top:10px;padding-bottom:2px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
 }
+.hero-meta::-webkit-scrollbar{display:none}
 .meta-pill{
-  display:inline-flex; align-items:center; gap:6px;
-  padding:6px 11px; border-radius:99px; font-size:11.5px;
-  background:var(--surface); border:1px solid var(--border); color:var(--text-muted);
-  text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  max-width:100%;
+  padding:0;border:0;background:none;
+  font-size:11.5px;color:var(--text-muted);text-decoration:none;
+  transition:color .2s ease;
+}
+.meta-pill:hover{color:var(--text)}
+.meta-pill .icon{width:13px;height:13px;color:var(--accent)}
+.meta-pill span{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-ornament{display:none}
+.hero.compact .hero-welcome,.hero.compact .hero-meta{display:none!important}
+.hero.compact .hero-logo{width:54px;height:54px;font-size:20px}
+.hero.compact{grid-template-columns:54px minmax(0,1fr);padding-bottom:12px}
+.hero.compact .hero-brand{font-size:clamp(27px,6.6vw,33px)}
+
+/* Booking hours */
+.side-hours{
+  display:flex;align-items:center;gap:11px;
+  margin-top:2px;padding:11px 0 13px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.side-hours-icon{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  border:1px solid var(--accent-line);
+  background:var(--accent-soft);color:var(--accent);
+}
+.side-hours-icon .icon{width:15px;height:15px}
+.side-hours > div{min-width:0}
+.side-hours-label{display:block;font-size:10.5px;color:var(--text-dim);line-height:1.2}
+.side-hours strong{
+  display:block;
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;font-size:19px;line-height:1.18;color:var(--text);
+}
+.side-hours-note{display:block;font-size:10.5px;color:var(--text-dim);margin-top:1px}
+
+/* Live selection in the side (desktop only) */
+.side-ticket{display:none}
+.side-ticket-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.side-ticket-head .icon{width:15px;height:15px;color:var(--accent)}
+.side-ticket-rows{display:flex;flex-direction:column;gap:9px;margin-top:13px}
+.side-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:12.5px}
+.side-row span{color:var(--text-dim);white-space:nowrap}
+.side-row strong{font-weight:500;color:var(--text);text-align:right;overflow-wrap:anywhere}
+.side-empty{font-size:12px;line-height:1.55;color:var(--text-dim);margin-top:10px}
+
+/* ---------------------------------------------------------------
+   Main booking panel
+   --------------------------------------------------------------- */
+#bookingMain,.card{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(168deg, var(--panel-top), var(--panel-bottom));
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(20px) saturate(1.08);
+  backdrop-filter:blur(20px) saturate(1.08);
+}
+#bookingMain{padding:clamp(16px,4.2vw,28px)}
+#bookingMain::before{
+  content:'';position:absolute;left:22px;right:22px;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent-line-strong),transparent);
+  pointer-events:none;
+}
+#bookingMain:not(.hidden){animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+
+.card{padding:clamp(20px,5vw,34px)}
+
+/* Common type */
+.card-title{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;
+  font-size:clamp(28px,5.6vw,36px);
+  line-height:1.02;
+  letter-spacing:-.012em;
+  color:var(--text);
+  text-wrap:balance;
+}
+.card-sub{
+  margin-top:7px;
+  font-size:12.8px;
+  line-height:1.55;
+  color:var(--text-muted);
+  max-width:48ch;
 }
 
-/* Wizard Stepper */
-.wizard-bar{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  margin-bottom:10px;
+/* ---------------------------------------------------------------
+   Auth
+   --------------------------------------------------------------- */
+.auth-view{padding:2px 0 0}
+.auth-seal{
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;
+  color:var(--accent);
+  border:1px solid var(--accent-line);
+  background:radial-gradient(circle, var(--accent-soft), transparent 72%);
+  margin-bottom:18px;
+  position:relative;
 }
+.auth-seal::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1px dashed color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.auth-seal .icon{width:23px;height:23px}
+.auth-title{margin-bottom:0}
+.auth-form{margin-top:22px}
+.auth-privacy{
+  display:flex;align-items:flex-start;gap:7px;
+  margin-top:14px;font-size:11px;line-height:1.5;color:var(--text-dim);
+}
+.auth-privacy .icon{width:13px;height:13px;margin-top:2px;color:var(--accent);opacity:.85}
+.bio-divider{
+  display:flex;align-items:center;gap:12px;margin:22px 0 14px;
+  color:var(--text-dim);font-size:11px;
+}
+.bio-divider::before,.bio-divider::after{content:'';flex:1;height:1px;background:var(--line)}
+.bio-btn{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:12px 13px;border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-align:left;color:var(--text);
+  transition:border-color .2s ease,background .2s ease,transform .15s ease;
+}
+.bio-btn:hover{border-color:var(--accent-line-strong);background:var(--surface-2)}
+.bio-btn:active{transform:scale(.995)}
+.bio-orb{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid var(--accent-line);
+}
+.bio-orb .icon{width:19px;height:19px}
+.bio-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bio-title{font-size:13px;font-weight:600;line-height:1.3}
+.bio-sub{font-size:11.5px;color:var(--text-muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bio-arrow{color:var(--text-dim);width:16px;height:16px}
+
+/* fields */
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:11.5px;font-weight:500;color:var(--text-muted);line-height:1.3}
+.input-shell{position:relative;display:block}
+.input-shell > .icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--text-dim);pointer-events:none;
+}
+.input-shell input{padding-left:42px}
+input,textarea,select{
+  width:100%;padding:14px 15px;
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--line);
+  outline:none;
+  font-size:15px;line-height:1.4;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+textarea{resize:vertical;min-height:88px}
+input::placeholder,textarea::placeholder{color:var(--text-dim);opacity:.8}
+input:hover,textarea:hover,select:hover{border-color:var(--line-strong)}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent-line-strong);
+  background:var(--surface-2);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.notice{
+  padding:10px 12px;border-radius:8px;margin-bottom:13px;
+  background:color-mix(in srgb, var(--success) 10%, transparent);
+  border:1px solid color-mix(in srgb, var(--success) 32%, transparent);
+  color:var(--success);font-size:12px;font-weight:500;line-height:1.45;
+}
+
+/* buttons */
+.btn-primary,.btn-secondary{
+  width:100%;min-height:49px;
+  padding:13px 18px;border-radius:9px;
+  font-weight:600;font-size:14px;line-height:1.2;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  text-decoration:none;
+  transition:transform .16s ease,filter .18s ease,background .18s ease,border-color .18s ease;
+}
+.btn-primary{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 88%, #fff) 0%,
+    var(--accent) 100%);
+  color:var(--accent-contrast);
+  box-shadow:0 12px 30px -14px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.35);
+  position:relative;
+}
+.btn-primary:hover{filter:brightness(1.045);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0) scale(.997)}
+.btn-primary:disabled{opacity:.62;filter:saturate(.7)}
+.btn-primary:disabled::after{
+  content:'';width:13px;height:13px;border-radius:50%;
+  border:2px solid color-mix(in srgb, var(--accent-contrast) 24%, transparent);
+  border-top-color:var(--accent-contrast);
+  animation:spin .7s linear infinite;
+}
+.btn-primary .icon{width:17px;height:17px;transition:transform .2s ease}
+.btn-primary:hover .icon{transform:translateX(2px)}
+.btn-primary:disabled .icon{display:none}
+.btn-secondary{
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--text);font-weight:500;
+}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.btn-secondary:active{transform:scale(.997)}
+.btn-secondary .icon{width:16px;height:16px;color:var(--accent)}
+.link-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:7px 10px;border-radius:7px;
+  border:1px solid var(--line);background:transparent;
+  color:var(--text-muted);font-size:11.5px;font-weight:500;
+  white-space:nowrap;flex-shrink:0;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.link-btn:hover{border-color:var(--line-strong);color:var(--text);background:var(--surface)}
+.link-btn .icon{width:13px;height:13px}
+.link-btn .btn-label{display:inline}
+
+/* ---------------------------------------------------------------
+   Client bar & banners
+   --------------------------------------------------------------- */
+.client-pill{
+  display:flex;align-items:center;gap:11px;
+  padding:0 0 15px;margin-bottom:15px;
+  border-bottom:1px solid var(--line);
+}
+.client-avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 20%, var(--accent-soft), var(--surface-2));
+  border:1px solid var(--accent-line);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:21px;line-height:1;
+}
+.client-pill-info{flex:1;min-width:0}
+.client-pill-name{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:20px;line-height:1.1;font-weight:400;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.client-pill-phone{
+  font-size:11px;color:var(--text-muted);
+  margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.client-flags{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.bio-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:500;color:var(--success);
+}
+.bio-badge .icon{width:11px;height:11px}
+.bio-banner{
+  display:flex;align-items:center;gap:11px;
+  padding:12px 12px;border-radius:10px;margin-bottom:9px;
+  background:linear-gradient(100deg,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    rgba(255,255,255,.018));
+  border:1px solid var(--accent-line);
+}
+.banner-icon{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  color:var(--accent);background:var(--accent-soft);
+}
+.banner-icon .icon{width:16px;height:16px}
+.bio-banner .bio-info{gap:1px}
+.bio-banner .bio-title{font-size:12.5px}
+.bio-banner .bio-sub{font-size:11px;white-space:normal;line-height:1.4}
+.bio-banner-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bio-banner-btn{
+  padding:7px 10px;border-radius:7px;
+  background:var(--accent);color:var(--accent-contrast);
+  font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.bio-banner-btn:hover{filter:brightness(1.05)}
+.bio-banner-close{
+  width:28px;height:28px;border-radius:7px;
+  display:grid;place-items:center;
+  color:var(--text-dim);border:1px solid transparent;
+  transition:border-color .2s,color .2s;
+}
+.bio-banner-close:hover{color:var(--text);border-color:var(--line)}
+.bio-banner-close .icon{width:13px;height:13px}
+
+/* ---------------------------------------------------------------
+   Tabs
+   --------------------------------------------------------------- */
+.tabs{
+  position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:30;
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  padding:4px;margin-bottom:17px;
+  border:1px solid var(--line);border-radius:11px;
+  background:color-mix(in srgb, var(--panel-solid) 88%, transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 10px 26px -20px rgba(0,0,0,.9);
+  isolation:isolate;
+}
+.tabs-indicator{
+  position:absolute;top:4px;left:4px;bottom:4px;
+  width:calc(50% - 4px);
+  border-radius:8px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    color-mix(in srgb, var(--accent) 7%, transparent));
+  border:1px solid var(--accent-line);
+  transition:transform .34s cubic-bezier(.22,1,.36,1);
+  z-index:0;
+}
+.tabs[data-active="mine"] .tabs-indicator{transform:translateX(100%)}
+.tab-btn{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:10px 8px;border-radius:8px;
+  font-size:13px;font-weight:500;color:var(--text-muted);
+  transition:color .2s ease;
+}
+.tab-btn .icon{width:15px;height:15px;opacity:.72}
+.tab-btn.active{color:var(--text)}
+.tab-btn.active .icon{color:var(--accent);opacity:1}
+.tab-btn:hover{color:var(--text)}
+
+/* ---------------------------------------------------------------
+   Wizard
+   --------------------------------------------------------------- */
+.wizard-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .wizard-back{
-  display:inline-flex; align-items:center; gap:6px;
-  padding:7px 12px; border-radius:99px;
-  background:var(--surface); border:1px solid var(--border);
-  font-size:12.5px; font-weight:600; color:var(--text);
-  transition:transform .12s, background .15s;
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:32px;padding:6px 9px;border-radius:7px;
+  border:1px solid var(--line);background:transparent;
+  color:var(--text-muted);font-size:11.5px;font-weight:500;
+  transition:color .2s,border-color .2s,background .2s;
 }
-.wizard-back:active{transform:scale(.95)}
+.wizard-back:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface)}
+.wizard-back .icon{width:13px;height:13px}
 .wizard-step-label{
-  font-size:11.5px; font-weight:700; text-transform:uppercase;
-  letter-spacing:.08em; color:var(--accent); margin-left:auto;
+  margin-left:auto;
+  font-size:10.5px;font-weight:500;
+  letter-spacing:.075em;color:var(--accent);
 }
 .wizard-progress{
-  width:100%; height:4px; border-radius:99px;
-  background:var(--surface-2); overflow:hidden; margin-bottom:14px;
+  width:100%;height:3px;border-radius:99px;
+  background:rgba(243,236,223,.09);
+  overflow:hidden;margin-bottom:23px;
 }
 .wizard-progress-fill{
-  height:100%; border-radius:99px;
-  background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #fff));
-  transition:width .35s cubic-bezier(.22, 1, .36, 1);
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb, var(--accent) 56%, transparent),
+    var(--accent));
+  box-shadow:0 0 12px var(--accent-glow);
+  transition:width .42s cubic-bezier(.22,1,.36,1);
   width:25%;
 }
-.wizard-screen.anim-next{animation:stepInNext .26s cubic-bezier(.22, 1, .36, 1) both}
-.wizard-screen.anim-prev{animation:stepInPrev .26s cubic-bezier(.22, 1, .36, 1) both}
-@keyframes stepInNext{
-  from{opacity:0; transform:translate3d(20px, 0, 0)}
-  to{opacity:1; transform:translate3d(0, 0, 0)}
+.wizard-screen.anim-next{animation:stepInNext .32s cubic-bezier(.22,1,.36,1) both}
+.wizard-screen.anim-prev{animation:stepInPrev .32s cubic-bezier(.22,1,.36,1) both}
+.wizard-screen{padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.wizard-actions{display:flex;gap:9px;margin-top:20px}
+.section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
+.section-icon{
+  width:38px;height:38px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  color:var(--accent);
+  border:1px solid var(--accent-line);
+  background:radial-gradient(circle, var(--accent-soft), transparent 78%);
+  margin-top:2px;
 }
-@keyframes stepInPrev{
-  from{opacity:0; transform:translate3d(-20px, 0, 0)}
-  to{opacity:1; transform:translate3d(0, 0, 0)}
+.section-icon .icon{width:17px;height:17px}
+.section-head > div{min-width:0}
+.section-head .card-sub{margin-top:4px}
+
+/* ---------------------------------------------------------------
+   Options: services & barbers
+   --------------------------------------------------------------- */
+.option-list{display:flex;flex-direction:column;gap:8px}
+.option-item{
+  position:relative;
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 13px;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line);
+  transition:border-color .18s ease,background .18s ease,transform .12s ease;
 }
-.wizard-actions{
-  display:flex; gap:10px; margin-top:16px;
+.option-item:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.option-item:active{transform:scale(.997)}
+.option-item.selected{
+  border-color:var(--accent-line-strong);
+  background:linear-gradient(95deg,var(--accent-soft),rgba(255,255,255,.018));
+}
+.option-item.selected::before{
+  content:'';position:absolute;left:0;top:11px;bottom:11px;width:2px;
+  border-radius:0 2px 2px 0;background:var(--accent);
+}
+.option-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.option-copy{min-width:0}
+.option-name{font-size:14px;font-weight:500;line-height:1.35;color:var(--text)}
+.option-meta{
+  display:flex;align-items:center;gap:5px;
+  font-size:11.5px;line-height:1.4;color:var(--text-muted);margin-top:3px;min-width:0;
+}
+.option-meta .icon{width:12px;height:12px;opacity:.85}
+.option-meta > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.option-end{display:flex;align-items:center;gap:10px;flex:none}
+.option-price{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:19px;line-height:1;color:var(--text);white-space:nowrap;
+}
+.option-item.selected .option-price{color:var(--accent)}
+.option-check{
+  width:20px;height:20px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  border:1px solid var(--line-strong);
+  color:transparent;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.option-check .icon{width:11px;height:11px;stroke-width:2.6}
+.option-item.selected .option-check{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);
+  animation:checkPop .28s cubic-bezier(.2,1.4,.4,1);
+}
+.service-glyph{
+  width:40px;height:40px;border-radius:9px;flex:none;
+  display:grid;place-items:center;
+  color:var(--accent);background:var(--surface-2);
+  border:1px solid var(--line);
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.service-glyph .icon{width:18px;height:18px}
+.option-item.selected .service-glyph{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);
 }
 .barber-avatar{
-  width:40px; height:40px; border-radius:12px; flex-shrink:0;
-  display:grid; place-items:center; font-weight:700; font-size:15px; color:#fff;
-  box-shadow:inset 0 -6px 12px rgba(0,0,0,.22);
+  width:40px;height:40px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:color-mix(in srgb, var(--barber,var(--accent)) 58%, #f3ecdf);
+  color:#21180f;
+  font-weight:600;font-size:15px;line-height:1;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.12);
 }
+.barber-avatar .icon{width:17px;height:17px;stroke-width:1.8}
 .barber-avatar.any{
-  background:var(--surface); border:1px solid var(--border); color:var(--accent);
+  background:var(--surface-2);
+  border:1px solid var(--accent-line);
+  color:var(--accent);
 }
-.option-left{display:flex; align-items:center; gap:12px; min-width:0; flex:1}
-.option-check{
-  width:22px; height:22px; border-radius:50%; flex-shrink:0;
-  border:1.5px solid var(--border); display:grid; place-items:center;
-  font-size:12px; color:transparent; transition:all .16s ease;
-}
-.option-item.selected .option-check{
-  background:var(--accent); border-color:var(--accent); color:var(--accent-contrast);
-}
+.option-item.selected .barber-avatar.any{background:var(--accent-soft)}
 
-/* Tarjeta principal */
-.card{
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:22px; padding:18px; margin-bottom:14px;
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  box-shadow:var(--shadow);
+/* ---------------------------------------------------------------
+   Date & time
+   --------------------------------------------------------------- */
+.date-strip{
+  display:flex;gap:7px;overflow-x:auto;
+  padding:2px 1px 11px;margin:0 -1px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;overscroll-behavior-x:contain;
 }
-.card-title{
-  font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:4px;
-}
-.card-sub{font-size:12.5px;color:var(--text-muted);margin-bottom:14px;line-height:1.45}
-
-/* Modo en construcción */
-.construction-card{
-  text-align:center; padding:34px 22px;
-}
-.construction-badge{
-  display:inline-flex; align-items:center; gap:6px;
-  padding:6px 12px; border-radius:99px; margin-bottom:16px;
-  background:var(--accent-soft); color:var(--accent);
-  border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-}
-.construction-card h2{
-  font-family:'Playfair Display',serif; font-size:26px; margin-bottom:10px;
-}
-.construction-card p{
-  font-size:14px; color:var(--text-muted); line-height:1.6; max-width:380px; margin:0 auto 22px;
-}
-
-/* Tabs */
-.tabs{
-  display:grid; grid-template-columns:1fr 1fr; gap:6px;
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:14px; padding:4px; margin-bottom:16px;
-}
-.tab-btn{
-  padding:10px 12px; border-radius:10px; font-size:13px; font-weight:600;
-  color:var(--text-muted); transition:background .16s, color .16s;
-}
-.tab-btn.active{background:var(--accent);color:var(--accent-contrast)}
-
-/* Registro de cliente */
-.client-pill{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:12px 14px; border-radius:16px; margin-bottom:14px;
-  background:var(--surface); border:1px solid var(--border);
-}
-.client-pill-info{min-width:0}
-.client-pill-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.client-pill-phone{font-size:12px;color:var(--text-muted);margin-top:2px}
-.link-btn{
-  font-size:12px; font-weight:600; color:var(--accent); padding:6px 10px;
-  border-radius:10px; background:var(--accent-soft); flex-shrink:0;
-}
-
-/* Biometría / Huella & Recuperación */
-.bio-divider{
-  display:flex; align-items:center; gap:10px; margin:14px 0;
-  color:var(--text-muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em;
-}
-.bio-divider::before,.bio-divider::after{content:"";flex:1;height:1px;background:var(--border)}
-.bio-btn{
-  width:100%; display:flex; align-items:center; gap:12px; padding:12px 14px;
-  border-radius:15px; background:var(--surface-2);
-  border:1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
-  text-align:left; color:var(--text);
-  transition:transform .12s ease, border-color .16s ease, box-shadow .16s ease;
-}
-.bio-btn:hover{border-color:var(--accent);box-shadow:0 6px 20px var(--accent-soft)}
-.bio-btn:active{transform:scale(.98)}
-.bio-orb{
-  width:40px; height:40px; border-radius:12px; flex-shrink:0;
-  display:grid; place-items:center;
-  background:var(--accent-soft); color:var(--accent);
-  border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.bio-info{flex:1;min-width:0}
-.bio-title{font-size:13.5px;font-weight:700;line-height:1.2}
-.bio-sub{font-size:11.5px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bio-banner{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:11px 13px; border-radius:16px; margin-bottom:14px;
-  background:linear-gradient(135deg, var(--accent-soft), var(--surface));
-  border:1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
-}
-.bio-banner-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.bio-banner-btn{
-  padding:7px 12px; border-radius:10px; background:var(--accent); color:var(--accent-contrast);
-  font-size:12px; font-weight:700; white-space:nowrap;
-}
-.bio-banner-close{
-  width:26px; height:26px; border-radius:8px; background:var(--surface-2);
-  color:var(--text-muted); font-size:12px; display:grid; place-items:center;
-}
-.bio-badge{
-  display:inline-flex; align-items:center; gap:5px;
-  font-size:11px; font-weight:600; color:var(--success);
-  margin-top:3px;
-}
-
-/* Campos */
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:12px;font-weight:600;color:var(--text-muted)}
-input,textarea,select{
-  width:100%; padding:13px 14px; border-radius:13px;
-  background:var(--surface-2); color:var(--text);
-  border:1px solid var(--border); outline:none;
-  transition:border-color .16s, box-shadow .16s;
-}
-input:focus,textarea:focus,select:focus{
-  border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);
-}
-
-.btn-primary{
-  width:100%; padding:14px 18px; border-radius:14px;
-  background:var(--accent); color:var(--accent-contrast);
-  font-weight:700; font-size:15px;
-  box-shadow:0 6px 20px var(--accent-glow);
-  transition:transform .12s ease, opacity .16s ease;
-  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
-}
-.btn-primary:active{transform:scale(.97)}
-.btn-primary:disabled{opacity:.55;cursor:not-allowed}
-.btn-secondary{
-  width:100%; padding:12px 16px; border-radius:13px;
-  background:var(--surface-2); border:1px solid var(--border);
-  font-weight:600; font-size:13.5px; color:var(--text);
-  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
-}
-
-/* Servicios y barberos */
-.option-list{display:flex;flex-direction:column;gap:10px}
-.option-item{
-  width:100%; text-align:left;
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:14px; border-radius:15px;
-  background:var(--surface-2); border:1px solid var(--border);
-  transition:border-color .16s, background .16s, transform .1s;
-}
-.option-item:active{transform:scale(.98)}
-.option-item.selected{
-  border-color:var(--accent);
-  background:var(--accent-soft);
-  box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
-}
-.option-name{font-size:14.5px;font-weight:600}
-.option-meta{font-size:12px;color:var(--text-muted);margin-top:3px}
-.option-price{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
-
-.barber-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-.barber-chips::-webkit-scrollbar{display:none}
-.b-chip{
-  flex-shrink:0; display:inline-flex; align-items:center; gap:8px;
-  padding:9px 13px; border-radius:99px;
-  background:var(--surface-2); border:1px solid var(--border);
-  font-size:12.5px; font-weight:600; color:var(--text-muted);
-}
-.b-chip.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
-.b-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-
-/* Fechas y horas */
-.date-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .date-strip::-webkit-scrollbar{display:none}
 .date-pill{
-  flex-shrink:0; min-width:64px; padding:10px 8px; border-radius:14px;
-  background:var(--surface-2); border:1px solid var(--border);
-  text-align:center; display:flex; flex-direction:column; gap:2px;
+  flex:none;min-width:60px;padding:9px 7px 8px;
+  border-radius:9px;background:var(--surface);
+  border:1px solid var(--line);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  scroll-snap-align:start;
+  transition:background .18s ease,border-color .18s ease,transform .12s ease;
 }
-.date-pill .dow{font-size:10.5px;text-transform:uppercase;color:var(--text-muted);font-weight:600}
-.date-pill .dom{font-size:17px;font-weight:700}
-.date-pill .mon{font-size:10.5px;color:var(--text-muted)}
-.date-pill.selected{border-color:var(--accent);background:var(--accent-soft)}
-.date-pill.selected .dow,.date-pill.selected .mon{color:var(--accent)}
+.date-pill:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.date-pill .dow{font-size:9.5px;line-height:1.2;color:var(--text-muted);font-weight:500}
+.date-pill .dom{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:23px;line-height:1.05;color:var(--text);font-weight:400;
+}
+.date-pill .mon{font-size:9.5px;line-height:1.2;color:var(--text-dim);text-transform:lowercase}
+.date-pill.selected{
+  background:var(--accent);border-color:var(--accent);
+  box-shadow:0 10px 22px -14px var(--accent-glow);
+}
+.date-pill.selected .dow,
+.date-pill.selected .mon,
+.date-pill.selected .dom{color:var(--accent-contrast)}
+.date-pill.selected .mon{opacity:.7}
 
 .slots-legend{
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
-  margin-top:10px; padding:9px 12px; border-radius:12px;
-  background:var(--surface-2); border:1px solid var(--border);
-  font-size:11.5px; color:var(--text-muted);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-top:2px;padding:0 0 11px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;color:var(--text-muted);
 }
-.slots-activity{font-weight:600; color:var(--text); display:inline-flex; align-items:center; gap:6px}
-.slots-activity-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent)}
-.slots-keys{display:inline-flex; align-items:center; gap:10px; font-size:11px}
-.slots-key{display:inline-flex; align-items:center; gap:4px}
-.key-dot{width:8px; height:8px; border-radius:50%}
+.slots-activity{font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:7px}
+.slots-activity-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+  animation:pulseDot 2.8s ease-in-out infinite;
+}
+.slots-keys{display:inline-flex;align-items:center;gap:11px;font-size:10.5px}
+.slots-key{display:inline-flex;align-items:center;gap:5px}
+.key-dot{width:6px;height:6px;border-radius:50%}
 .key-dot.free{background:var(--accent)}
-.key-dot.busy{background:var(--danger)}
+.key-dot.busy{background:var(--text-dim)}
 
-.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-@media(min-width:460px){.slots-grid{grid-template-columns:repeat(4,1fr)}}
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
 .slot-btn{
-  padding:9px 6px; min-height:52px; border-radius:12px; text-align:center;
-  background:var(--surface-2); border:1px solid var(--border);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  transition:transform .1s, border-color .15s, background .15s;
+  min-height:57px;padding:8px 5px;border-radius:8px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:transform .12s ease,border-color .16s ease,background .16s ease,color .16s ease;
 }
-.slot-btn:active:not(:disabled){transform:scale(.96)}
-.slot-time{font-size:13.5px; font-weight:700; line-height:1.1}
-.slot-tag{font-size:9.5px; font-weight:600; letter-spacing:.02em; line-height:1.1}
-.slot-tag.free-tag{color:var(--text-muted); opacity:.85}
+.slot-btn:hover:not(:disabled){border-color:var(--line-strong);background:var(--surface-2)}
+.slot-btn:active:not(:disabled){transform:scale(.975)}
+.slot-time{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:22px;font-weight:400;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.slot-tag{font-size:9px;font-weight:500;line-height:1.2;letter-spacing:.015em}
+.slot-tag.free-tag{color:var(--text-dim)}
 .slot-tag.partial-tag{color:var(--accent)}
-.slot-tag.reserved-tag{color:var(--danger)}
-.slot-tag.past-tag{color:var(--text-muted)}
-
+.slot-tag.reserved-tag{color:var(--text-dim)}
+.slot-tag.past-tag{color:var(--text-dim)}
 .slot-btn.selected{
-  background:var(--accent); color:var(--accent-contrast); border-color:var(--accent);
-  box-shadow:0 4px 14px var(--accent-glow);
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--accent) 88%, #fff),
+    var(--accent));
+  color:var(--accent-contrast);
+  border-color:var(--accent);
+  box-shadow:0 10px 24px -13px var(--accent-glow);
 }
-.slot-btn.selected .slot-tag{color:var(--accent-contrast); opacity:.9}
+.slot-btn.selected .slot-tag{color:var(--accent-contrast);opacity:.7}
 .slot-btn.reserved{
-  background:rgba(231,76,60,.09);
-  border:1px dashed rgba(231,76,60,.34);
-  color:var(--text-muted);
-  cursor:not-allowed;
+  background:rgba(255,255,255,.012);
+  border-style:dashed;
+  border-color:rgba(243,236,223,.13);
+  color:var(--text-dim);
+  opacity:.55;
 }
-.slot-btn.past{
-  opacity:.32;
-  cursor:not-allowed;
-}
+.slot-btn.past{opacity:.26;cursor:not-allowed}
 .slot-btn.past .slot-time{text-decoration:line-through}
+.slot-btn.partial{border-color:var(--accent-line)}
+.slot-btn.partial .slot-time{color:var(--text)}
+.slot-skeleton{min-height:57px;border-radius:8px}
 
-/* Resumen & Confirmación */
-.summary-box{
-  padding:14px; border-radius:15px; background:var(--surface-2); border:1px solid var(--border);
-  display:flex; flex-direction:column; gap:8px; font-size:13px; margin-bottom:14px;
-}
-.summary-row{display:flex;justify-content:space-between;gap:12px}
-.summary-row span{color:var(--text-muted)}
-.summary-row strong{text-align:right}
-
-.status-badge{
-  display:inline-flex; align-items:center; padding:3px 9px; border-radius:99px;
-  font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
-}
-.status-pending{background:rgba(245,158,11,.15);color:#f59e0b}
-.status-confirmed{background:var(--accent-soft);color:var(--accent)}
-.status-completed{background:rgba(46,204,113,.15);color:var(--success)}
-.status-cancelled{background:rgba(231,76,60,.15);color:var(--danger)}
-
-.qr-payment{
-  margin-top:12px; padding:14px; border-radius:14px;
-  background:var(--surface-2); border:1px dashed var(--border); text-align:center;
-}
-.qr-payment img{max-width:170px;border-radius:12px;background:#fff;padding:6px;margin:8px auto 0;display:block}
-
-.toast{
-  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom));
-  transform:translateX(-50%); z-index:950;
-  padding:12px 18px; border-radius:14px; font-size:13px; font-weight:600;
-  background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow);
-  max-width:90vw; text-align:center;
-}
-.toast.error{border-color:var(--danger);color:var(--danger)}
-.toast.success{border-color:var(--success);color:var(--success)}
-
-.empty-note{text-align:center;padding:22px 12px;color:var(--text-muted);font-size:13px;line-height:1.5}
-
-/* Directorio / Buscador de barberías */
-.search-wrap{position:relative;margin:14px 0 14px}
-.search-wrap input{padding-left:42px}
-.search-icon{
-  position:absolute; left:14px; top:50%; transform:translateY(-50%);
-  color:var(--text-muted); pointer-events:none; font-size:15px;
-}
-.shop-dir-list{display:flex;flex-direction:column;gap:10px;text-align:left}
-.shop-dir-item{
-  width:100%; display:flex; align-items:center; gap:12px; text-align:left;
-  padding:12px 14px; border-radius:16px;
-  background:var(--surface-2); border:1px solid var(--border);
-  transition:border-color .16s, transform .1s, background .16s;
-}
-.shop-dir-item:active{transform:scale(.98)}
-.shop-dir-logo{
-  width:46px; height:46px; border-radius:13px; flex-shrink:0;
-  background:var(--surface); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  display:flex; align-items:center; justify-content:center; overflow:hidden;
-  font-family:'Syncopate',sans-serif; font-weight:700; font-size:14px; color:var(--accent);
-}
-.shop-dir-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.shop-dir-info{flex:1;min-width:0}
-.shop-dir-name{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-dir-sub{font-size:12px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-dir-arrow{color:var(--accent);font-weight:700;font-size:16px;flex-shrink:0}
-
-/* Ubicación rápida para instalar PWA */
-.pwa-quick-card{
-  display:flex; align-items:center; gap:12px;
-  padding:12px 14px; border-radius:18px; margin-bottom:14px;
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.skeleton{
+  position:relative;overflow:hidden;
   background:var(--surface);
-  border:1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  box-shadow:var(--shadow);
+  border:1px solid var(--line);
 }
-.pwa-quick-logo{
-  width:42px; height:42px; border-radius:12px; flex-shrink:0;
-  background:var(--surface-2); overflow:hidden;
-  border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Syncopate',sans-serif; font-weight:700; font-size:13px; color:var(--accent);
+.skeleton::after{
+  content:'';position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),transparent);
+  animation:shimmer 1.5s infinite;
 }
-.pwa-quick-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.pwa-quick-info{flex:1;min-width:0}
-.pwa-quick-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pwa-quick-sub{font-size:11.5px;color:var(--text-muted);margin-top:2px;line-height:1.3}
-.pwa-quick-btn{
-  flex-shrink:0; padding:9px 14px; border-radius:12px;
-  background:var(--accent); color:var(--accent-contrast);
-  font-size:12.5px; font-weight:700;
-  box-shadow:0 4px 14px var(--accent-glow);
-  transition:transform .12s;
-}
-.pwa-quick-btn:active{transform:scale(.95)}
+.skeleton-row{height:66px;border-radius:9px;margin-bottom:8px}
 
-/* Modal guía instalación PWA */
-.pwa-modal{
-  position:fixed; inset:0; z-index:960;
-  background:rgba(0,0,0,.72);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-  display:flex; align-items:flex-end; justify-content:center;
-  padding:16px; padding-bottom:calc(16px + env(safe-area-inset-bottom));
+/* ---------------------------------------------------------------
+   Appointment ticket (the one bright object)
+   --------------------------------------------------------------- */
+.booking-ticket{position:relative;margin:3px 0 19px}
+.ticket{
+  position:relative;
+  color:var(--paper-ink);
+  border-radius:11px;
+  border:1px solid rgba(29,23,17,.18);
+  background:
+    radial-gradient(rgba(29,23,17,.05) .55px, transparent .65px) 0 0/5px 5px,
+    linear-gradient(158deg,var(--paper),var(--paper-2));
+  box-shadow:0 22px 44px -26px rgba(0,0,0,.85);
 }
-@media(min-width:520px){.pwa-modal{align-items:center}}
-.pwa-modal-card{
-  width:100%; max-width:420px; border-radius:24px; padding:22px 18px 18px;
-  background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow);
+.ticket-top{
+  display:grid;grid-template-columns:88px minmax(0,1fr);
+  gap:0;padding:18px 18px 16px;
+}
+.ticket-date{
+  border-right:1px dashed rgba(29,23,17,.24);
+  padding-right:14px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;
 }
+.ticket-dow{
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--paper-muted);font-weight:600;
+}
+.ticket-day{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:50px;line-height:.88;font-weight:400;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.ticket-month{
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--paper-muted);margin-top:3px;
+}
+.ticket-info{padding-left:16px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.ticket-kicker{
+  font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--paper-muted);font-weight:600;
+}
+.ticket-title{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:25px;line-height:1.04;font-weight:400;letter-spacing:-.01em;
+  overflow-wrap:anywhere;
+}
+.ticket-line{
+  display:flex;align-items:center;gap:5px;
+  font-size:11.5px;line-height:1.4;color:var(--paper-muted);
+  min-width:0;
+}
+.ticket-line .icon{width:12px;height:12px;opacity:.8}
+.ticket-line > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ticket-note{
+  display:flex;align-items:center;gap:6px;
+  margin:0 18px;padding:9px 0 12px;
+  font-size:11px;color:var(--paper-muted);
+  border-top:1px solid rgba(29,23,17,.1);
+}
+.ticket-note .icon{width:12px;height:12px}
+.ticket-perf{position:relative;height:0;border-top:1px dashed rgba(29,23,17,.27);margin:0}
+.ticket-perf::before,.ticket-perf::after{
+  content:'';position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
+  background:var(--hole);
+  box-shadow:inset 0 0 0 1px rgba(29,23,17,.16);
+}
+.ticket-perf::before{left:-10px}
+.ticket-perf::after{right:-10px}
+.ticket-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 18px 14px;
+  border-radius:0 0 10px 10px;
+  background:rgba(29,23,17,.045);
+}
+.ticket-total{display:flex;flex-direction:column;gap:0;min-width:0}
+.ticket-total-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--paper-muted);font-weight:600}
+.ticket-total strong{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;font-size:27px;line-height:1.05;letter-spacing:-.01em;color:var(--paper-ink);
+}
+.ticket-stamp{
+  flex:none;
+  border:1.5px solid var(--oxblood);border-radius:5px;
+  padding:4px 8px;
+  color:var(--oxblood);
+  font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  transform:rotate(-5deg);
+  opacity:.82;
+}
+.ticket.is-confirmed .ticket-stamp{animation:stampIn .55s cubic-bezier(.2,1.2,.35,1) both .25s}
+.booking-ticket.is-empty .ticket{opacity:.8}
+
+/* ---------------------------------------------------------------
+   Confirmation / success
+   --------------------------------------------------------------- */
+.success-view{padding:2px 0 0}
+.success-top{text-align:center;padding:2px 0 22px}
+.success-seal{
+  position:relative;width:76px;height:76px;margin:0 auto 16px;
+  display:grid;place-items:center;border-radius:50%;
+  color:var(--accent);
+  border:1px solid var(--accent-line);
+  background:radial-gradient(circle,var(--accent-soft),transparent 72%);
+  animation:sealIn .6s cubic-bezier(.2,1.3,.4,1) both .08s;
+}
+.success-seal .icon{width:29px;height:29px;stroke-width:1.9}
+.success-seal::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed color-mix(in srgb,var(--accent) 22%, transparent);
+  animation:spin 26s linear infinite;
+}
+.construction-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 9px;border-radius:4px;margin-bottom:12px;
+  border:1px solid var(--accent-line);
+  background:var(--accent-soft);color:var(--accent);
+  font-size:9.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+}
+.success-title{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;font-size:clamp(32px,7vw,43px);
+  line-height:1;letter-spacing:-.015em;margin-bottom:9px;text-wrap:balance;
+}
+.success-detail{
+  font-size:13px;line-height:1.6;color:var(--text-muted);
+  max-width:44ch;margin:0 auto;
+}
+.success-ticket{margin-top:2px}
+.success-actions{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.qr-payment{
+  margin-top:14px;padding:14px;border-radius:9px;
+  background:var(--surface);border:1px dashed var(--line);text-align:center;
+}
+.qr-payment-title{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600}
+.qr-payment-title .icon{width:14px;height:14px;color:var(--accent)}
+.qr-payment p{font-size:11.5px;color:var(--text-muted);margin-top:5px;line-height:1.5}
+.qr-payment img{max-width:170px;border-radius:8px;background:#fff;padding:6px;margin:9px auto 0}
+.empty-note{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:24px 14px;text-align:center;
+  color:var(--text-muted);font-size:12.5px;line-height:1.5;
+  border:1px dashed var(--line);border-radius:9px;
+}
+.empty-note .icon{width:22px;height:22px;color:var(--accent);opacity:.8}
+.empty-note strong{font-size:13px;font-weight:500;color:var(--text)}
+.empty-note .btn-secondary{width:auto;margin-top:6px;min-height:40px;padding:9px 14px;font-size:12px}
+.empty-appointments{padding:28px 14px}
+
+/* ---------------------------------------------------------------
+   My appointments
+   --------------------------------------------------------------- */
+.mine-section + .mine-section{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.appointment-list{display:flex;flex-direction:column;gap:8px;margin-top:15px}
+.appointment-item{
+  display:grid;grid-template-columns:49px minmax(0,1fr);gap:0 13px;
+  padding:13px;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.appointment-date{
+  grid-row:span 2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-right:1px solid var(--line);padding-right:12px;text-align:center;
+}
+.appointment-date strong{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;font-size:26px;line-height:1;color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.appointment-date span{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);margin-top:2px}
+.appointment-info{min-width:0;align-self:center}
+.appointment-info .option-name{font-weight:500}
+.appointment-actions{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  padding:4px 7px;border-radius:4px;
+  font-size:9.5px;font-weight:600;line-height:1.2;
+}
+.status-badge::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.status-pending{background:rgba(215,166,75,.1);color:var(--warn);border:1px solid rgba(215,166,75,.24)}
+.status-confirmed{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.status-completed{background:color-mix(in srgb,var(--success) 10%, transparent);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 24%, transparent)}
+.status-cancelled{background:color-mix(in srgb,var(--danger) 10%, transparent);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 24%, transparent)}
+.account-tools{display:flex;flex-direction:column;gap:8px;margin-top:15px}
+.account-tools .btn-secondary{justify-content:flex-start;font-size:12.5px;padding-left:13px}
+
+/* ---------------------------------------------------------------
+   Directory / states
+   --------------------------------------------------------------- */
+.directory-card{max-width:100%}
+.directory-mark,.construction-icon{
+  width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;
+  margin-bottom:18px;
+  color:var(--accent);
+  border:1px solid var(--accent-line);
+  background:radial-gradient(circle,var(--accent-soft),transparent 74%);
+  position:relative;
+}
+.directory-mark::after,.construction-icon::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1px dashed color-mix(in srgb,var(--accent) 20%, transparent);
+}
+.directory-mark .icon,.construction-icon .icon{width:25px;height:25px}
+.construction-card{text-align:center;padding:clamp(28px,7vw,42px) clamp(18px,5vw,30px)}
+.construction-card .construction-icon{margin-left:auto;margin-right:auto}
+.construction-card h2,.directory-card h2{
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-weight:400;font-size:clamp(29px,6vw,38px);
+  line-height:1.03;letter-spacing:-.015em;margin-bottom:9px;
+}
+.construction-card p{
+  font-size:13px;line-height:1.6;color:var(--text-muted);
+  max-width:42ch;margin:0 auto 20px;
+}
+.directory-card > p{
+  font-size:13px;line-height:1.6;color:var(--text-muted);
+  max-width:42ch;
+}
+.construction-card .btn-primary{max-width:320px;margin:0 auto}
+.search-wrap{position:relative;margin:18px 0 15px}
+.search-wrap input{padding-left:41px;background:var(--surface)}
+.search-icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;color:var(--text-dim);pointer-events:none;
+}
+.search-icon .icon{width:16px;height:16px}
+.shop-dir-list{display:flex;flex-direction:column;gap:7px;text-align:left}
+.shop-dir-item{
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  padding:11px 12px;border-radius:9px;
+  background:var(--surface);border:1px solid var(--line);
+  transition:border-color .18s ease,background .18s ease,transform .12s ease;
+}
+.shop-dir-item:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.shop-dir-item:active{transform:scale(.997)}
+.shop-dir-logo{
+  width:43px;height:43px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--accent-line);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:17px;line-height:1;
+}
+.shop-dir-logo img{width:100%;height:100%;object-fit:cover}
+.shop-dir-info{flex:1;min-width:0}
+.shop-dir-name{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-dir-sub{
+  display:flex;align-items:center;gap:4px;
+  font-size:11px;color:var(--text-muted);margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.shop-dir-sub .icon{width:11px;height:11px;color:var(--accent);opacity:.8;flex:none}
+.shop-dir-address{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop-dir-sub .status-dot{width:5px;height:5px;border-radius:50%;background:var(--success);flex:none}
+.shop-dir-sub .status-dot.soon{background:var(--warn)}
+.shop-dir-arrow{
+  width:29px;height:29px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--accent);
+}
+.shop-dir-arrow .icon{width:14px;height:14px}
+
+/* ---------------------------------------------------------------
+   PWA
+   --------------------------------------------------------------- */
+.pwa-quick-card{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 12px;margin-top:15px;
+  border:1px solid var(--line);border-radius:11px;
+  background:color-mix(in srgb,var(--panel-solid) 55%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.pwa-quick-logo{
+  width:40px;height:40px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--accent-line);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:15px;line-height:1;
+}
+.pwa-quick-logo img{width:100%;height:100%;object-fit:cover}
+.pwa-quick-info{flex:1;min-width:0}
+.pwa-quick-title{font-size:12.5px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-quick-sub{font-size:10.5px;line-height:1.4;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-quick-btn{
+  flex:none;display:inline-flex;align-items:center;gap:5px;
+  padding:8px 11px;border-radius:7px;
+  background:var(--accent);color:var(--accent-contrast);
+  font-size:11.5px;font-weight:600;
+  transition:filter .18s ease,transform .12s ease;
+}
+.pwa-quick-btn:hover{filter:brightness(1.05)}
+.pwa-quick-btn:active{transform:scale(.97)}
+.pwa-quick-btn .icon{width:13px;height:13px}
+
+.ios-banner{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 12px;margin-bottom:12px;
+  border:1px solid var(--line);border-radius:11px;
+  background:color-mix(in srgb,var(--panel-solid) 60%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.ios-banner-icon{
+  width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--accent-line);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:14px;line-height:1;
+}
+.ios-banner-icon img{width:100%;height:100%;object-fit:cover}
+.ios-banner-text{flex:1;min-width:0}
+.ios-banner-text strong{display:block;font-size:12px;font-weight:500;line-height:1.35}
+.ios-banner-text span{display:block;font-size:10.8px;line-height:1.45;color:var(--text-muted);margin-top:1px}
+.ios-banner-text span strong{display:inline;font-size:inherit;font-weight:600}
+.ios-banner-close{
+  width:28px;height:28px;border-radius:50%;flex:none;
+  display:grid;place-items:center;color:var(--text-dim);
+  border:1px solid transparent;transition:border-color .2s,color .2s;
+}
+.ios-banner-close:hover{color:var(--text);border-color:var(--line)}
+.ios-banner-close .icon{width:13px;height:13px}
+
+.pwa-modal{
+  position:fixed;inset:0;z-index:960;
+  padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,3,2,.74);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  animation:backdropIn .3s ease both;
+}
+.pwa-modal-card{
+  width:100%;max-width:410px;
+  padding:22px 18px 18px;
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(168deg,var(--panel-top),var(--panel-bottom));
+  box-shadow:var(--shadow);text-align:center;
+  animation:modalIn .42s cubic-bezier(.22,1,.36,1) both;
+}
 .pwa-modal-preview{
-  width:72px; height:72px; border-radius:18px; margin:0 auto 10px;
-  background:var(--surface-2); overflow:hidden;
-  border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow:0 10px 26px var(--accent-glow);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Syncopate',sans-serif; font-weight:700; font-size:20px; color:var(--accent);
+  width:66px;height:66px;border-radius:50%;overflow:hidden;
+  margin:0 auto 12px;
+  display:grid;place-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--accent-line);
+  color:var(--accent);
+  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  font-size:19px;line-height:1;
+  box-shadow:0 12px 28px -16px rgba(0,0,0,.8);
 }
-.pwa-modal-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.pwa-modal-preview img{width:100%;height:100%;object-fit:cover}
+.pwa-modal-card .card-title{font-size:29px}
 .pwa-steps{
-  text-align:left; display:flex; flex-direction:column; gap:10px;
-  margin:14px 0 16px; padding:12px 14px; border-radius:15px;
-  background:var(--surface-2); border:1px solid var(--border);
-  font-size:13px; line-height:1.45;
+  text-align:left;display:flex;flex-direction:column;gap:10px;
+  margin:16px 0;padding:13px;
+  border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);
+  font-size:12px;line-height:1.5;
 }
-.pwa-step{display:flex;align-items:flex-start;gap:10px}
+.pwa-step{display:flex;align-items:flex-start;gap:9px}
 .pwa-step-num{
-  width:22px; height:22px; border-radius:50%; flex-shrink:0;
-  background:var(--accent); color:var(--accent-contrast);
-  display:grid; place-items:center; font-size:11.5px; font-weight:700; margin-top:1px;
+  width:21px;height:21px;border-radius:50%;flex:none;
+  display:grid;place-items:center;margin-top:1px;
+  background:var(--accent);color:var(--accent-contrast);
+  font-size:10px;font-weight:700;
 }
+.pwa-modal-card .btn-primary{margin-top:2px}
+
+/* ---------------------------------------------------------------
+   Toast
+   --------------------------------------------------------------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:970;
+  display:flex;align-items:center;gap:9px;
+  min-height:46px;max-width:min(92vw,430px);
+  padding:11px 15px;
+  border:1px solid var(--line-strong);border-radius:10px;
+  background:color-mix(in srgb,var(--panel-solid) 96%, transparent);
+  box-shadow:0 22px 50px rgba(0,0,0,.55);
+  color:var(--text);font-size:12.5px;font-weight:500;line-height:1.4;
+  text-align:left;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  animation:toastIn .32s cubic-bezier(.22,1,.36,1) both;
+}
+.toast .icon{width:16px;height:16px;flex:none;color:var(--accent)}
+.toast.error{border-color:color-mix(in srgb,var(--danger) 46%, transparent)}
+.toast.error .icon{color:var(--danger)}
+.toast.success{border-color:color-mix(in srgb,var(--success) 42%, transparent)}
+.toast.success .icon{color:var(--success)}
+
+/* ---------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes poleShift{to{background-position:34px 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes stepInNext{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes stepInPrev{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes checkPop{0%{transform:scale(.55)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 7%, transparent)}}
+@keyframes sealIn{0%{opacity:0;transform:scale(.72) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.45) rotate(-12deg)}65%{opacity:1;transform:scale(.96) rotate(-4deg)}100%{opacity:.82;transform:scale(1) rotate(-5deg)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+
+#registerView:not(.hidden),#clientArea:not(.hidden){animation:viewIn .38s cubic-bezier(.22,1,.36,1) both}
+#tabBook:not(.hidden),#tabMine:not(.hidden),#tabSuccess:not(.hidden){animation:paneIn .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+body.app-ready .hero{animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both}
+body.app-ready .side-hours,
+body.app-ready .pwa-quick-card{animation:fadeUp .6s cubic-bezier(.22,1,.36,1) .06s both}
+
+/* ---------------------------------------------------------------
+   Larger screens: shop window + booking ledger
+   --------------------------------------------------------------- */
+@media(min-width:460px){
+  .slots-grid{grid-template-columns:repeat(4,1fr)}
+  .ticket-top{grid-template-columns:96px minmax(0,1fr);padding:20px 20px 18px}
+  .ticket-day{font-size:55px}
+}
+@media(min-width:640px){
+  .app-shell{padding-left:24px;padding-right:24px}
+  .client-pill{gap:13px}
+}
+@media(min-width:900px){
+  .app-shell{
+    display:grid;
+    grid-template-columns:minmax(290px,.82fr) minmax(0,1.18fr);
+    gap:clamp(34px,5vw,86px);
+    align-items:start;
+    max-width:1240px;
+    padding:0 clamp(28px,4.5vw,64px) 0;
+  }
+  .side{
+    position:sticky;top:0;
+    min-height:100svh;
+    display:flex;align-items:center;
+    margin:0;
+    padding:clamp(34px,6vh,68px) 0;
+  }
+  .side-inner{
+    width:100%;max-width:480px;
+    padding-right:clamp(26px,4vw,52px);
+    position:relative;
+  }
+  .side-inner::after{
+    content:'';position:absolute;right:0;top:8%;bottom:8%;width:1px;
+    background:linear-gradient(180deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+    pointer-events:none;
+  }
+  .main-col{padding:clamp(38px,7vh,82px) 0 76px;min-width:0}
+  .wrap{max-width:620px;margin:0 auto}
+  .hero{display:block;padding:0}
+  .hero-logo-wrap{margin-bottom:26px}
+  .hero-logo{width:96px;height:96px;font-size:32px}
+  .hero-logo-wrap::after{inset:-7px}
+  .hero-brand{font-size:clamp(50px,5vw,67px);line-height:.94;letter-spacing:-.02em}
+  .hero-tagline{font-size:13.5px;margin-top:8px}
+  .hero-welcome{display:block;font-size:12.8px;max-width:36ch;margin-top:12px;-webkit-line-clamp:unset}
+  .hero-meta{flex-wrap:wrap;overflow:visible;margin-top:16px}
+  .meta-pill span{max-width:290px}
+  .hero.compact{display:block;padding:0}
+  .hero.compact .hero-logo{width:96px;height:96px;font-size:32px}
+  .hero.compact .hero-brand{font-size:clamp(50px,5vw,67px);line-height:.94}
+  .hero.compact .hero-welcome:not(.hidden){display:block!important}
+  .hero.compact .hero-meta:not(.hidden){display:flex!important}
+  .hero-ornament{
+    display:flex;align-items:center;gap:10px;
+    margin-top:22px;color:var(--accent);opacity:.62;
+  }
+  .hero-ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+  .hero-ornament .icon{width:15px;height:15px}
+  .side-hours{margin-top:26px;padding:13px 0}
+  .side-hours strong{font-size:20px}
+  .pwa-quick-card{margin-top:16px}
+  .side-ticket:not(.hidden){display:block;margin-top:23px;padding-top:18px;border-top:1px solid var(--line)}
+  .tabs{top:16px;margin-bottom:19px}
+  .wizard-progress{margin-bottom:27px}
+  .card-title{font-size:clamp(32px,3.2vw,39px)}
+  .card-sub{font-size:13px}
+  .section-head{gap:15px;margin-bottom:19px}
+  .section-icon{width:40px;height:40px}
+  .section-icon .icon{width:18px;height:18px}
+  .option-item{padding:14px 15px}
+  .option-name{font-size:14.5px}
+  .option-price{font-size:20px}
+  .date-pill{min-width:64px}
+  .slots-grid{gap:8px}
+  .slot-btn{min-height:59px}
+  .ticket-top{grid-template-columns:108px minmax(0,1fr);padding:24px 24px 21px}
+  .ticket-day{font-size:62px}
+  .ticket-title{font-size:29px}
+  .ticket-foot{padding:15px 24px 16px}
+  .ticket-note{margin:0 24px}
+  .ticket-perf::before{left:-10px}
+  .ticket-perf::after{right:-10px}
+  #bookingMain{padding:30px}
+  .success-actions{gap:10px}
+  #bookingMain .wizard-actions .btn-primary{min-height:51px}
+}
+@media(min-width:1120px){
+  .wrap{max-width:640px}
+  #bookingMain{padding:34px}
+  .ticket-top{grid-template-columns:116px minmax(0,1fr)}
+  .ticket-day{font-size:66px}
+}
+
+/* Directory mode: hide the shop-window column */
+body.mode-directory .side{display:none!important}
+@media(min-width:900px){
+  body.mode-directory .app-shell{grid-template-columns:1fr;max-width:760px;padding-top:clamp(40px,9vh,96px);padding-bottom:60px}
+  body.mode-directory .main-col{padding:0}
+  body.mode-directory .wrap{max-width:100%}
+}
+
+/* Small phones */
+@media(max-width:460px){
+  .client-pill .link-btn .btn-text{display:none}
+  .client-pill .link-btn{padding:7px;min-width:32px}
+}
+@media(max-width:380px){
+  .app-shell{padding-left:13px;padding-right:13px}
+  .hero{grid-template-columns:54px minmax(0,1fr);gap:12px}
+  .hero-logo{width:54px;height:54px;font-size:20px}
+  .hero-brand{font-size:28px}
+  .hero-welcome{display:none}
+  .tab-btn{font-size:12px}
+  .option-item{padding:11px;gap:9px}
+  .service-glyph,.barber-avatar{width:37px;height:37px}
+  .option-price{font-size:17px}
+  .ticket-top{grid-template-columns:78px minmax(0,1fr);padding:15px}
+  .ticket-day{font-size:45px}
+  .ticket-title{font-size:22px}
+  .slots-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .loader-pole{animation:none}
+}
+
 </style>
 </head>
 <body>
 
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-pole" viewBox="0 0 24 24">
+    <rect x="9.2" y="2" width="5.6" height="20" rx="2.8"/>
+    <path d="M9.8 6.1 14.2 3.4M9.8 10.1 14.2 7.4M9.8 14.1 14.2 11.4M9.8 18.1 14.2 15.4"/>
+  </symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24">
+    <circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="m14.8 14.8 5.2 5.2"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 1.9"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24">
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M20 10.2C20 16 12 21.5 12 21.5S4 16 4 10.2a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+  </symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path d="M21 11.4a8.4 8.4 0 0 1-12.4 7.4L3.2 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.4Z"/><path d="M8.7 8.4c.2 3.1 2.6 5.5 5.7 5.7"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24">
+    <path d="M4 12h15"/><path d="m13 6 6 6-6 6"/>
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24">
+    <path d="M20 12H5"/><path d="m11 18-6-6 6-6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m20 6-11 11-5-5"/>
+  </symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.5 2.5 5-5.2"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="m12 2.8 2.9 5.9 6.4.9-4.6 4.5 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.7 9.6l6.4-.9L12 2.8Z"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24">
+    <path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9Z"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/>
+  </symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24">
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+  </symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24">
+    <path d="M9.5 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4.5"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M18 6 6 18M6 6l12 12"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 3v11.5"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20.5h15"/>
+  </symbol>
+  <symbol id="i-credit-card" viewBox="0 0 24 24">
+    <rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/>
+  </symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zM19 15h2v6h-2M15 19h2v2h-2"/>
+  </symbol>
+  <symbol id="i-store" viewBox="0 0 24 24">
+    <path d="M3.5 9 5 3.5h14L20.5 9"/><path d="M4.5 9v11.5h15V9"/><path d="M3 9h18"/><path d="M9.5 20.5v-6h5v6"/>
+  </symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24">
+    <path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2v-19Z"/><path d="M9 7.5h6M9 11.5h6"/>
+  </symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24">
+    <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v1a2 2 0 0 0 0 4v1A2.5 2.5 0 0 1 17.5 16h-11A2.5 2.5 0 0 1 4 13.5v-1a2 2 0 0 0 0-4v-1Z"/><path d="M13 8v1.5M13 12v1.5M13 16v.5"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M20.5 12a8.5 8.5 0 0 1-14.4 6.1L3.5 16"/><path d="M3.5 21v-5h5"/><path d="M3.5 12A8.5 8.5 0 0 1 17.9 5.9l2.6 2.1"/><path d="M20.5 3v5h-5"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24">
+    <path d="M10.3 4 2.6 17.7A2 2 0 0 0 4.3 20.7h15.4a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+  </symbol>
+</svg>
+
 <div id="pageLoader" class="page-loader">
-  <div class="loader-ring"></div>
-  <div class="loader-bar"></div>
+  <div class="loader-inner">
+    <div class="loader-mark">
+      <div class="loader-logo" id="loaderLogo"><svg class="icon" aria-hidden="true"><use href="#i-pole"></use></svg></div>
+    </div>
+    <p class="loader-brand" id="loaderName">Reservas</p>
+    <div class="loader-pole" aria-hidden="true"></div>
+    <p class="loader-text">Preparando tu reserva</p>
+  </div>
 </div>
 
-<div class="wrap">
-  <!-- Guía para instalar como PWA en iOS Safari -->
-  <div id="iosInstallBanner" class="ios-banner hidden">
-    <div class="ios-banner-icon" id="iosBannerLogo"></div>
-    <div class="ios-banner-text">
-      <strong id="iosBannerTitle">Instala esta app en tu iPhone</strong>
-      <span>Toca el botón <strong>Compartir</strong> y elige <strong>"Agregar a pantalla de inicio"</strong>.</span>
-    </div>
-    <button type="button" class="ios-banner-close" onclick="dismissIosBanner()" aria-label="Cerrar">✕</button>
-  </div>
+<div class="app-shell">
+  <aside class="side" id="sidePanel">
+    <div class="side-inner">
 
-  <!-- Cabecera personalizable -->
-  <header class="hero" id="heroHeader">
-    <div class="hero-logo" id="heroLogo"></div>
-    <div class="hero-info">
-      <h1 class="hero-brand" id="heroName">Cargando...</h1>
-      <p class="hero-tagline" id="heroTagline">Reservas online</p>
-      <p class="hero-welcome hidden" id="heroWelcome"></p>
-      <div class="hero-meta" id="heroMeta"></div>
-    </div>
-  </header>
-
-  <!-- Ubicación rápida para instalar la app PWA con el logo de la barbería -->
-  <section id="pwaQuickBar" class="pwa-quick-card hidden">
-    <div class="pwa-quick-logo" id="pwaQuickLogo"></div>
-    <div class="pwa-quick-info">
-      <div class="pwa-quick-title" id="pwaQuickTitle">Descarga la app</div>
-      <div class="pwa-quick-sub">Instálala en tu inicio para reservar en 1 toque</div>
-    </div>
-    <button type="button" class="pwa-quick-btn" onclick="triggerPwaInstall()">Instalar</button>
-  </section>
-
-  <!-- Pantalla En Construcción -->
-  <section id="constructionView" class="card construction-card hidden">
-    <div class="construction-badge">En construcción</div>
-    <h2 id="constructionTitle">Próximamente</h2>
-    <p id="constructionMessage">Estamos preparando nuestra página web de reservas online. Muy pronto podrás agendar tu cita directamente desde aquí.</p>
-    <a id="constructionWhatsappBtn" class="btn-primary hidden" target="_blank" rel="noopener">Reservar por WhatsApp</a>
-  </section>
-
-  <!-- Error / Buscador de barberías en raíz -->
-  <section id="notFoundView" class="card construction-card hidden">
-    <div class="construction-badge" id="notFoundBadge">Directorio</div>
-    <h2 id="notFoundTitle">Barbería no encontrada</h2>
-    <p id="notFoundText" style="margin-bottom:12px">Puedes buscar tu barbería aquí para abrir su página de reservas.</p>
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="search" id="shopSearchInput" placeholder="Buscar barbería por nombre o dirección..." autocomplete="off">
-    </div>
-    <div id="shopDirectoryList" class="shop-dir-list"></div>
-  </section>
-
-  <!-- Contenido principal público -->
-  <main id="bookingMain" class="hidden">
-    <!-- Registro único / Inicio de sesión por teléfono o huella -->
-    <section id="registerView" class="card hidden">
-      <h2 class="card-title">Tu cuenta por teléfono</h2>
-      <p class="card-sub">Ingresa tu número para entrar o registrarte. Tu sesión quedará guardada automáticamente en este dispositivo.</p>
-      <form id="registerForm" novalidate>
-        <div class="field">
-          <label for="regPhone">Número de teléfono / WhatsApp</label>
-          <input type="tel" id="regPhone" required placeholder="Ej: +591 70000000" autocomplete="tel" inputmode="tel">
+      <header class="hero" id="heroHeader">
+        <div class="hero-logo-wrap">
+          <div class="hero-logo" id="heroLogo">B</div>
         </div>
-        <div id="regFoundNotice" class="hidden" style="padding:10px 12px;border-radius:12px;margin-bottom:12px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.35);color:var(--success);font-size:12.5px;font-weight:600"></div>
-        <div class="field hidden" id="regNameField">
-          <label for="regName">Es tu primera vez aquí · Tu nombre y apellido</label>
-          <input type="text" id="regName" placeholder="Ej: Carlos Mendoza" autocomplete="name">
+        <div class="hero-info">
+          <h1 class="hero-brand" id="heroName">Cargando...</h1>
+          <p class="hero-tagline" id="heroTagline">Reservas online</p>
+          <p class="hero-welcome hidden" id="heroWelcome"></p>
+          <div class="hero-meta hidden" id="heroMeta"></div>
+          <div class="hero-ornament" aria-hidden="true">
+            <span></span>
+            <svg class="icon"><use href="#i-pole"></use></svg>
+            <span></span>
+          </div>
         </div>
-        <button type="submit" class="btn-primary" id="regSubmitBtn">Continuar</button>
-      </form>
-      <div id="bioLoginWrap" class="hidden">
-        <div class="bio-divider">o acceso biométrico</div>
-        <button type="button" class="bio-btn" id="bioLoginBtn" onclick="loginWithClientBiometric()">
-          <span class="bio-orb" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
-          </span>
-          <span class="bio-info">
-            <span class="bio-title">Entrar con huella / Face ID</span>
-            <span class="bio-sub" id="bioLoginSub">Acceso instantáneo si ya la registraste</span>
-          </span>
-          <span style="color:var(--accent);font-weight:700">→</span>
+      </header>
+
+      <div class="side-hours hidden" id="sideHours">
+        <span class="side-hours-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+        <div>
+          <span class="side-hours-label">Horario de reservas</span>
+          <strong id="sideHoursText">—</strong>
+          <span class="side-hours-note" id="sideHoursNote"></span>
+        </div>
+      </div>
+
+      <section id="pwaQuickBar" class="pwa-quick-card hidden">
+        <div class="pwa-quick-logo" id="pwaQuickLogo"></div>
+        <div class="pwa-quick-info">
+          <div class="pwa-quick-title" id="pwaQuickTitle">Descarga la app</div>
+          <div class="pwa-quick-sub">Instala y reserva más rápido</div>
+        </div>
+        <button type="button" class="pwa-quick-btn" onclick="triggerPwaInstall()">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          Instalar
+        </button>
+      </section>
+
+      <div class="side-ticket hidden" id="sideTicket" aria-live="polite">
+        <div class="side-ticket-head">
+          <span>Tu cita</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-ticket"></use></svg>
+        </div>
+        <div class="side-ticket-rows" id="sideTicketRows"></div>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="wrap">
+
+      <!-- Guía para instalar como PWA en iOS Safari -->
+      <div id="iosInstallBanner" class="ios-banner hidden">
+        <div class="ios-banner-icon" id="iosBannerLogo"></div>
+        <div class="ios-banner-text">
+          <strong id="iosBannerTitle">Instala esta app en tu iPhone</strong>
+          <span>Toca <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong>.</span>
+        </div>
+        <button type="button" class="ios-banner-close" onclick="dismissIosBanner()" aria-label="Cerrar aviso">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
         </button>
       </div>
-    </section>
 
-    <!-- Flujo autenticado por teléfono -->
-    <section id="clientArea" class="hidden">
-      <div class="client-pill">
-        <div class="client-pill-info">
-          <div class="client-pill-name" id="clientGreeting">Hola</div>
-          <div class="client-pill-phone" id="clientPhoneDisplay">—</div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <div class="bio-badge hidden" id="bioActiveBadge">✓ Huella activada</div>
-            <div class="bio-badge hidden" id="pushActiveBadge">🔔 Alarmas activas</div>
+      <!-- Pantalla En Construcción -->
+      <section id="constructionView" class="card construction-card hidden">
+        <div class="construction-icon" aria-hidden="true"><svg class="icon"><use href="#i-scissors"></use></svg></div>
+        <div class="construction-badge">En construcción</div>
+        <h2 id="constructionTitle">Próximamente</h2>
+        <p id="constructionMessage">Estamos preparando nuestra página web de reservas online. Muy pronto podrás agendar tu cita directamente desde aquí.</p>
+        <a id="constructionWhatsappBtn" class="btn-primary hidden" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          <span class="btn-label">Reservar por WhatsApp</span>
+        </a>
+      </section>
+
+      <!-- Error / Buscador de barberías en raíz -->
+      <section id="notFoundView" class="card directory-card hidden">
+        <div class="directory-mark" aria-hidden="true"><svg class="icon"><use href="#i-store"></use></svg></div>
+        <div class="construction-badge" id="notFoundBadge">Directorio</div>
+        <h2 id="notFoundTitle">Barbería no encontrada</h2>
+        <p id="notFoundText">Puedes buscar tu barbería aquí para abrir su página de reservas.</p>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span>
+          <input type="search" id="shopSearchInput" placeholder="Busca por nombre o dirección" autocomplete="off" aria-label="Buscar barbería">
+        </div>
+        <div id="shopDirectoryList" class="shop-dir-list"></div>
+      </section>
+
+      <!-- Contenido principal público -->
+      <main id="bookingMain" class="hidden">
+
+        <!-- Registro único / Inicio de sesión por teléfono o huella -->
+        <section id="registerView" class="auth-view hidden">
+          <div class="auth-seal" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></div>
+          <h2 class="card-title auth-title">Entra con tu número</h2>
+          <p class="card-sub">Guarda tu sesión en este dispositivo y reserva en menos pasos.</p>
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="field">
+              <label for="regPhone">Teléfono o WhatsApp</label>
+              <div class="input-shell">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+                <input type="tel" id="regPhone" required placeholder="+591 700 00000" autocomplete="tel" inputmode="tel">
+              </div>
+            </div>
+            <div id="regFoundNotice" class="notice hidden"></div>
+            <div class="field hidden" id="regNameField">
+              <label for="regName">Tu nombre y apellido</label>
+              <div class="input-shell">
+                <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                <input type="text" id="regName" placeholder="Ej: Carlos Mendoza" autocomplete="name">
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" id="regSubmitBtn">
+              <span class="btn-label">Continuar</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </form>
+          <p class="auth-privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Tu sesión queda guardada en este dispositivo.</p>
+          <div id="bioLoginWrap" class="hidden">
+            <div class="bio-divider">o entra con tu huella</div>
+            <button type="button" class="bio-btn" id="bioLoginBtn" onclick="loginWithClientBiometric()">
+              <span class="bio-orb" aria-hidden="true"><svg class="icon"><use href="#i-fingerprint"></use></svg></span>
+              <span class="bio-info">
+                <span class="bio-title">Entrar con huella o Face ID</span>
+                <span class="bio-sub" id="bioLoginSub">Acceso instantáneo si ya la registraste</span>
+              </span>
+              <svg class="icon bio-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
           </div>
-        </div>
-        <button type="button" class="link-btn" onclick="switchClientAccount()">Cerrar sesión</button>
-      </div>
+        </section>
 
-      <div id="pushSetupBanner" class="bio-banner hidden">
-        <div class="bio-info">
-          <div class="bio-title">Activa alarmas para tus citas</div>
-          <div class="bio-sub">Te avisamos antes de tu turno con botón para reagendar</div>
-        </div>
-        <div class="bio-banner-actions">
-          <button type="button" class="bio-banner-btn" id="pushActivateBtn" onclick="syncClientPushSubscription(true)">Activar</button>
-          <button type="button" class="bio-banner-close" onclick="dismissPushBanner()" aria-label="Ocultar">✕</button>
-        </div>
-      </div>
-
-      <div id="bioSetupBanner" class="bio-banner hidden">
-        <div class="bio-info">
-          <div class="bio-title">Activa tu huella en 1 toque</div>
-          <div class="bio-sub">Recupera tu cuenta al instante aunque borres datos</div>
-        </div>
-        <div class="bio-banner-actions">
-          <button type="button" class="bio-banner-btn" id="bioActivateBtn" onclick="registerClientBiometric()">Activar</button>
-          <button type="button" class="bio-banner-close" onclick="dismissBioBanner()" aria-label="Ocultar">✕</button>
-        </div>
-      </div>
-
-      <div id="rescheduleBanner" class="bio-banner hidden">
-        <div class="bio-info">
-          <div class="bio-title">Reagendando cita</div>
-          <div class="bio-sub" id="rescheduleBannerSub">Elige tu nuevo día y horario disponible</div>
-        </div>
-        <div class="bio-banner-actions">
-          <button type="button" class="bio-banner-close" onclick="cancelReschedule()" title="Cancelar reagendado" aria-label="Cancelar">✕</button>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="book" onclick="switchTab('book')">Reservar cita</button>
-        <button type="button" class="tab-btn" data-tab="mine" onclick="switchTab('mine')">Mis citas</button>
-      </div>
-
-      <!-- Tab: Nueva reserva (1 pantalla por paso) -->
-      <div id="tabBook">
-        <div class="wizard-bar">
-          <button type="button" id="wizardBackBtn" class="wizard-back hidden" onclick="prevStep()">← Atrás</button>
-          <span id="wizardStepLabel" class="wizard-step-label">Paso 1 de 4</span>
-        </div>
-        <div class="wizard-progress">
-          <div id="wizardProgressFill" class="wizard-progress-fill"></div>
-        </div>
-
-        <!-- Paso: Servicio -->
-        <div id="stepService" class="card wizard-screen">
-          <h2 class="card-title">Elige tu servicio</h2>
-          <p class="card-sub">Toca una opción para continuar.</p>
-          <div id="servicesContainer" class="option-list"></div>
-          <div class="wizard-actions">
-            <button type="button" id="nextFromServiceBtn" class="btn-primary hidden" onclick="nextStep()">Continuar →</button>
+        <!-- Flujo autenticado por teléfono -->
+        <section id="clientArea" class="hidden">
+          <div class="client-pill">
+            <div class="client-avatar" id="clientAvatar" aria-hidden="true">C</div>
+            <div class="client-pill-info">
+              <div class="client-pill-name" id="clientGreeting">Hola</div>
+              <div class="client-pill-phone" id="clientPhoneDisplay">—</div>
+              <div class="client-flags">
+                <div class="bio-badge hidden" id="bioActiveBadge"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>Huella activa</div>
+                <div class="bio-badge hidden" id="pushActiveBadge"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>Avisos activos</div>
+              </div>
+            </div>
+            <button type="button" class="link-btn" onclick="switchClientAccount()" aria-label="Cerrar sesión">
+              <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+              <span class="btn-text">Cerrar sesión</span>
+            </button>
           </div>
-        </div>
 
-        <!-- Paso: Barbero -->
-        <div id="stepBarber" class="card wizard-screen hidden">
-          <h2 class="card-title">Elige tu barbero</h2>
-          <p class="card-sub">Selecciona quién te atenderá o cualquiera disponible.</p>
-          <div id="barbersContainer" class="option-list"></div>
-          <div class="wizard-actions">
-            <button type="button" class="btn-primary" onclick="nextStep()">Continuar →</button>
+          <div id="pushSetupBanner" class="bio-banner hidden">
+            <span class="banner-icon" aria-hidden="true"><svg class="icon"><use href="#i-bell"></use></svg></span>
+            <div class="bio-info">
+              <div class="bio-title">Avisos antes de tu cita</div>
+              <div class="bio-sub">Te recordamos con tiempo y puedes reagendar desde el aviso.</div>
+            </div>
+            <div class="bio-banner-actions">
+              <button type="button" class="bio-banner-btn" id="pushActivateBtn" onclick="syncClientPushSubscription(true)">Activar</button>
+              <button type="button" class="bio-banner-close" onclick="dismissPushBanner()" aria-label="Ocultar aviso">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Paso: Fecha y horario -->
-        <div id="stepDatetime" class="card wizard-screen hidden">
-          <h2 class="card-title">Fecha y horario</h2>
-          <p class="card-sub">Escoge el día y la hora disponible.</p>
-          <div id="dateStrip" class="date-strip"></div>
-          <div id="slotsLegend" class="slots-legend hidden"></div>
-          <div id="slotsContainer" class="slots-grid"></div>
-          <div class="wizard-actions">
-            <button type="button" id="nextFromDatetimeBtn" class="btn-primary hidden" onclick="nextStep()">Continuar →</button>
+          <div id="bioSetupBanner" class="bio-banner hidden">
+            <span class="banner-icon" aria-hidden="true"><svg class="icon"><use href="#i-fingerprint"></use></svg></span>
+            <div class="bio-info">
+              <div class="bio-title">Entra sin escribir tu número</div>
+              <div class="bio-sub">Activa huella o Face ID en este dispositivo.</div>
+            </div>
+            <div class="bio-banner-actions">
+              <button type="button" class="bio-banner-btn" id="bioActivateBtn" onclick="registerClientBiometric()">Activar</button>
+              <button type="button" class="bio-banner-close" onclick="dismissBioBanner()" aria-label="Ocultar aviso">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Paso: Confirmación -->
-        <div id="stepConfirm" class="card wizard-screen hidden">
-          <h2 class="card-title">Confirmar reserva</h2>
-          <p class="card-sub">Revisa los detalles de tu cita antes de confirmar.</p>
-          <div class="summary-box" id="bookingSummary"></div>
-          <div class="field">
-            <label for="bookingNotes">Nota adicional (opcional)</label>
-            <textarea id="bookingNotes" rows="2" placeholder="Ej: Degradado medio, barba perfilada..."></textarea>
+          <div id="rescheduleBanner" class="bio-banner hidden">
+            <span class="banner-icon" aria-hidden="true"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+            <div class="bio-info">
+              <div class="bio-title">Cambiar tu cita</div>
+              <div class="bio-sub" id="rescheduleBannerSub">Elige tu nuevo día y horario disponible.</div>
+            </div>
+            <div class="bio-banner-actions">
+              <button type="button" class="bio-banner-close" onclick="cancelReschedule()" aria-label="Cancelar reagendado">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+              </button>
+            </div>
           </div>
-          <button type="button" class="btn-primary" id="confirmBookingBtn" onclick="submitBooking()">Confirmar reserva</button>
-        </div>
-      </div>
 
-      <!-- Tab: Confirmación -->
-      <div id="tabSuccess" class="card construction-card hidden">
-        <div class="construction-badge" id="successBadge">Reserva registrada</div>
-        <h2 id="successTitle">¡Cita confirmada!</h2>
-        <p id="successDetail">Tu reserva quedó agendada.</p>
-        <div id="paymentInfoBox" class="qr-payment hidden"></div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
-          <button type="button" id="successPushBtn" class="btn-primary hidden" onclick="syncClientPushSubscription(true)">🔔 Activar alarma para recordar esta cita</button>
-          <a id="successWhatsappBtn" class="btn-primary hidden" target="_blank" rel="noopener">Enviar comprobante / detalle por WhatsApp</a>
-          <button type="button" class="btn-secondary" onclick="resetBookingFlow()">Hacer otra reserva</button>
-        </div>
-      </div>
-
-      <!-- Tab: Mis citas -->
-      <div id="tabMine" class="hidden">
-        <div class="card">
-          <h2 class="card-title">Tus citas registradas</h2>
-          <p class="card-sub">Historial vinculado a tu número de teléfono.</p>
-          <div id="myAppointmentsList" class="option-list"></div>
-        </div>
-        <div class="card">
-          <h2 class="card-title" style="font-size:16px">Acceso rápido y alarmas</h2>
-          <p class="card-sub">Recibe recordatorios antes de tu cita o entra en 1 toque si cambias de celular.</p>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <button type="button" class="btn-secondary hidden" id="minePushBtn" onclick="syncClientPushSubscription(true)">🔔 Activar o sincronizar alarmas push</button>
-            <button type="button" class="btn-secondary" onclick="copyQuickRecoveryLink()">Copiar mi enlace rápido de acceso</button>
-            <button type="button" class="btn-secondary hidden" id="mineBioBtn" onclick="registerClientBiometric()">Registrar o actualizar mi huella</button>
+          <div class="tabs" data-active="book" role="tablist" aria-label="Secciones de tu cuenta">
+            <span class="tabs-indicator" aria-hidden="true"></span>
+            <button type="button" class="tab-btn active" data-tab="book" role="tab" aria-selected="true" onclick="switchTab('book')">
+              <svg class="icon" aria-hidden="true"><use href="#i-scissors"></use></svg>
+              Reservar
+            </button>
+            <button type="button" class="tab-btn" data-tab="mine" role="tab" aria-selected="false" onclick="switchTab('mine')">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+              Mis citas
+            </button>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
 
-<div id="pwaInstallModal" class="pwa-modal hidden" onclick="if(event.target===this) closePwaModal()">
-  <div class="pwa-modal-card">
-    <div class="pwa-modal-preview" id="pwaModalLogo"></div>
-    <h3 class="card-title" id="pwaModalTitle">Instalar App</h3>
-    <p class="card-sub" style="margin-bottom:4px">Agrega esta barbería a tu pantalla de inicio con su propio ícono.</p>
-    <div class="pwa-steps" id="pwaModalSteps"></div>
-    <p class="card-sub" style="font-size:11.5px;margin-bottom:14px">Las actualizaciones y nuevas funciones se aplicarán automáticamente sin desinstalar.</p>
-    <button type="button" class="btn-primary" onclick="closePwaModal()">Entendido</button>
+          <!-- Tab: Nueva reserva (1 pantalla por paso) -->
+          <div id="tabBook" role="tabpanel">
+            <div class="wizard-bar">
+              <button type="button" id="wizardBackBtn" class="wizard-back hidden" onclick="prevStep()">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                Atrás
+              </button>
+              <span id="wizardStepLabel" class="wizard-step-label" aria-live="polite">Paso 1 de 4</span>
+            </div>
+            <div class="wizard-progress"><div id="wizardProgressFill" class="wizard-progress-fill"></div></div>
+
+            <!-- Paso: Servicio -->
+            <div id="stepService" class="wizard-screen">
+              <div class="section-head">
+                <span class="section-icon" aria-hidden="true"><svg class="icon"><use href="#i-scissors"></use></svg></span>
+                <div>
+                  <h2 class="card-title">Elige tu servicio</h2>
+                  <p class="card-sub">Toca un servicio para ver los horarios disponibles.</p>
+                </div>
+              </div>
+              <div id="servicesContainer" class="option-list"></div>
+              <div class="wizard-actions">
+                <button type="button" id="nextFromServiceBtn" class="btn-primary hidden" onclick="nextStep()">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso: Barbero -->
+            <div id="stepBarber" class="wizard-screen hidden">
+              <div class="section-head">
+                <span class="section-icon" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></span>
+                <div>
+                  <h2 class="card-title">¿Quién te atiende?</h2>
+                  <p class="card-sub">Elige a tu barbero de siempre o al primero disponible.</p>
+                </div>
+              </div>
+              <div id="barbersContainer" class="option-list"></div>
+              <div class="wizard-actions">
+                <button type="button" class="btn-primary" onclick="nextStep()">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso: Fecha y horario -->
+            <div id="stepDatetime" class="wizard-screen hidden">
+              <div class="section-head">
+                <span class="section-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+                <div>
+                  <h2 class="card-title">Escoge el momento</h2>
+                  <p class="card-sub">Elige el día y la hora que mejor te quede.</p>
+                </div>
+              </div>
+              <div id="dateStrip" class="date-strip"></div>
+              <div id="slotsLegend" class="slots-legend hidden"></div>
+              <div id="slotsContainer" class="slots-grid"></div>
+              <div class="wizard-actions">
+                <button type="button" id="nextFromDatetimeBtn" class="btn-primary hidden" onclick="nextStep()">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso: Confirmación -->
+            <div id="stepConfirm" class="wizard-screen hidden">
+              <div class="section-head">
+                <span class="section-icon" aria-hidden="true"><svg class="icon"><use href="#i-receipt"></use></svg></span>
+                <div>
+                  <h2 class="card-title">Revisa tu cita</h2>
+                  <p class="card-sub">Agrega una nota para tu barbero si lo necesitas.</p>
+                </div>
+              </div>
+              <div id="bookingSummary" class="booking-ticket"></div>
+              <div class="field">
+                <label for="bookingNotes">Nota para tu barbero (opcional)</label>
+                <textarea id="bookingNotes" rows="2" placeholder="Ej: degradado bajo, barba perfilada."></textarea>
+              </div>
+              <button type="button" class="btn-primary" id="confirmBookingBtn" onclick="submitBooking()">
+                <span class="btn-label">Confirmar reserva</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab: Confirmación -->
+          <div id="tabSuccess" class="success-view hidden">
+            <div class="success-top">
+              <div class="success-seal" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></div>
+              <div class="construction-badge" id="successBadge">Reserva registrada</div>
+              <h2 class="success-title" id="successTitle">¡Cita confirmada!</h2>
+              <p class="success-detail" id="successDetail">Tu reserva quedó agendada.</p>
+            </div>
+            <div id="successTicket" class="booking-ticket success-ticket"></div>
+            <div id="paymentInfoBox" class="qr-payment hidden"></div>
+            <div class="success-actions">
+              <button type="button" id="successPushBtn" class="btn-primary hidden" onclick="syncClientPushSubscription(true)">
+                <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+                <span class="btn-label">Avisarme antes de la cita</span>
+              </button>
+              <a id="successWhatsappBtn" class="btn-primary hidden" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+                <span class="btn-label">Enviar detalle por WhatsApp</span>
+              </a>
+              <button type="button" class="btn-secondary" onclick="resetBookingFlow()">
+                <svg class="icon" aria-hidden="true"><use href="#i-scissors"></use></svg>
+                <span class="btn-label">Reservar otra cita</span>
+              </button>
+              <button type="button" class="btn-secondary" onclick="switchTab('mine')">
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                <span class="btn-label">Ver mis citas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab: Mis citas -->
+          <div id="tabMine" class="hidden" role="tabpanel">
+            <section class="mine-section">
+              <h2 class="card-title">Tus citas</h2>
+              <p class="card-sub">Historial vinculado a este número.</p>
+              <div id="myAppointmentsList" class="appointment-list"></div>
+            </section>
+            <section class="mine-section">
+              <h2 class="card-title mine-title">Acceso y avisos</h2>
+              <p class="card-sub">Entra más rápido la próxima vez.</p>
+              <div class="account-tools">
+                <button type="button" class="btn-secondary hidden" id="minePushBtn" onclick="syncClientPushSubscription(true)">
+                  <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+                  <span class="btn-label">Activar avisos</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="copyQuickRecoveryLink()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                  <span class="btn-label">Copiar mi enlace de acceso</span>
+                </button>
+                <button type="button" class="btn-secondary hidden" id="mineBioBtn" onclick="registerClientBiometric()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-fingerprint"></use></svg>
+                  <span class="btn-label">Actualizar mi huella</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+        </section>
+      </main>
+
+    </div>
   </div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="pwaInstallModal" class="pwa-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle" onclick="if(event.target===this) closePwaModal()">
+  <div class="pwa-modal-card">
+    <div class="pwa-modal-preview" id="pwaModalLogo"></div>
+    <h3 class="card-title" id="pwaModalTitle">Instalar app</h3>
+    <p class="card-sub">Agrega esta barbería a tu pantalla de inicio.</p>
+    <div class="pwa-steps" id="pwaModalSteps"></div>
+    <p class="card-sub" style="font-size:11px">Las actualizaciones y nuevas funciones se aplicarán automáticamente.</p>
+    <button type="button" class="btn-primary" onclick="closePwaModal()">
+      <span class="btn-label">Entendido</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
 
 <script>
 const SUPABASE_URL = 'https://lzeulzoztkpljvqjdxak.supabase.co';
@@ -824,6 +1893,33 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cleanDigits = s => String(s || '').replace(/\D/g, '');
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const icon = (name, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+const setBtnText = (btn, text) => {
+  if(!btn) return;
+  const label = btn.querySelector('.btn-label');
+  if(label) label.textContent = text;
+  else btn.textContent = text;
+};
+
+let loaderShownAt = Date.now();
+let loaderHideTimer = null;
+function showPageLoader(){
+  const el = $('#pageLoader');
+  if(!el) return;
+  clearTimeout(loaderHideTimer);
+  loaderShownAt = Date.now();
+  el.classList.remove('hidden');
+}
+function hidePageLoader(){
+  const el = $('#pageLoader');
+  if(!el) return;
+  const wait = Math.max(0, 600 - (Date.now() - loaderShownAt));
+  clearTimeout(loaderHideTimer);
+  loaderHideTimer = setTimeout(() => {
+    el.classList.add('hidden');
+    document.body.classList.add('app-ready');
+  }, wait);
+}
 
 const pubState = {
   slug: '',
@@ -852,7 +1948,8 @@ const pubState = {
 
 function showToast(msg, type = 'info'){
   const t = $('#toast');
-  t.textContent = msg;
+  const toastIcon = type === 'error' ? 'alert' : (type === 'success' ? 'check-circle' : 'info');
+  t.innerHTML = `${icon(toastIcon)}<span>${esc(msg)}</span>`;
   t.className = 'toast ' + type;
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => t.classList.add('hidden'), 3200);
@@ -1075,14 +2172,14 @@ function buildSquarePngIcon(logoUrl, brandName, accentColor, size = 180){
     const ctx = canvas.getContext('2d');
 
     const drawFallback = () => {
-      ctx.fillStyle = '#0d0d0f';
+      ctx.fillStyle = '#0b0907';
       ctx.fillRect(0, 0, size, size);
-      ctx.strokeStyle = accentColor || '#c9a961';
+      ctx.strokeStyle = accentColor || '#cba76a';
       ctx.lineWidth = Math.max(4, Math.round(size * 0.03));
       const pad = ctx.lineWidth;
       ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
-      ctx.fillStyle = accentColor || '#c9a961';
-      ctx.font = `700 ${Math.round(size * 0.36)}px Syncopate, sans-serif`;
+      ctx.fillStyle = accentColor || '#cba76a';
+      ctx.font = `400 ${Math.round(size * 0.42)}px 'Instrument Serif', Georgia, serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(getShopInitials(brandName), size / 2, size / 2 + size * 0.02);
@@ -1094,7 +2191,7 @@ function buildSquarePngIcon(logoUrl, brandName, accentColor, size = 180){
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       try {
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = '#0b0907';
         ctx.fillRect(0, 0, size, size);
         const scale = Math.max(size / (img.width || size), size / (img.height || size));
         const dw = img.width * scale;
@@ -1130,8 +2227,8 @@ async function updateDynamicPwaAssets(brandName, logoUrl, theme, accentColor){
     start_url: location.pathname + location.search + location.hash,
     scope: '/',
     display: 'standalone',
-    background_color: theme === 'light' ? '#faf7f2' : '#080808',
-    theme_color: theme === 'light' ? '#faf7f2' : '#080808',
+    background_color: theme === 'light' ? '#f2ece2' : '#080706',
+    theme_color: theme === 'light' ? '#f2ece2' : '#080706',
     orientation: 'portrait',
     icons: [
       { src: png192 || logoUrl || '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -1215,20 +2312,21 @@ function applyBranding(){
   document.documentElement.setAttribute('data-theme', theme);
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if(metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#faf7f2' : '#080808');
+  if(metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f2ece2' : '#080706');
 
   if(cfg.accent_color && /^#[0-9a-f]{6}$/i.test(cfg.accent_color)){
     document.documentElement.style.setProperty('--accent', cfg.accent_color);
     const hex = cfg.accent_color.replace('#','');
     const r = parseInt(hex.slice(0,2), 16), g = parseInt(hex.slice(2,4), 16), b = parseInt(hex.slice(4,6), 16);
     const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
-    document.documentElement.style.setProperty('--accent-contrast', lum > 0.6 ? '#0a0a0a' : '#ffffff');
-    document.documentElement.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.16)`);
-    document.documentElement.style.setProperty('--accent-glow', `rgba(${r},${g},${b},0.34)`);
+    document.documentElement.style.setProperty('--accent-contrast', lum > 0.6 ? '#171106' : '#ffffff');
+    document.documentElement.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.14)`);
+    document.documentElement.style.setProperty('--accent-glow', `rgba(${r},${g},${b},0.3)`);
   }
 
   const brandName = (shop?.name || 'Barbería').trim();
   const logoUrl = (shop?.logo_url || '').trim();
+  document.body.classList.remove('mode-directory');
   $('#heroName').textContent = brandName;
   document.title = `${brandName} — Reservas`;
   const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
@@ -1237,31 +2335,49 @@ function applyBranding(){
   renderShopLogoSlot($('#heroLogo'), logoUrl, brandName);
   renderShopLogoSlot($('#iosBannerLogo'), logoUrl, brandName);
   renderShopLogoSlot($('#pwaQuickLogo'), logoUrl, brandName);
+  renderShopLogoSlot($('#loaderLogo'), logoUrl, brandName);
+  const loaderName = $('#loaderName');
+  if(loaderName) loaderName.textContent = brandName;
   const iosTitle = $('#iosBannerTitle');
   if(iosTitle) iosTitle.textContent = `Instala ${brandName} en tu iPhone`;
   const quickTitle = $('#pwaQuickTitle');
   if(quickTitle) quickTitle.textContent = `App de ${brandName}`;
-  if(!isPwaStandalone()) $('#pwaQuickBar').classList.remove('hidden');
+  $('#pwaQuickBar').classList.toggle('hidden', isPwaStandalone());
 
-  const accent = (cfg.accent_color && /^#[0-9a-f]{6}$/i.test(cfg.accent_color)) ? cfg.accent_color : (theme === 'light' ? '#9a7116' : '#c9a961');
+  const accent = (cfg.accent_color && /^#[0-9a-f]{6}$/i.test(cfg.accent_color)) ? cfg.accent_color : (theme === 'light' ? '#8c641e' : '#cba76a');
   updateDynamicPwaAssets(brandName, logoUrl, theme, accent);
 
   $('#heroTagline').textContent = cfg.tagline || 'Reservas online';
   if(cfg.welcome_text){
     $('#heroWelcome').textContent = cfg.welcome_text;
     $('#heroWelcome').classList.remove('hidden');
+  } else {
+    $('#heroWelcome').textContent = '';
+    $('#heroWelcome').classList.add('hidden');
+  }
+
+  const openTime = String(shop?.booking_open_time || '').slice(0, 5);
+  const closeTime = String(shop?.booking_close_time || '').slice(0, 5);
+  if(openTime && closeTime){
+    $('#sideHoursText').textContent = `${openTime} a ${closeTime}`;
+    const slotMinutes = Math.max(parseInt(shop?.booking_slot_minutes) || 30, 10);
+    $('#sideHoursNote').textContent = `Turnos cada ${slotMinutes} min`;
+    $('#sideHours').classList.remove('hidden');
+  } else {
+    $('#sideHours').classList.add('hidden');
   }
 
   const pills = [];
-  if(shop?.address) pills.push(`<span class="meta-pill">📍 ${esc(shop.address)}</span>`);
+  if(shop?.address) pills.push(`<span class="meta-pill">${icon('pin')}<span>${esc(shop.address)}</span></span>`);
   if(shop?.phone){
     const waDigits = cleanDigits(shop.phone);
-    pills.push(`<a class="meta-pill" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">💬 ${esc(shop.phone)}</a>`);
+    pills.push(`<a class="meta-pill" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">${icon('whatsapp')}<span>${esc(shop.phone)}</span></a>`);
   }
   if(cfg.social_url){
-    pills.push(`<a class="meta-pill" href="${esc(cfg.social_url)}" target="_blank" rel="noopener">✨ Instagram / Web</a>`);
+    pills.push(`<a class="meta-pill" href="${esc(cfg.social_url)}" target="_blank" rel="noopener">${icon('instagram')}<span>Instagram / Web</span></a>`);
   }
   $('#heroMeta').innerHTML = pills.join('');
+  $('#heroMeta').classList.toggle('hidden', pills.length === 0);
 }
 
 const normalizeSearch = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1277,7 +2393,7 @@ function renderDirectoryList(filterText = ''){
   });
 
   if(!shops.length){
-    listEl.innerHTML = '<div class="empty-note">No encontramos barberías con ese nombre.</div>';
+    listEl.innerHTML = `<div class="empty-note">${icon('search')}<span>No encontramos barberías con ese nombre.</span></div>`;
     return;
   }
 
@@ -1295,12 +2411,15 @@ function renderDirectoryList(filterText = ''){
     const info = document.createElement('div');
     info.className = 'shop-dir-info';
     const isBuilding = s.notification_settings?.public_page?.under_construction === true || s.public_booking_enabled === false;
-    const subParts = [s.address, isBuilding ? 'Próximamente' : 'Reservas disponibles'].filter(Boolean);
-    info.innerHTML = `<div class="shop-dir-name">${esc(s.name || 'Barbería')}</div><div class="shop-dir-sub">${esc(subParts.join(' · '))}</div>`;
+    const addressHtml = s.address
+      ? `${icon('pin')}<span class="shop-dir-address">${esc(s.address)}</span>${isBuilding ? '<span aria-hidden="true">·</span>' : ''}`
+      : '';
+    const statusHtml = `<span class="status-dot ${isBuilding ? 'soon' : ''}"></span><span>${isBuilding ? 'Próximamente' : 'Reservas abiertas'}</span>`;
+    info.innerHTML = `<div class="shop-dir-name">${esc(s.name || 'Barbería')}</div><div class="shop-dir-sub">${addressHtml}${statusHtml}</div>`;
 
     const arrow = document.createElement('span');
     arrow.className = 'shop-dir-arrow';
-    arrow.textContent = '→';
+    arrow.innerHTML = icon('arrow-right');
 
     btn.append(logoBox, info, arrow);
     listEl.appendChild(btn);
@@ -1308,19 +2427,22 @@ function renderDirectoryList(filterText = ''){
 }
 
 async function openDirectoryView(isInvalidSlug = false){
+  document.body.classList.add('mode-directory');
+  document.body.classList.remove('is-client');
   $('#heroHeader').classList.add('hidden');
   $('#pwaQuickBar').classList.add('hidden');
+  $('#sideTicket')?.classList.add('hidden');
   $('#constructionView').classList.add('hidden');
   $('#bookingMain').classList.add('hidden');
-  $('#notFoundBadge').textContent = isInvalidSlug ? 'Aviso' : 'Buscador';
-  $('#notFoundTitle').textContent = 'Barbería no encontrada';
+  $('#notFoundBadge').textContent = isInvalidSlug ? 'Aviso' : 'Directorio';
+  $('#notFoundTitle').textContent = 'Encuentra tu barbería';
   $('#notFoundText').textContent = isInvalidSlug
-    ? 'No encontramos ese enlace. Puedes buscar tu barbería aquí:'
-    : 'No indicaste una barbería en el enlace. Puedes buscar tu barbería aquí:';
+    ? 'Ese enlace no está disponible. Busca tu barbería aquí:'
+    : 'Busca por nombre o dirección para abrir la página de reservas.';
   $('#notFoundView').classList.remove('hidden');
 
   const listEl = $('#shopDirectoryList');
-  listEl.innerHTML = '<div class="empty-note">Cargando barberías...</div>';
+  listEl.innerHTML = `<div class="empty-note">${icon('store')}<span>Cargando barberías...</span></div>`;
   try {
     const { data, error } = await sb.from('barbershops')
       .select('id, name, address, logo_url, public_slug, public_booking_enabled, notification_settings')
@@ -1330,7 +2452,7 @@ async function openDirectoryView(isInvalidSlug = false){
     pubState.directory = data || [];
     renderDirectoryList($('#shopSearchInput')?.value || '');
   } catch(e){
-    listEl.innerHTML = '<div class="empty-note">No se pudo cargar el listado de barberías en este momento.</div>';
+    listEl.innerHTML = `<div class="empty-note">${icon('alert')}<span>No se pudo cargar el listado de barberías en este momento.</span></div>`;
   }
 }
 
@@ -1339,14 +2461,14 @@ async function selectDirectoryShop(slug){
   const clean = slug.toLowerCase();
   const isHtmlFile = location.pathname.endsWith('.html');
   if(isHtmlFile){
-    location.hash = clean;
+    history.pushState(null, '', '#' + encodeURIComponent(clean));
   } else {
     history.pushState(null, '', '/' + encodeURIComponent(clean));
   }
   $('#notFoundView').classList.add('hidden');
   $('#heroHeader').classList.remove('hidden');
   $('#heroHeader').classList.remove('compact');
-  $('#pageLoader').classList.remove('hidden');
+  showPageLoader();
   await bootForCurrentUrl();
 }
 
@@ -1385,6 +2507,8 @@ function showConstructionState(){
       btn.href = `https://wa.me/${digits}?text=${encodeURIComponent(`Hola ${shop.name || 'la barbería'}, quisiera consultar disponibilidad para una cita.`)}`;
       btn.classList.remove('hidden');
     }
+  } else {
+    $('#constructionWhatsappBtn')?.classList.add('hidden');
   }
   $('#constructionView').classList.remove('hidden');
 }
@@ -1811,7 +2935,7 @@ async function updatePushUI(){
   if(activeBadge) activeBadge.classList.toggle('hidden', !active);
   if(minePushBtn){
     minePushBtn.classList.toggle('hidden', perm === 'denied');
-    minePushBtn.textContent = active ? '🔔 Sincronizar alarmas push' : '🔔 Activar alarmas push para mis citas';
+    setBtnText(minePushBtn, active ? 'Sincronizar avisos' : 'Activar avisos');
   }
   if(successPushBtn){
     successPushBtn.classList.toggle('hidden', active || perm === 'denied');
@@ -1833,7 +2957,7 @@ function dismissPushBanner(){
 function cancelReschedule(){
   pubState.reschedulingAppointment = null;
   $('#rescheduleBanner')?.classList.add('hidden');
-  $('#confirmBookingBtn').textContent = 'Confirmar reserva';
+  setBtnText($('#confirmBookingBtn'), 'Confirmar reserva');
   pubState.wizardStep = 0;
   renderBookingForm();
   renderWizardStep('none');
@@ -1872,12 +2996,17 @@ async function startRescheduleById(appointmentId){
     const oldTime = String(appt.appointment_time || '').slice(0, 5);
     $('#rescheduleBannerSub').textContent = `Cita actual: ${appt.appointment_date} a las ${oldTime}${svc ? ` · ${svc.name}` : ''}. Elige el nuevo horario.`;
     $('#rescheduleBanner').classList.remove('hidden');
-    $('#confirmBookingBtn').textContent = 'Confirmar nuevo horario';
+    setBtnText($('#confirmBookingBtn'), 'Confirmar nuevo horario');
 
     $('#tabMine')?.classList.add('hidden');
     $('#tabSuccess')?.classList.add('hidden');
     $('#tabBook')?.classList.remove('hidden');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'book'));
+    document.querySelector('.tabs')?.classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const active = b.dataset.tab === 'book';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
 
     const steps = getWizardSteps();
     const dtIdx = steps.indexOf('datetime');
@@ -1979,28 +3108,36 @@ function resetRegisterFormState(){
     $('#regName').readOnly = false;
     $('#regName').value = '';
   }
-  if($('#regSubmitBtn')) $('#regSubmitBtn').textContent = 'Continuar';
+  setBtnText($('#regSubmitBtn'), 'Continuar');
+  updateSideTicket();
 }
 
 function updateClientHeaderPill(){
   if(!pubState.client) return;
-  $('#clientGreeting').textContent = `Hola, ${pubState.client.name}`;
+  const name = pubState.client.name || 'Cliente';
+  $('#clientGreeting').textContent = `Hola, ${name}`;
   const visits = Number(pubState.client.loyalty_visits) || 0;
   const visitsTxt = visits > 0 ? ` · ${visits} ${visits===1?'visita':'visitas'}` : '';
   $('#clientPhoneDisplay').textContent = `Sesión iniciada · ${pubState.client.phone}${visitsTxt}`;
+  const avatar = $('#clientAvatar');
+  if(avatar) avatar.textContent = String(name).trim().charAt(0).toUpperCase() || 'C';
+  document.body.classList.add('is-client');
   updateBiometricUI();
+  updateSideTicket();
 }
 
 function switchClientAccount(){
   if(!confirm('¿Cerrar sesión en este dispositivo? Podrás volver a entrar con tu huella o tu número de teléfono.')) return;
   clearLocalClient();
   pubState.client = null;
+  document.body.classList.remove('is-client');
   resetRegisterFormState();
   if($('#regPhone')) $('#regPhone').value = '';
   $('#heroHeader').classList.remove('compact');
   $('#clientArea').classList.add('hidden');
   $('#registerView').classList.remove('hidden');
   updateBiometricUI();
+  updateSideTicket();
   $('#regPhone').focus();
 }
 
@@ -2014,7 +3151,7 @@ function onRegPhoneInput(){
   $('#regFoundNotice').classList.add('hidden');
   $('#regNameField').classList.add('hidden');
   $('#regName').readOnly = false;
-  $('#regSubmitBtn').textContent = 'Continuar';
+  setBtnText($('#regSubmitBtn'), 'Continuar');
 
   if(digits.length < 7) return;
   phoneLookupTimer = setTimeout(async () => {
@@ -2030,10 +3167,10 @@ function onRegPhoneInput(){
         $('#regFoundNotice').textContent = `✓ ¡Hola ${fullName || 'de nuevo'}! Cuenta encontrada${visits ? ` (${visits} ${visits===1?'visita':'visitas'})` : ''}`;
         $('#regFoundNotice').classList.remove('hidden');
         $('#regNameField').classList.add('hidden');
-        $('#regSubmitBtn').textContent = 'Entrar con mi cuenta';
+        setBtnText($('#regSubmitBtn'), 'Entrar con mi cuenta');
       } else {
         $('#regNameField').classList.remove('hidden');
-        $('#regSubmitBtn').textContent = 'Crear cuenta y reservar';
+        setBtnText($('#regSubmitBtn'), 'Crear cuenta y reservar');
       }
     } catch(e){}
   }, 280);
@@ -2051,7 +3188,7 @@ async function handleRegister(e){
 
   const btn = $('#regSubmitBtn');
   btn.disabled = true;
-  btn.textContent = 'Verificando número...';
+  setBtnText(btn, 'Verificando número...');
 
   try {
     let existing = pubState.matchedExistingClient;
@@ -2080,7 +3217,7 @@ async function handleRegister(e){
     if($('#regNameField').classList.contains('hidden')){
       $('#regNameField').classList.remove('hidden');
       btn.disabled = false;
-      btn.textContent = 'Crear cuenta y reservar';
+      setBtnText(btn, 'Crear cuenta y reservar');
       showToast('Número nuevo: escribe tu nombre para continuar', 'info');
       $('#regName').focus();
       return;
@@ -2088,13 +3225,13 @@ async function handleRegister(e){
 
     if(rawName.length < 2){
       btn.disabled = false;
-      btn.textContent = 'Crear cuenta y reservar';
+      setBtnText(btn, 'Crear cuenta y reservar');
       showToast('Ingresa tu nombre y apellido', 'error');
       $('#regName').focus();
       return;
     }
 
-    btn.textContent = 'Creando cuenta...';
+    setBtnText(btn, 'Creando cuenta...');
     const parts = rawName.split(/\s+/);
     const firstName = parts[0];
     const lastName = parts.slice(1).join(' ') || null;
@@ -2135,9 +3272,9 @@ async function handleRegister(e){
   } finally {
     btn.disabled = false;
     if($('#clientArea').classList.contains('hidden')){
-      btn.textContent = pubState.matchedExistingClient
+      setBtnText(btn, pubState.matchedExistingClient
         ? 'Entrar con mi cuenta'
-        : ($('#regNameField').classList.contains('hidden') ? 'Continuar' : 'Crear cuenta y reservar');
+        : ($('#regNameField').classList.contains('hidden') ? 'Continuar' : 'Crear cuenta y reservar'));
     }
   }
 }
@@ -2146,12 +3283,14 @@ function enterClientArea(){
   $('#registerView').classList.add('hidden');
   $('#clientArea').classList.remove('hidden');
   $('#heroHeader').classList.add('compact');
+  document.body.classList.add('is-client');
   updateClientHeaderPill();
   updatePushUI();
   syncClientPushSubscription(false);
   pubState.wizardStep = 0;
   renderBookingForm();
   renderWizardStep('none');
+  updateSideTicket();
   handlePendingNotificationActions();
 }
 
@@ -2231,7 +3370,16 @@ function prevStep(){
 
 function switchTab(tab){
   clearTimeout(pubState.stepTimer);
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const active = b.dataset.tab === tab;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const tabsEl = document.querySelector('.tabs');
+  if(tabsEl){
+    tabsEl.classList.remove('hidden');
+    tabsEl.dataset.active = tab === 'mine' ? 'mine' : 'book';
+  }
   $('#tabSuccess').classList.add('hidden');
   if(tab === 'book'){
     $('#tabBook').classList.remove('hidden');
@@ -2242,6 +3390,7 @@ function switchTab(tab){
     $('#tabMine').classList.remove('hidden');
     loadMyAppointments();
   }
+  updateSideTicket();
 }
 
 function renderBookingForm(){
@@ -2255,17 +3404,20 @@ function renderBookingForm(){
       return `
         <button type="button" class="option-item ${sel?'selected':''}" onclick="selectService('${s.id}')">
           <div class="option-left">
-            <span class="option-check">✓</span>
-            <div style="min-width:0">
+            <span class="service-glyph">${icon('scissors')}</span>
+            <div class="option-copy">
               <div class="option-name">${esc(s.name)}</div>
-              <div class="option-meta">${s.duration_minutes || 30} min${s.description ? ' · ' + esc(s.description) : ''}</div>
+              <div class="option-meta">${icon('clock')}<span>${Number(s.duration_minutes) || 30} min${s.description ? ' · ' + esc(s.description) : ''}</span></div>
             </div>
           </div>
-          ${showPrices ? `<div class="option-price">${moneyFmt(s.price)}</div>` : ''}
+          <div class="option-end">
+            ${showPrices ? `<span class="option-price">${moneyFmt(s.price)}</span>` : ''}
+            <span class="option-check">${icon('check')}</span>
+          </div>
         </button>
       `;
     }).join('')
-    : '<div class="empty-note">Aún no hay servicios disponibles para reservar.</div>';
+    : `<div class="empty-note">${icon('scissors')}<strong>Sin servicios por ahora</strong><span>Esta barbería todavía no publicó servicios para reservar.</span></div>`;
 
   $('#nextFromServiceBtn').classList.toggle('hidden', !pubState.selectedServiceId);
   renderBarberOptions();
@@ -2295,13 +3447,13 @@ function renderBarberOptions(){
   $('#barbersContainer').innerHTML =
     `<button type="button" class="option-item ${anySelected?'selected':''}" onclick="selectBarber('')">
       <div class="option-left">
-        <div class="barber-avatar any">★</div>
-        <div style="min-width:0">
+        <div class="barber-avatar any">${icon('star')}</div>
+        <div class="option-copy">
           <div class="option-name">Cualquiera disponible</div>
-          <div class="option-meta">El primer profesional libre en tu horario</div>
+          <div class="option-meta">${icon('clock')}<span>El primer profesional libre en tu horario</span></div>
         </div>
       </div>
-      <span class="option-check">✓</span>
+      <span class="option-check">${icon('check')}</span>
     </button>` +
     barbers.map(b => {
       const sel = String(pubState.selectedBarberId) === String(b.id);
@@ -2309,13 +3461,13 @@ function renderBarberOptions(){
       return `
         <button type="button" class="option-item ${sel?'selected':''}" onclick="selectBarber('${b.id}')">
           <div class="option-left">
-            <div class="barber-avatar" style="background:${esc(b.color || 'var(--accent)')}">${initial}</div>
-            <div style="min-width:0">
+            <div class="barber-avatar" style="--barber:${esc(b.color || 'var(--accent)')}">${initial}</div>
+            <div class="option-copy">
               <div class="option-name">${esc(b.full_name)}</div>
-              <div class="option-meta">Disponible para este servicio</div>
+              <div class="option-meta">${icon('check-circle')}<span>Disponible para este servicio</span></div>
             </div>
           </div>
-          <span class="option-check">✓</span>
+          <span class="option-check">${icon('check')}</span>
         </button>
       `;
     }).join('');
@@ -2334,6 +3486,7 @@ function renderDateStrip(){
   const maxDays = Math.min(Math.max(parseInt(pubState.shop?.booking_days_ahead) || 30, 1), 60);
   const today = new Date();
   if(!pubState.selectedDate) pubState.selectedDate = ymd(today);
+  const strip = $('#dateStrip');
 
   const items = [];
   for(let i = 0; i < maxDays; i++){
@@ -2350,7 +3503,11 @@ function renderDateStrip(){
       </button>
     `);
   }
-  $('#dateStrip').innerHTML = items.join('');
+  strip.innerHTML = items.join('');
+  const selected = strip.querySelector('.date-pill.selected');
+  if(selected){
+    strip.scrollLeft = Math.max(0, selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2);
+  }
 }
 
 function selectDate(ds){
@@ -2367,7 +3524,7 @@ async function loadBusySlotsAndRender(){
   const container = $('#slotsContainer');
   const legend = $('#slotsLegend');
   if(legend) legend.classList.add('hidden');
-  container.innerHTML = '<div class="empty-note" style="grid-column:1/-1">Cargando horarios...</div>';
+  container.innerHTML = Array.from({ length: 9 }).map(() => '<div class="slot-skeleton skeleton" aria-hidden="true"></div>').join('');
   try {
     let q = sb.from('appointments')
       .select('appointment_time, duration_minutes, barber_id, status')
@@ -2422,7 +3579,7 @@ function renderTimeSlots(){
     if(row){
       if(row.active === false){
         if(legend) legend.classList.add('hidden');
-        $('#slotsContainer').innerHTML = '<div class="empty-note" style="grid-column:1/-1">El barbero seleccionado no atiende este día.</div>';
+        $('#slotsContainer').innerHTML = `<div class="empty-note" style="grid-column:1/-1">${icon('calendar')}<strong>No atiende este día</strong><span>Prueba con otra fecha o elige otro barbero.</span></div>`;
         return;
       }
       if(row.start_time) startMin = toMin(row.start_time.slice(0,5));
@@ -2436,7 +3593,7 @@ function renderTimeSlots(){
     pubState.selectedDate >= t.start_date && pubState.selectedDate <= t.end_date
   )){
     if(legend) legend.classList.add('hidden');
-    $('#slotsContainer').innerHTML = '<div class="empty-note" style="grid-column:1/-1">El barbero no está disponible en esta fecha.</div>';
+    $('#slotsContainer').innerHTML = `<div class="empty-note" style="grid-column:1/-1">${icon('calendar')}<strong>No disponible en esta fecha</strong><span>El barbero no está disponible. Elige otro día.</span></div>`;
     return;
   }
 
@@ -2475,7 +3632,7 @@ function renderTimeSlots(){
 
   if(!slots.length){
     if(legend) legend.classList.add('hidden');
-    $('#slotsContainer').innerHTML = '<div class="empty-note" style="grid-column:1/-1">Sin horarios disponibles para este día.</div>';
+    $('#slotsContainer').innerHTML = `<div class="empty-note" style="grid-column:1/-1">${icon('clock')}<strong>Sin horarios este día</strong><span>Prueba con otra fecha.</span></div>`;
     return;
   }
 
@@ -2523,28 +3680,100 @@ function selectTime(hhmm){
   pubState.stepTimer = setTimeout(() => nextStep(), 190);
 }
 
+function ticketMarkup({ svc, barb, confirmed = false, stampText = '', note = '', showTotal = true } = {}){
+  const showPrices = pubState.config.show_prices !== false;
+  const currency = pubState.shop?.currency || '$';
+  const dateObj = pubState.selectedDate ? new Date(pubState.selectedDate + 'T00:00:00') : null;
+  const dow = dateObj ? dateObj.toLocaleDateString('es', { weekday:'short' }).replace('.','').toUpperCase() : '—';
+  const dom = dateObj ? String(dateObj.getDate()).padStart(2,'0') : '··';
+  const mon = dateObj ? dateObj.toLocaleDateString('es', { month:'short' }).replace('.','') : '';
+  const duration = Number(svc?.duration_minutes) || 30;
+  const showBarber = pubState.config.show_barbers !== false && pubState.barbers.length > 0;
+  const barberName = barb?.full_name || 'Cualquiera disponible';
+  const total = `${currency ? currency + ' ' : '$'}${Number(svc?.price || 0).toFixed(0)}`;
+  const stamp = stampText || (confirmed ? 'Confirmada' : 'Por confirmar');
+  const noteText = note || pubState.shop?.address || 'Revisa los datos antes de confirmar tu cita.';
+
+  return `
+    <div class="ticket ${confirmed ? 'is-confirmed' : ''}">
+      <div class="ticket-top">
+        <div class="ticket-date">
+          <span class="ticket-dow">${esc(dow)}</span>
+          <span class="ticket-day">${esc(dom)}</span>
+          <span class="ticket-month">${esc(mon)}</span>
+        </div>
+        <div class="ticket-info">
+          <span class="ticket-kicker">${confirmed ? 'Cita agendada' : 'Tu próxima cita'}</span>
+          <div class="ticket-title">${esc(svc?.name || 'Elige tu servicio')}</div>
+          ${showBarber ? `<div class="ticket-line">${icon('user')}<span>${esc(barberName)}</span></div>` : ''}
+          <div class="ticket-line">${icon('clock')}<span>${esc(pubState.selectedTime || 'Elige una hora')} · ${duration} min</span></div>
+        </div>
+      </div>
+      <div class="ticket-note">${icon('pin')}<span>${esc(noteText)}</span></div>
+      <div class="ticket-perf"></div>
+      <div class="ticket-foot">
+        ${showPrices || !confirmed
+          ? `<div class="ticket-total"><span class="ticket-total-label">${showPrices && svc ? 'Total' : 'Estado'}</span><strong>${showPrices && svc ? esc(total) : esc(confirmed ? 'Agendada' : 'Elige un servicio')}</strong></div>`
+          : `<div class="ticket-total"><span class="ticket-total-label">Reserva</span><strong>${esc(barberName)}</strong></div>`}
+        <span class="ticket-stamp">${esc(stamp)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function updateSideTicket(){
+  const box = $('#sideTicket');
+  const rows = $('#sideTicketRows');
+  if(!box || !rows) return;
+  const clientVisible = pubState.client
+    && !$('#clientArea').classList.contains('hidden')
+    && $('#tabSuccess').classList.contains('hidden');
+  if(!clientVisible){
+    box.classList.add('hidden');
+    return;
+  }
+
+  const svc = pubState.services.find(s => String(s.id) === String(pubState.selectedServiceId));
+  const barb = pubState.barbers.find(b => String(b.id) === String(pubState.selectedBarberId));
+  const showBarber = pubState.config.show_barbers !== false && pubState.barbers.length > 0;
+
+  const entries = [];
+  if(svc) entries.push(['Servicio', svc.name]);
+  if(showBarber) entries.push(['Barbero', barb?.full_name || 'Cualquiera disponible']);
+  if(pubState.selectedDate){
+    const label = new Date(pubState.selectedDate + 'T00:00:00').toLocaleDateString('es', { weekday:'short', day:'numeric', month:'short' });
+    entries.push(['Fecha', label]);
+  }
+  if(pubState.selectedTime) entries.push(['Hora', pubState.selectedTime]);
+
+  if(!entries.length){
+    rows.innerHTML = '<p class="side-empty">Elige un servicio y un horario. Tu cita se irá armando aquí.</p>';
+  } else {
+    rows.innerHTML = entries.map(([label, value]) => `
+      <div class="side-row"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>
+    `).join('');
+  }
+  box.classList.remove('hidden');
+}
+
 function renderSummary(){
   const svc = pubState.services.find(s => String(s.id) === String(pubState.selectedServiceId));
   const barb = pubState.barbers.find(b => String(b.id) === String(pubState.selectedBarberId));
-  const currency = pubState.shop?.currency || '$';
-  const showPrices = pubState.config.show_prices !== false;
+  const prev = pubState.reschedulingAppointment;
 
-  const dateLabel = pubState.selectedDate
-    ? new Date(pubState.selectedDate + 'T00:00:00').toLocaleDateString('es', { weekday:'short', day:'numeric', month:'short' })
-    : '—';
-
-  const prevInfo = pubState.reschedulingAppointment
-    ? `<div class="summary-row"><span>Horario anterior</span><strong style="text-decoration:line-through;color:var(--text-muted)">${esc(pubState.reschedulingAppointment.appointment_date)} · ${esc(String(pubState.reschedulingAppointment.appointment_time || '').slice(0,5))}</strong></div>`
+  const prevLabel = prev
+    ? `Horario anterior: ${prev.appointment_date} · ${String(prev.appointment_time || '').slice(0,5)}`
     : '';
 
-  $('#bookingSummary').innerHTML = `
-    <div class="summary-row"><span>Servicio</span><strong>${esc(svc?.name || 'Selecciona uno')}</strong></div>
-    ${pubState.config.show_barbers !== false && pubState.barbers.length ? `<div class="summary-row"><span>Barbero</span><strong>${esc(barb?.full_name || 'Cualquiera disponible')}</strong></div>` : ''}
-    ${prevInfo}
-    <div class="summary-row"><span>${pubState.reschedulingAppointment ? 'Nueva fecha' : 'Fecha'}</span><strong>${esc(dateLabel)}</strong></div>
-    <div class="summary-row"><span>${pubState.reschedulingAppointment ? 'Nueva hora' : 'Hora'}</span><strong>${esc(pubState.selectedTime || 'Selecciona una')}</strong></div>
-    ${showPrices && svc ? `<div class="summary-row"><span>Total</span><strong>${currency ? currency + ' ' : '$'}${Number(svc.price || 0).toFixed(0)}</strong></div>` : ''}
-  `;
+  const wrap = $('#bookingSummary');
+  wrap.classList.toggle('is-empty', !svc);
+  wrap.innerHTML = ticketMarkup({
+    svc,
+    barb,
+    stampText: prev ? 'Cambio' : '',
+    note: prevLabel
+  });
+  updateSideTicket();
 }
 
 async function submitBooking(){
@@ -2557,7 +3786,7 @@ async function submitBooking(){
   const isReschedule = Boolean(pubState.reschedulingAppointment?.id);
   const btn = $('#confirmBookingBtn');
   btn.disabled = true;
-  btn.textContent = isReschedule ? 'Reagendando...' : 'Agendando...';
+  setBtnText(btn, isReschedule ? 'Reagendando...' : 'Agendando...');
 
   const barb = pubState.barbers.find(b => String(b.id) === String(pubState.selectedBarberId));
   const notes = $('#bookingNotes').value.trim() || null;
@@ -2631,7 +3860,7 @@ async function submitBooking(){
     showSuccessScreen(svc, barb, false, isReschedule);
   } finally {
     btn.disabled = false;
-    btn.textContent = pubState.reschedulingAppointment ? 'Confirmar nuevo horario' : 'Confirmar reserva';
+    setBtnText(btn, pubState.reschedulingAppointment ? 'Confirmar nuevo horario' : 'Confirmar reserva');
   }
 }
 
@@ -2639,6 +3868,7 @@ function showSuccessScreen(svc, barb, savedInDb, wasRescheduled = false){
   $('#tabBook').classList.add('hidden');
   $('#tabMine').classList.add('hidden');
   $('#tabSuccess').classList.remove('hidden');
+  document.querySelector('.tabs')?.classList.add('hidden');
 
   const dateLabel = new Date(pubState.selectedDate + 'T00:00:00').toLocaleDateString('es', { weekday:'long', day:'numeric', month:'long' });
   const barbText = barb ? ` con ${barb.full_name}` : '';
@@ -2648,11 +3878,21 @@ function showSuccessScreen(svc, barb, savedInDb, wasRescheduled = false){
     ? `${pubState.client.name}, tu cita de ${svc.name}${barbText} quedó ${wasRescheduled ? 'reagendada' : 'agendada'} para el ${dateLabel} a las ${pubState.selectedTime}.`
     : `Tu solicitud ${wasRescheduled ? 'de reagendado ' : ''}de ${svc.name}${barbText} para el ${dateLabel} a las ${pubState.selectedTime} está lista. Envíala por WhatsApp para confirmarla al instante.`;
 
+  const successNote = pubState.shop?.address
+    || (savedInDb ? 'Te esperamos 5 minutos antes de tu cita.' : 'Envía el detalle por WhatsApp para confirmar.');
+  $('#successTicket').innerHTML = ticketMarkup({
+    svc,
+    barb,
+    confirmed: true,
+    stampText: wasRescheduled ? 'Reagendada' : 'Confirmada',
+    note: successNote
+  });
+
   const payBox = $('#paymentInfoBox');
   if(pubState.shop?.payment_qr_url || pubState.shop?.payment_instructions){
     payBox.innerHTML = `
-      <strong style="font-size:13px">Información de pago</strong>
-      ${pubState.shop.payment_instructions ? `<p style="font-size:12px;color:var(--text-muted);margin:6px 0 0">${esc(pubState.shop.payment_instructions)}</p>` : ''}
+      <div class="qr-payment-title">${icon('qr')}Información de pago</div>
+      ${pubState.shop.payment_instructions ? `<p>${esc(pubState.shop.payment_instructions)}</p>` : ''}
       ${pubState.shop.payment_qr_url ? `<img src="${esc(pubState.shop.payment_qr_url)}" alt="QR de pago">` : ''}
     `;
     payBox.classList.remove('hidden');
@@ -2669,17 +3909,24 @@ function showSuccessScreen(svc, barb, savedInDb, wasRescheduled = false){
     const verb = wasRescheduled ? 'Acabo de reagendar mi cita de' : 'Acabo de reservar';
     const msg = `Hola ${pubState.shop.name || 'la barbería'} 👋 Soy ${pubState.client.name} (${pubState.client.phone}). ${verb} ${svc.name}${barbText} para el ${pubState.selectedDate} a las ${pubState.selectedTime}.\n\nMi acceso rápido: ${quickLink}`;
     waBtn.href = `https://wa.me/${shopDigits}?text=${encodeURIComponent(msg)}`;
-    waBtn.textContent = wasRescheduled ? 'Avisar cambio por WhatsApp' : 'Enviar comprobante / detalle por WhatsApp';
+    setBtnText(waBtn, wasRescheduled ? 'Avisar cambio por WhatsApp' : 'Enviar detalle por WhatsApp');
     waBtn.classList.remove('hidden');
   } else {
     waBtn.classList.add('hidden');
   }
+
+  // Dejar el asistente listo para una nueva reserva sin reutilizar el horario confirmado.
+  pubState.selectedTime = '';
+  pubState.wizardStep = 0;
+  $('#bookingNotes').value = '';
+  setBtnText($('#confirmBookingBtn'), 'Confirmar reserva');
+  updateSideTicket();
 }
 
 function resetBookingFlow(){
   pubState.reschedulingAppointment = null;
   $('#rescheduleBanner')?.classList.add('hidden');
-  $('#confirmBookingBtn').textContent = 'Confirmar reserva';
+  setBtnText($('#confirmBookingBtn'), 'Confirmar reserva');
   pubState.selectedTime = '';
   pubState.wizardStep = 0;
   $('#bookingNotes').value = '';
@@ -2689,7 +3936,7 @@ function resetBookingFlow(){
 
 async function loadMyAppointments(){
   const list = $('#myAppointmentsList');
-  list.innerHTML = '<div class="empty-note">Cargando tus citas...</div>';
+  list.innerHTML = Array.from({ length: 3 }).map(() => '<div class="skeleton skeleton-row" aria-hidden="true"></div>').join('');
   try {
     let q = sb.from('appointments')
       .select('*')
@@ -2708,60 +3955,74 @@ async function loadMyAppointments(){
     if(error) throw error;
     const rows = data || [];
     if(!rows.length){
-      list.innerHTML = '<div class="empty-note">Aún no tienes citas registradas con este teléfono.</div>';
+      list.innerHTML = `<div class="empty-note empty-appointments">${icon('calendar')}<strong>Todavía no tienes citas</strong><span>Cuando reserves, tu historial aparecerá aquí.</span></div>`;
       return;
     }
 
     const labels = { pending:'Pendiente', confirmed:'Confirmada', completed:'Completada', cancelled:'Cancelada' };
     list.innerHTML = rows.map(a => {
       const svc = pubState.services.find(s => String(s.id) === String(a.service_id));
-      const d = a.appointment_date ? new Date(a.appointment_date + 'T00:00:00').toLocaleDateString('es', { day:'numeric', month:'short' }) : '';
+      const dateObj = a.appointment_date ? new Date(a.appointment_date + 'T00:00:00') : null;
+      const dom = dateObj ? String(dateObj.getDate()).padStart(2, '0') : '—';
+      const mon = dateObj ? dateObj.toLocaleDateString('es', { month:'short' }).replace('.', '') : '';
       const st = a.status || 'pending';
       const canReschedule = st === 'pending' || st === 'confirmed';
       return `
-        <div class="option-item" style="cursor:default">
-          <div>
+        <article class="appointment-item">
+          <div class="appointment-date">
+            <strong>${esc(dom)}</strong>
+            <span>${esc(mon)}</span>
+          </div>
+          <div class="appointment-info">
             <div class="option-name">${esc(svc?.name || 'Reserva')}</div>
-            <div class="option-meta">${esc(d)} · ${esc(String(a.appointment_time || '').slice(0,5))}</div>
+            <div class="option-meta">${icon('clock')}<span>${esc(String(a.appointment_time || '').slice(0,5))}</span></div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-            ${canReschedule ? `<button type="button" class="link-btn" onclick="startRescheduleById('${a.id}')">Reagendar</button>` : ''}
+          <div class="appointment-actions">
             <span class="status-badge status-${esc(st)}">${esc(labels[st] || st)}</span>
+            ${canReschedule ? `<button type="button" class="link-btn" onclick="startRescheduleById('${a.id}')">${icon('refresh')}Reagendar</button>` : ''}
           </div>
-        </div>
+        </article>
       `;
     }).join('');
   } catch(e){
-    list.innerHTML = '<div class="empty-note">No se pudo consultar el historial en línea en este momento.</div>';
+    list.innerHTML = `<div class="empty-note">${icon('alert')}<strong>No pudimos cargar tus citas</strong><span>Revisa tu conexión e inténtalo de nuevo.</span></div>`;
   }
 }
 
 async function bootForCurrentUrl(){
+  document.body.classList.remove('is-client');
   $('#constructionView').classList.add('hidden');
   $('#notFoundView').classList.add('hidden');
   $('#bookingMain').classList.add('hidden');
   $('#registerView').classList.add('hidden');
   $('#clientArea').classList.add('hidden');
+  updateSideTicket();
   pubState.selectedServiceId = null;
   pubState.selectedBarberId = '';
   pubState.selectedTime = '';
 
-  const ok = await loadPublicShop();
-  if(ok){
-    const cfg = pubState.config || {};
-    const disabled = pubState.shop.public_booking_enabled === false;
-    if(cfg.under_construction === true || disabled){
-      if(disabled && cfg.under_construction !== true){
-        pubState.config.construction_title = 'Reservas pausadas';
-        pubState.config.construction_message = 'Por el momento las reservas online están pausadas. Contáctanos directamente para agendar.';
+  try {
+    const ok = await loadPublicShop();
+    if(ok){
+      const cfg = pubState.config || {};
+      const disabled = pubState.shop.public_booking_enabled === false;
+      if(cfg.under_construction === true || disabled){
+        if(disabled && cfg.under_construction !== true){
+          pubState.config.construction_title = 'Reservas pausadas';
+          pubState.config.construction_message = 'Por el momento las reservas online están pausadas. Contáctanos directamente para agendar.';
+        }
+        showConstructionState();
+      } else {
+        await loadPublicCatalog();
+        await renderClientOrRegister();
       }
-      showConstructionState();
-    } else {
-      await loadPublicCatalog();
-      await renderClientOrRegister();
     }
+  } catch(e){
+    console.warn('No se pudo cargar la página pública:', e);
+    showToast('No pudimos cargar la página. Revisa tu conexión.', 'error');
+  } finally {
+    hidePageLoader();
   }
-  setTimeout(() => $('#pageLoader').classList.add('hidden'), 200);
 }
 
 async function initPublicBooking(){
@@ -2794,8 +4055,16 @@ window.addEventListener('appinstalled', () => {
   $('#pwaQuickBar')?.classList.add('hidden');
   $('#iosInstallBanner')?.classList.add('hidden');
 });
-window.addEventListener('hashchange', () => bootForCurrentUrl());
-window.addEventListener('popstate', () => bootForCurrentUrl());
+let historyBootTimer = null;
+function bootFromHistory(){
+  clearTimeout(historyBootTimer);
+  historyBootTimer = setTimeout(() => {
+    showPageLoader();
+    bootForCurrentUrl();
+  }, 40);
+}
+window.addEventListener('hashchange', bootFromHistory);
+window.addEventListener('popstate', bootFromHistory);
 initPublicBooking();
 </script>
 </body>
