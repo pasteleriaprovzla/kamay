@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kamay-reservas-v5';
+const CACHE_NAME = 'kamay-reservas-v6';
 const SHELL_ASSETS = [
   '/reservas-manifest.json',
   '/fondo2.png',
