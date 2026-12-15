@@ -579,12 +579,15 @@ input:focus,textarea:focus,select:focus{
   font-size:18px;line-height:1;
 }
 #clientAvatar{position:relative;cursor:pointer;padding:0;width:44px;height:44px}
-#clientAvatar::after{content:'+';position:absolute;bottom:-2px;right:-3px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#191715;font:700 16px/18px sans-serif}
+#clientAvatar:is(:hover,:focus-visible){border-color:var(--accent)}
+#clientAvatar:active{transform:scale(.96)}
 #clientAvatar img,#photoPreview img{width:100%;height:100%;min-width:0;min-height:0;border-radius:50%;object-fit:cover}
 #photoDialog{margin:auto;width:min(90vw,360px);max-height:90dvh;padding:22px;border-radius:24px;border:1px solid var(--line);background:var(--panel-solid);color:var(--text);text-align:center;overflow:auto}
 #photoDialog::backdrop{background:rgba(0,0,0,.7)}
-#photoDialog p{font-size:14px;line-height:1.45;margin:10px 0 15px}
-#photoPreview{width:108px;height:108px;margin:14px auto;font-size:42px}
+#photoTitle{font:400 28px/1.1 var(--font-display)}
+#photoDialog p{font-size:13px;line-height:1.45;margin:4px auto 16px;color:var(--text-muted);max-width:32ch}
+#photoDialog #photoPick{display:flex;justify-content:center;margin:0 auto;min-height:44px;color:var(--accent)}
+#photoPreview{width:108px;height:108px;margin:18px auto 0;font-size:42px}
 #photoDialog .link-btn{margin:8px auto}
 #photoPin{text-transform:uppercase;text-align:center;letter-spacing:2px;width:100%}
 #photoStatus{font-size:14px;line-height:1.4;margin:6px 0;color:var(--accent)}
@@ -1889,17 +1892,17 @@ body.mode-directory .side{display:none!important}
         <!-- Flujo autenticado por teléfono -->
         <section id="clientArea" class="hidden">
           <div class="client-pill">
-            <button type="button" class="client-avatar" id="clientAvatar" onclick="openProfilePhoto()" aria-label="Agregar o cambiar foto de perfil" title="Foto de perfil">C</button>
+            <button type="button" class="client-avatar" id="clientAvatar" onclick="openProfilePhoto()" aria-label="Abrir configuración de perfil" aria-haspopup="dialog" aria-controls="photoDialog" title="Configuración de perfil">C</button>
             <dialog id="photoDialog" aria-labelledby="photoTitle">
-              <h3 id="photoTitle">Foto de perfil</h3>
+              <h3 id="photoTitle">Configuración de perfil</h3>
               <div id="photoPreview" class="client-avatar"></div>
-              <p>La verás aquí y en tu ficha de cliente de la barbería.</p>
+              <button type="button" id="photoPick" autofocus class="link-btn" onclick="document.getElementById('photoFile').click()">Elegir foto</button>
+              <p>Tu foto aparecerá aquí y en tu ficha de cliente de la barbería.</p>
               <div id="photoAccess" class="field">
                 <label for="photoPin">Pide al barbero el código para vincular este dispositivo.</label>
                 <input id="photoPin" placeholder="Código de 10 caracteres" maxlength="10" autocomplete="off" spellcheck="false">
               </div>
               <input id="photoFile" type="file" class="hidden" accept="image/jpeg,image/png,image/webp" onchange="preparePhoto(this)">
-              <button type="button" id="photoPick" class="link-btn" onclick="document.getElementById('photoFile').click()">Elegir imagen</button>
               <div id="photoStatus" role="status"></div>
               <button type="button" class="btn-primary" id="photoSave" onclick="saveProfilePhoto()" disabled>Guardar foto</button>
               <button type="button" class="link-btn" id="photoClose" onclick="document.getElementById('photoDialog').close()">Cancelar</button>
@@ -3542,7 +3545,7 @@ function openProfilePhoto(){
  }
  $('#photoStatus').textContent='';
  $('#photoSave').disabled=true;
- $('#photoPick').textContent=existing?'Cambiar imagen':'Elegir imagen';
+ $('#photoPick').textContent=existing?'Cambiar foto':'Elegir foto';
  d.showModal();
 }
 async function compressProfilePhoto(file){
