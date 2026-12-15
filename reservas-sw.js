@@ -1,7 +1,6 @@
 const CACHE_NAME = 'kamay-reservas-v6';
 const SHELL_ASSETS = [
   '/reservas-manifest.json',
-  '/fondo2.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
