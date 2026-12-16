@@ -3520,13 +3520,28 @@ function paintPhoto(target,blob){
  img.src=url;
  target.replaceChildren(img);
 }
+let avatarKey=null;
+function photoCacheKey(key){return key+'.preview'}
 async function restorePhoto(){
- const file=photoPath(),run=++photoRun;
- if(!file)return;
+ const key=profileKey(),file=photoPath(),run=++photoRun;
+ if(!key || !file)return;
+ const current=()=>run===photoRun && key===profileKey() && file===photoPath();
+ const avatar=$('#clientAvatar');
+ const cacheKey=photoCacheKey(key);
+ const cached=await loadIdbValue(cacheKey);
+ if(!current())return;
+ if(cached?.file===file && cached.blob instanceof Blob && !avatar.querySelector('img')){
+   paintPhoto(avatar,cached.blob);
+ }
  try{
-   const {data,error}=await sb.storage.from('client-avatars').download(file,{cache:'no-store'});
-   if(!error && data && run===photoRun && file===photoPath())paintPhoto($('#clientAvatar'),data);
- }catch{}
+   const {data,error}=await sb.storage.from('client-avatars').download(file,undefined,{cache:'no-store'});
+   if(!current())return;
+   if(error || !data?.size)throw error || Error('empty');
+   paintPhoto(avatar,data);
+   await saveIdbValue(cacheKey,{file,blob:data});
+ }catch{
+   if(current() && !avatar.querySelector('img'))showToast('No se pudo cargar la foto de perfil.','info');
+ }
 }
 function openProfilePhoto(){
  if(!profileKey()){showToast('Espera a que se sincronice tu ficha de cliente.','info');return}
@@ -3537,7 +3552,7 @@ function openProfilePhoto(){
  $('#photoAccess').classList.toggle('hidden',!!photoPath());
  $('#photoPreview').textContent=$('#clientAvatar').textContent;
  const existing=$('#clientAvatar img');
- if(existing){
+ if(existing && existing.complete && existing.naturalWidth){
    const canvas=document.createElement('canvas');
    canvas.width=canvas.height=216;
    canvas.getContext('2d').drawImage(existing,0,0,216,216);
@@ -3612,7 +3627,10 @@ async function saveProfilePhoto(){
    if(error)throw error;
    if(key!==profileKey())return;
    ++photoRun;
+   avatarKey=key;
    paintPhoto($('#clientAvatar'),blob);
+   await saveIdbValue(photoCacheKey(key),{file:filename,blob});
+   if(key!==profileKey())return;
    pendingPhoto=null;
    d.close();
    showToast('Foto de perfil guardada','success');
@@ -3627,8 +3645,14 @@ function updateClientHeaderPill(){
   const visitsTxt = visits > 0 ? ` · ${visits} ${visits===1?'visita':'visitas'}` : '';
   $('#clientPhoneDisplay').textContent = `Sesión iniciada · ${pubState.client.phone}${visitsTxt}`;
   const avatar = $('#clientAvatar');
-  if(avatar) avatar.textContent = String(name).trim().charAt(0).toUpperCase() || 'C';
-  restorePhoto();
+  const key=profileKey();
+  if(avatar && (key!==avatarKey || !avatar.querySelector('img'))){
+    avatar.textContent = String(name).trim().charAt(0).toUpperCase() || 'C';
+  }
+  if(key!==avatarKey){
+    avatarKey=key;
+    restorePhoto();
+  }
   document.body.classList.add('is-client');
   updateBiometricUI();
   updateSideTicket();
@@ -3636,7 +3660,12 @@ function updateClientHeaderPill(){
 
 function switchClientAccount(){
   if(!confirm('¿Cerrar sesión en este dispositivo? Podrás volver a entrar con tu huella o tu número de teléfono.')) return;
-  if(profileKey()){try{localStorage.removeItem(profileKey())}catch{}}
+  const key=profileKey();
+  if(key){
+    deleteIdbValue(photoCacheKey(key));
+    try{localStorage.removeItem(key)}catch{}
+  }
+  avatarKey=null;
   ++photoRun;
   $('#clientAvatar').textContent='C';
   $('#photoPreview').replaceChildren();
