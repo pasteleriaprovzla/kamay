@@ -27,6 +27,8 @@
    --------------------------------------------------------------- */
 
 :root{
+  --cover-cut:url('./corte-kamay.webp');
+  --cover-chair:url('./sillon-kamay.webp');
   --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
   --font-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -297,7 +299,7 @@ button:disabled{cursor:not-allowed}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.hero-welcome,.hero-meta,.hero-ornament{display:none}
+.hero-welcome,.hero-meta{display:none}
 .side-hours,.pwa-quick-card,.side-ticket{display:none}
 
 /* Mobile Topbar Right Actions */
@@ -404,10 +406,10 @@ button:disabled{cursor:not-allowed}
   overscroll-behavior-y:contain;
   display:flex;
   flex-direction:column;
-  justify-content:center;
-  padding:clamp(16px,4vw,26px);
+  justify-content:flex-start;
+  padding:clamp(20px,4vw,48px);
 }
-.auth-inner{width:100%;max-width:400px;margin:0 auto}
+.auth-inner{width:100%;max-width:430px;margin:auto}
 .auth-shop-strip{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
   padding:9px 12px;border-radius:11px;margin-bottom:18px;
@@ -420,22 +422,6 @@ button:disabled{cursor:not-allowed}
 @media(min-width:900px){
   .auth-shop-strip{display:none!important}
 }
-.auth-seal{
-  width:50px;height:50px;border-radius:50%;
-  display:grid;place-items:center;
-  color:var(--accent);
-  border:1px solid var(--accent-line);
-  background:radial-gradient(circle, var(--accent-soft), transparent 72%);
-  margin-bottom:14px;
-  position:relative;
-}
-.auth-seal::after{
-  content:'';position:absolute;inset:-4px;border-radius:50%;
-  border:1px dashed color-mix(in srgb, var(--accent) 20%, transparent);
-}
-.auth-seal .icon{width:21px;height:21px}
-.auth-title{margin-bottom:0;font-size:clamp(28px,6vw,34px)}
-.auth-form{margin-top:16px}
 .auth-privacy{
   display:flex;align-items:center;gap:7px;
   margin-top:12px;font-size:11px;line-height:1.4;color:var(--text-dim);
@@ -1254,13 +1240,9 @@ input:focus,textarea:focus,select:focus{
 .directory-card{
   flex:1;min-height:0;max-width:100%;
   display:flex;flex-direction:column;overflow:hidden;
-  padding:16px;
+  padding:0;
 }
-.directory-head{
-  flex:none;
-  display:flex;align-items:center;gap:12px;
-}
-.directory-mark,.construction-icon{
+.construction-icon{
   width:46px;height:46px;border-radius:50%;flex:none;
   display:grid;place-items:center;
   color:var(--accent);
@@ -1268,17 +1250,17 @@ input:focus,textarea:focus,select:focus{
   background:radial-gradient(circle,var(--accent-soft),transparent 74%);
   position:relative;
 }
-.directory-mark::after,.construction-icon::after{
+.construction-icon::after{
   content:'';position:absolute;inset:-4px;border-radius:50%;
   border:1px dashed color-mix(in srgb,var(--accent) 20%, transparent);
 }
-.directory-mark .icon,.construction-icon .icon{width:20px;height:20px}
+.construction-icon .icon{width:20px;height:20px}
 .construction-card{
   margin:auto 0;text-align:center;
   padding:clamp(24px,6vw,38px) clamp(18px,5vw,28px);
 }
 .construction-card .construction-icon{width:60px;height:60px;margin:0 auto 14px}
-.construction-card h2,.directory-card h2{
+.construction-card h2{
   font-family:var(--font-display,'Instrument Serif',Georgia,serif);
   font-weight:400;font-size:clamp(26px,5.5vw,34px);
   line-height:1.03;letter-spacing:-.015em;margin-bottom:4px;
@@ -1287,56 +1269,8 @@ input:focus,textarea:focus,select:focus{
   font-size:13px;line-height:1.55;color:var(--text-muted);
   max-width:42ch;margin:0 auto 18px;
 }
-.directory-head p{font-size:12px;line-height:1.4;color:var(--text-muted)}
 .construction-card .btn-primary{max-width:300px;margin:0 auto}
-.search-wrap{flex:none;position:relative;margin:12px 0 10px}
-.search-wrap input{padding-left:38px;background:var(--surface)}
-.search-icon{
-  position:absolute;left:13px;top:50%;transform:translateY(-50%);
-  display:flex;align-items:center;color:var(--text-dim);pointer-events:none;
-}
-.search-icon .icon{width:15px;height:15px}
-.shop-dir-list{
-  flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;
-  -webkit-overflow-scrolling:touch;
-  display:grid;grid-template-columns:1fr;gap:7px;align-content:start;
-  text-align:left;padding-right:2px;
-}
-.shop-dir-item{
-  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
-  padding:10px 12px;border-radius:12px;
-  background:var(--surface);border:1px solid var(--line);
-  transition:border-color .18s ease,background .18s ease,transform .12s ease;
-}
-.shop-dir-item:hover{border-color:var(--line-strong);background:var(--surface-2)}
-.shop-dir-item:active{transform:scale(.985)}
-.shop-dir-logo{
-  width:40px;height:40px;border-radius:50%;flex:none;overflow:hidden;
-  display:grid;place-items:center;
-  background:var(--surface-2);
-  border:1px solid var(--accent-line);
-  color:var(--accent);
-  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
-  font-size:16px;line-height:1;
-}
-.shop-dir-logo img{width:100%;height:100%;object-fit:cover}
-.shop-dir-info{flex:1;min-width:0}
-.shop-dir-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-dir-sub{
-  display:flex;align-items:center;gap:4px;
-  font-size:11px;color:var(--text-muted);margin-top:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.shop-dir-sub .icon{width:11px;height:11px;color:var(--accent);opacity:.8;flex:none}
-.shop-dir-address{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shop-dir-sub .status-dot{width:5px;height:5px;border-radius:50%;background:var(--success);flex:none}
-.shop-dir-sub .status-dot.soon{background:var(--warn)}
-.shop-dir-arrow{
-  width:28px;height:28px;border-radius:50%;flex:none;
-  display:grid;place-items:center;
-  border:1px solid var(--line);color:var(--accent);
-}
-.shop-dir-arrow .icon{width:13px;height:13px}
+
 
 /* ---------------------------------------------------------------
    PWA Install & Shop Info Bottom Sheet Modals
@@ -1517,7 +1451,6 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
 @media(min-width:520px){
   #servicesContainer.option-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .slots-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-  .shop-dir-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .ticket-top{grid-template-columns:92px minmax(0,1fr);padding:16px 18px 14px}
   .ticket-day{font-size:50px}
 }
@@ -1526,30 +1459,14 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
 @media(min-width:900px){
   .app-shell{
     display:grid;
-    grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);
-    gap:clamp(26px,4vw,56px);
     align-items:stretch;
-    max-width:1200px;
-    padding:clamp(18px,3.2vh,32px) clamp(24px,4vw,52px);
   }
   .side{
     border-bottom:0;
     padding:0;
-    display:flex;align-items:center;
     overflow-y:auto;scrollbar-width:none;
   }
   .side::-webkit-scrollbar{display:none}
-  .side-inner{
-    display:block;
-    width:100%;max-width:440px;
-    padding-right:clamp(22px,3.2vw,42px);
-    position:relative;
-  }
-  .side-inner::after{
-    content:'';position:absolute;right:0;top:6%;bottom:6%;width:1px;
-    background:linear-gradient(180deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
-    pointer-events:none;
-  }
   .top-actions{display:none}
   .hero{display:block;cursor:default}
   .hero-logo-wrap{margin-bottom:20px}
@@ -1573,12 +1490,6 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
   .meta-pill:hover{color:var(--text)}
   .meta-pill .icon{width:13px;height:13px;color:var(--accent)}
   .meta-pill span{max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .hero-ornament{
-    display:flex;align-items:center;gap:10px;
-    margin-top:18px;color:var(--accent);opacity:.62;
-  }
-  .hero-ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
-  .hero-ornament .icon{width:15px;height:15px}
   .side-hours:not(.hidden){display:flex;margin-top:18px;padding:12px 0}
   .pwa-quick-card:not(.hidden){display:flex}
   .side-ticket:not(.hidden){display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
@@ -1598,16 +1509,6 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
   .slots-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   #barbersContainer.option-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .toast{bottom:24px}
-}
-
-/* Directory mode: hide the shop-window column */
-body.mode-directory .side{display:none!important}
-@media(min-width:900px){
-  body.mode-directory .app-shell{
-    grid-template-columns:1fr;
-    max-width:780px;
-    padding:28px 24px;
-  }
 }
 
 /* Small / Compact phones */
@@ -1638,6 +1539,223 @@ body.mode-directory .side{display:none!important}
 .privacy-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;line-height:1.45;text-align:center;padding:6px 0;flex:none}
 .privacy-links a{font:inherit;font-size:12px;font-weight:600;color:var(--accent);padding:7px 3px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .privacy-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Portada del directorio */
+body.mode-directory .side{display:none!important}
+body.mode-directory .app-shell{
+  display:flex;max-width:none;padding:0;gap:0;
+  background:#100f0e;color:#faf6ef;
+}
+body.mode-directory .main-col{padding:0}
+.directory-card{
+  --gutter:max(clamp(20px,7vw,104px),calc((100% - 1190px)/2));
+  --accent:#ecc58a;--text:#faf6ef;--text-muted:#ccc3b8;--line:#ffffff24;
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.directory-cover{
+  position:relative;isolation:isolate;flex:none;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:clamp(430px,63svh,720px);padding:0 var(--gutter) clamp(34px,6vh,76px);
+  color:#fff9ee;background:#100e0d;
+}
+.directory-cover::before,.directory-cover::after{
+  position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;
+}
+.directory-cover::before{
+  background:var(--cover-cut) right 19% / cover no-repeat;
+  left:max(0px,calc(100% - 1650px));
+}
+.directory-cover::after{
+  background:linear-gradient(90deg,rgba(12,10,8,.92),rgba(12,10,8,.66) 29%,transparent 61%),
+             linear-gradient(180deg,rgba(9,8,7,.46),transparent 30%,transparent 65%,#100f0e);
+}
+.cover-tools,.shop-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cover-tools{padding:calc(24px + env(safe-area-inset-top)) 0 28px}
+.kamay-wordmark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.09em;color:#fffbf4}
+.kamay-wordmark img{width:39px;height:39px;border-radius:10px;object-fit:cover}
+.cover-guide,.all-shops{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  color:#fffaf1;font-size:13px;font-weight:500;padding:0 16px;min-height:42px;
+  border:1px solid #ffffff40;border-radius:24px;background:#100d0aa6;
+  text-decoration:none;
+}
+.cover-guide:hover,.all-shops:hover{background:#29211b}
+.cover-guide .icon,.all-shops .icon{width:17px;height:17px}
+@media(min-width:760px){
+  .cover-tools{justify-content:flex-start;gap:30px}
+  .cover-guide{background:transparent;border-color:transparent;padding:0 10px;color:#f1debf}
+  .cover-guide:hover{border-color:#ffffff38}
+}
+.directory-heading{max-width:51%;width:560px}
+.directory-heading #notFoundTitle{
+  color:inherit;font:400 clamp(70px,6.8vw,108px)/.94 var(--font-display);
+  letter-spacing:-.02em;max-width:5.35em;margin:0;text-wrap:balance;
+}
+.directory-heading p{font-size:clamp(15px,1.18vw,18px);line-height:1.45;color:#e6dcd1;margin:18px 0 24px;text-wrap:pretty}
+.search-wrap{width:min(100%,490px);margin:0;position:relative}
+.search-wrap input{
+  font-size:16px;font-weight:500;padding:0 18px 0 54px;height:58px;
+  background:#fffaf2;color:#1a1510;border:0;border-radius:15px;color-scheme:light;
+  box-shadow:0 4px 20px #0002;
+}
+.search-wrap input::placeholder{color:#625c54;opacity:1}
+.search-wrap input:focus{outline:3px solid #dcb47a;outline-offset:3px}
+.search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);display:flex;color:#30271c;pointer-events:none}
+.search-icon .icon{width:22px;height:22px}
+.directory-results{flex:none;padding:clamp(18px,4vh,48px) var(--gutter) 0}
+.directory-results h2{font:400 clamp(30px,2.8vw,44px)/1.12 var(--font-display);margin-bottom:14px}
+.shop-dir-list{border-top:1px solid var(--line)}
+.shop-dir-item{
+  display:flex;align-items:center;gap:20px;width:100%;text-align:left;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.shop-dir-logo{
+  width:68px;height:68px;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;
+  background:#231f1b;border:1px solid #ffffff30;font:400 24px var(--font-display);color:var(--accent);
+}
+.shop-dir-logo img{width:100%;height:100%;object-fit:cover}
+.shop-dir-info{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}
+.shop-dir-name{font-size:20px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.shop-dir-sub,.shop-status{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-muted)}
+.shop-dir-sub:empty{display:none}
+.shop-dir-sub .icon{flex:none;color:var(--accent)}
+.shop-dir-address{overflow-wrap:anywhere}
+.shop-status{grid-area:1/2/3;gap:8px;color:#acdcb9;font-size:13px;font-weight:500}
+.shop-status.soon{color:#f2c381}
+.shop-status::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}
+.shop-dir-arrow{
+  width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none;
+  color:var(--accent);border:1px solid #ecc58a66;transition:background .2s,color .2s;
+}
+.shop-dir-arrow .icon{width:20px;height:20px}
+.shop-dir-item:is(:hover,:focus-visible) .shop-dir-arrow{background:var(--accent);color:#16130f}
+.directory-foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;
+  margin-top:auto;padding:32px var(--gutter) calc(28px + env(safe-area-inset-bottom));font-size:13px;color:#bcb4aa}
+.directory-foot a{color:inherit;text-underline-offset:3px;padding:8px 0}
+#bookingGuide{margin:auto;color:var(--text);background:var(--panel-solid);border:1px solid var(--line);
+  border-radius:22px;padding:28px;width:min(92vw,420px);max-height:88dvh;overflow:auto}
+#bookingGuide::backdrop{background:#000a}
+#bookingGuide h2{font:400 36px/1 var(--font-display)}
+#bookingGuide ol{padding:10px 0 22px 18px}
+#bookingGuide li{margin-top:12px;padding-left:4px;color:var(--text-muted);line-height:1.5}
+#bookingGuide li::marker{color:var(--accent)}
+@media(max-width:759px){
+  .directory-card{--gutter:clamp(18px,5vw,32px)}
+  .directory-cover{min-height:clamp(414px,59svh,570px);padding-bottom:14px}
+  .directory-cover::before{left:0;bottom:18%;background-position:93% top}
+  .directory-cover::after{background:linear-gradient(180deg,#100f0e9c,transparent 27%,#100f0e10 38%,#100f0edf 67%,#100f0e 82%)}
+  .cover-tools{padding:calc(14px + env(safe-area-inset-top)) 0 12px}
+  .kamay-wordmark{font-size:16px;gap:7px}
+  .kamay-wordmark img{width:32px;height:32px}
+  .cover-guide,.all-shops{font-size:12px;min-height:38px;padding:0 12px}
+  .directory-heading{max-width:none;width:100%;margin-top:clamp(134px,24svh,238px)}
+  .directory-heading #notFoundTitle{max-width:none;font-size:clamp(36px,10.9vw,63px);line-height:1.05}
+  .directory-heading p{font-size:14px;margin:9px 0 18px}
+  .search-wrap input{height:52px;padding-left:45px;font-size:16px}
+  .search-icon{left:15px}.search-icon .icon{width:19px;height:19px}
+  .directory-results{padding-top:22px}
+  .shop-dir-item{gap:12px;padding:16px 0}
+  .shop-dir-logo{width:54px;height:54px}
+  .shop-dir-info{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .shop-dir-name{font-size:17px}.shop-dir-sub,.shop-status{font-size:12px}
+  .shop-dir-arrow{width:36px;height:36px}.shop-dir-arrow .icon{width:17px;height:17px}
+  .directory-foot{font-size:12px}
+}
+@media(max-height:510px) and (max-width:899px){
+  .directory-cover{min-height:0}
+  .directory-heading{margin-top:34px}
+  .directory-heading #notFoundTitle{font-size:38px}
+}
+@media(min-width:1700px){.directory-cover::before{mask-image:linear-gradient(to right,transparent,#000 30%)}}
+/* Acceso a la barbería */
+.shop-tools{display:none}
+.auth-title{font-size:clamp(43px,4.5vw,66px);line-height:1.05;letter-spacing:-.02em}
+.auth-inner .card-sub{font-size:15px;line-height:1.5;margin:12px 0;color:var(--text-muted);text-wrap:pretty}
+.auth-form{margin-top:26px}
+.auth-form .field{gap:9px;margin-bottom:18px}
+.auth-form label{font-size:14px;color:var(--text)}
+.auth-form .input-shell input{padding-left:46px;font-size:16px;height:54px;border-color:var(--line-strong)}
+.auth-form .input-shell input:focus{border-color:var(--accent)}
+.auth-form .input-shell .icon{left:16px;width:18px;height:18px;color:var(--accent)}
+.auth-form .btn-primary{min-height:54px;font-size:16px}
+.auth-privacy{font-size:12px;color:var(--text-muted);justify-content:center;margin-top:16px}
+.auth-inner .privacy-links{gap:0 15px;margin-top:6px}
+.auth-inner .privacy-links a{font-weight:400;color:var(--text-muted)}
+body:not(.mode-directory) .side{
+  --text:#fffaf2;--accent:#f0c991;--line:#ffffff38;--text-muted:#f0e9df;--text-dim:#dfd6c9;
+  color:var(--text);background-color:#20170e;
+  background-image:linear-gradient(180deg,#0c090639,rgba(10,7,4,.14) 25%,#0d0b09ee 77%,#0d0b09),var(--cover-chair);
+  background-size:cover;background-position:center 41%;
+}
+body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
+@media(min-width:900px){
+  body:not(.mode-directory) .app-shell{max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+  .main-col{min-width:0}
+  .side-inner{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    min-height:100%;max-width:none;padding:clamp(28px,4vw,68px);gap:0;
+    background:linear-gradient(0deg,#0b0907b8,transparent 75%);
+  }
+  .shop-tools .kamay-wordmark{text-shadow:0 1px 5px #000,0 1px 12px #000}
+  .shop-tools{display:flex;margin-bottom:auto;padding-bottom:clamp(96px,21vh,300px)}
+  .hero{flex:none}
+  .hero-logo-wrap{margin-bottom:16px}
+  .hero-logo{width:72px;height:72px}
+  .hero-brand{font-size:clamp(47px,4.5vw,82px);overflow-wrap:anywhere}
+  .hero-tagline,.hero-welcome{font-size:15px}
+  .hero-meta{margin-top:18px}
+  .meta-pill{font-size:14px;max-width:100%;white-space:normal}
+  .meta-pill span{max-width:none;white-space:normal;overflow-wrap:anywhere}
+  .side-hours:not(.hidden){margin-top:22px;padding:15px 0;border-bottom:0}
+  .side-hours-label,.side-hours-note{font-size:12px}
+  .side-hours strong{font-size:24px}
+  .side .pwa-quick-card:not(.hidden){margin-top:10px;background:#100e0ba8}
+  .is-client .side-inner{padding:clamp(22px,3vw,48px)}
+  .is-client .shop-tools{padding-bottom:32px}
+  .is-client .side{background-image:linear-gradient(180deg,#0b090750,#0b0907ee 50%,#0b0907),var(--cover-chair)}
+  .is-client .main-col{padding:clamp(10px,2.2vh,30px) clamp(8px,2vw,32px)}
+  .is-client .wrap{max-width:800px;margin:auto}
+}
+@media(max-width:899px){
+  body:not(.mode-directory) .app-shell{max-width:none}
+  .side .hero-brand{font-size:24px}
+  .side .hero-tagline{font-size:12px}
+  body:not(.is-client):not(.mode-directory) .side{
+    padding:calc(14px + env(safe-area-inset-top)) 20px 20px;
+    background-image:linear-gradient(180deg,#0b090768,transparent 27%,rgba(12,9,5,.15) 40%,#0b0907ef 100%),var(--cover-chair);
+    border:0;
+  }
+  body:not(.is-client) .side-inner{flex-wrap:wrap;align-items:flex-start;gap:0}
+  body:not(.is-client) .shop-tools{display:flex;flex:1;min-width:0}
+  body:not(.is-client) .shop-tools .kamay-wordmark{display:none}
+  body:not(.is-client) .side .hero{order:2;flex:1 0 100%;min-width:0;gap:15px;margin-top:clamp(50px,17svh,190px)}
+  body:not(.is-client) .side .hero-brand{font-size:clamp(30px,8vw,44px);white-space:normal;overflow-wrap:anywhere}
+  body:not(.is-client) .side .hero-logo{width:55px;height:55px;font-size:23px}
+  body:not(.is-client) .side .hero-tagline{font-size:13px}
+  .is-client .side{background-image:linear-gradient(90deg,#100d0af2,#100d0a70),var(--cover-chair)}
+  .auth-shop-strip{padding:0;border:0;background:none;font-size:12px;color:var(--text-muted);margin-bottom:20px}
+  .auth-shop-chip{max-width:100%}
+  .auth-inner{margin:0 auto}
+  #registerView{padding:20px clamp(20px,5vw,36px) 28px}
+  .auth-inner .card-sub{font-size:14px;margin:8px 0}
+  .auth-title{font-size:clamp(36px,10vw,49px)}
+  .auth-form{margin-top:20px}
+  .auth-form .field{margin-bottom:14px}
+  .auth-form .input-shell input,.auth-form .btn-primary{min-height:50px;height:50px}
+  .auth-inner .privacy-links{margin-top:0}
+}
+@media(max-width:899px) and (max-height:650px){
+  body:not(.is-client) .side .hero{margin-top:16px}
+  body:not(.is-client) .side .hero-logo{width:40px;height:40px}
+  body:not(.is-client) .side .hero-brand{font-size:25px}
+  body:not(.is-client):not(.mode-directory) .side{padding:10px 18px}
+}
+@media(max-width:899px) and (max-height:470px){
+  body:not(.is-client) .shop-tools{display:none}
+  body:not(.is-client) .side .hero{order:0;flex:1;margin:0}
+  body:not(.is-client) .side .hero-tagline{display:none}
+  .auth-shop-strip{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1750,6 +1868,10 @@ body.mode-directory .side{display:none!important}
 <div class="app-shell">
   <aside class="side" id="sidePanel">
     <div class="side-inner">
+      <div class="shop-tools">
+        <a id="directoryBack" class="all-shops" href="./"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Barberías</a>
+        <span class="kamay-wordmark"><img src="./icons/icon-192.png" width="39" height="39" alt="">KAMAY</span>
+      </div>
 
       <header class="hero" id="heroHeader" onclick="if(window.innerWidth<900) openShopInfoModal()">
         <div class="hero-logo-wrap">
@@ -1760,11 +1882,6 @@ body.mode-directory .side{display:none!important}
           <p class="hero-tagline" id="heroTagline">Reservas online</p>
           <p class="hero-welcome hidden" id="heroWelcome"></p>
           <div class="hero-meta hidden" id="heroMeta"></div>
-          <div class="hero-ornament" aria-hidden="true">
-            <span></span>
-            <svg class="icon"><use href="#i-pole"></use></svg>
-            <span></span>
-          </div>
         </div>
       </header>
 
@@ -1827,19 +1944,40 @@ body.mode-directory .side{display:none!important}
 
       <!-- Error / Buscador de barberías en raíz -->
       <section id="notFoundView" class="card directory-card hidden">
-        <div class="directory-head">
-          <div class="directory-mark" aria-hidden="true"><svg class="icon"><use href="#i-store"></use></svg></div>
-          <div>
-            <div class="construction-badge" id="notFoundBadge" style="margin-bottom:4px">Directorio</div>
-            <h2 id="notFoundTitle">Barbería no encontrada</h2>
-            <p id="notFoundText">Puedes buscar tu barbería aquí para abrir su página de reservas.</p>
+        <header class="directory-cover">
+          <div class="cover-tools">
+            <span class="kamay-wordmark"><img src="./icons/icon-192.png" width="39" height="39" alt="">KAMAY</span>
+            <button class="cover-guide" type="button" aria-haspopup="dialog" aria-controls="bookingGuide" onclick="document.getElementById('bookingGuide').showModal()">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>Cómo reservar
+            </button>
           </div>
-        </div>
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span>
-          <input type="search" id="shopSearchInput" placeholder="Busca por nombre o dirección" autocomplete="off" aria-label="Buscar barbería">
-        </div>
-        <div id="shopDirectoryList" class="shop-dir-list"></div>
+          <div class="directory-heading">
+            <h1 id="notFoundTitle">Encuentra tu barbería</h1>
+            <p id="notFoundText">Elige tu servicio y reserva un horario a tu medida.</p>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span>
+              <input type="search" id="shopSearchInput" placeholder="Nombre o dirección" autocomplete="off" aria-label="Buscar barbería" aria-controls="shopDirectoryList">
+            </div>
+          </div>
+        </header>
+        <section class="directory-results" aria-labelledby="directoryLabel">
+          <h2 id="directoryLabel">Barberías</h2>
+          <div id="shopDirectoryList" class="shop-dir-list" aria-live="polite"></div>
+        </section>
+        <footer class="directory-foot">
+          <span>Reservas con KAMAY</span>
+          <a href="https://pasteleriaprovzla.github.io/kamay/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+        </footer>
+        <dialog id="bookingGuide" aria-labelledby="guideTitle">
+          <h2 id="guideTitle">Cómo reservar</h2>
+          <ol>
+            <li>Busca tu barbería por nombre o dirección y toca el local.</li>
+            <li>Ingresa tu teléfono. Si es tu primera visita, añade tu nombre.</li>
+            <li>Elige el servicio, el barbero y un horario disponible.</li>
+            <li>Revisa los datos de tu cita y confirma la reserva.</li>
+          </ol>
+          <button type="button" class="btn-primary" onclick="this.closest('dialog').close()">Entendido</button>
+        </dialog>
       </section>
 
       <!-- Contenido principal público -->
@@ -1849,9 +1987,8 @@ body.mode-directory .side{display:none!important}
         <section id="registerView" class="auth-view hidden">
           <div class="auth-inner">
             <div id="authShopStrip" class="auth-shop-strip hidden"></div>
-            <div class="auth-seal" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></div>
-            <h2 class="card-title auth-title">Entra con tu número</h2>
-            <p class="card-sub">Guarda tu sesión en este dispositivo y reserva en segundos.</p>
+            <h2 class="card-title auth-title">Reserva tu cita</h2>
+            <p class="card-sub">Ingresa tu número para elegir servicio, barbero y horario.</p>
             <form id="registerForm" class="auth-form" novalidate>
               <div class="field">
                 <label for="regPhone">Teléfono o WhatsApp</label>
@@ -1874,7 +2011,7 @@ body.mode-directory .side{display:none!important}
               </button>
             </form>
             <p class="auth-privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Tu sesión queda guardada en este dispositivo.</p>
-            <nav class="privacy-links" aria-label="Privacidad de KAMAY"><a href="https://pasteleriaprovzla.github.io/kamay/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a><a href="https://pasteleriaprovzla.github.io/kamay/eliminar-cuenta.html" target="_blank" rel="noopener noreferrer">Solicitar eliminación de cuenta y datos</a></nav>
+            <nav class="privacy-links" aria-label="Privacidad de KAMAY"><a href="https://pasteleriaprovzla.github.io/kamay/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a><a href="https://pasteleriaprovzla.github.io/kamay/eliminar-cuenta.html" target="_blank" rel="noopener noreferrer">Eliminar cuenta y datos</a></nav>
             <div id="bioLoginWrap" class="hidden">
               <div class="bio-divider">o entra con tu huella</div>
               <button type="button" class="bio-btn" id="bioLoginBtn" onclick="loginWithClientBiometric()">
@@ -2275,12 +2412,20 @@ function showToast(msg, type = 'info'){
   showToast._timer = setTimeout(() => t.classList.add('hidden'), 3200);
 }
 
+const onKamayPages=location.hostname==='pasteleriaprovzla.github.io' && location.pathname.startsWith('/kamay/');
+// Los enlaces directos a un local también se pueden abrir con barra final.
+if(!onKamayPages && location.protocol!=='file:' && location.pathname!=='/' && location.pathname.endsWith('/')){
+  document.documentElement.style.setProperty('--cover-cut',"url('/corte-kamay.webp')");
+  document.documentElement.style.setProperty('--cover-chair',"url('/sillon-kamay.webp')");
+  document.querySelectorAll('.kamay-wordmark img').forEach(img=>img.src='/icons/icon-192.png');
+}
 function getSlugFromUrl(){
   const hash = location.hash.replace(/^#/, '').trim();
   if(hash) return hash.toLowerCase();
   const params = new URLSearchParams(location.search);
   const q = params.get('shop') || params.get('s') || params.get('slug') || '';
   if(q.trim()) return q.trim().toLowerCase();
+  if(onKamayPages || location.pathname.endsWith('/index.html') || location.pathname.endsWith('/reservas.html')) return '';
   const seg = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || '';
   const reserved = new Set(['', 'index.html', 'reservas.html', 'reservas']);
   if(seg && !reserved.has(seg.toLowerCase())) return decodeURIComponent(seg).toLowerCase();
@@ -2710,6 +2855,7 @@ function applyBranding(){
   const logoUrl = (shop?.logo_url || '').trim();
   document.body.classList.remove('mode-directory');
   $('#heroName').textContent = brandName;
+  $('#directoryBack').href = location.protocol==='file:' ? location.pathname : (onKamayPages ? '/kamay/' : '/');
   document.title = `${brandName} — Reservas`;
   const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
   if(appleTitle) appleTitle.setAttribute('content', brandName.slice(0, 14));
@@ -2765,7 +2911,7 @@ function applyBranding(){
   const authStrip = $('#authShopStrip');
   if(authStrip){
     const chips = [];
-    if(openTime && closeTime) chips.push(`<span class="auth-shop-chip">${icon('clock')}<span>Hoy ${esc(openTime)} – ${esc(closeTime)}</span></span>`);
+    if(openTime && closeTime) chips.push(`<span class="auth-shop-chip">${icon('clock')}<span>Horario ${esc(openTime)} – ${esc(closeTime)}</span></span>`);
     if(shop?.address) chips.push(`<span class="auth-shop-chip">${icon('pin')}<span>${esc(shop.address)}</span></span>`);
     authStrip.innerHTML = chips.join('');
     authStrip.classList.toggle('hidden', chips.length === 0);
@@ -2798,16 +2944,17 @@ function renderDirectoryList(filterText = ''){
 
     const logoBox = document.createElement('div');
     logoBox.className = 'shop-dir-logo';
+    logoBox.setAttribute('aria-hidden','true');
     renderShopLogoSlot(logoBox, (s.logo_url || '').trim(), s.name || 'Barbería');
 
     const info = document.createElement('div');
     info.className = 'shop-dir-info';
     const isBuilding = s.notification_settings?.public_page?.under_construction === true || s.public_booking_enabled === false;
     const addressHtml = s.address
-      ? `${icon('pin')}<span class="shop-dir-address">${esc(s.address)}</span>${isBuilding ? '<span aria-hidden="true">·</span>' : ''}`
+      ? `${icon('pin')}<span class="shop-dir-address">${esc(s.address)}</span>`
       : '';
-    const statusHtml = `<span class="status-dot ${isBuilding ? 'soon' : ''}"></span><span>${isBuilding ? 'Próximamente' : 'Reservas abiertas'}</span>`;
-    info.innerHTML = `<div class="shop-dir-name">${esc(s.name || 'Barbería')}</div><div class="shop-dir-sub">${addressHtml}${statusHtml}</div>`;
+    const statusHtml = `<span class="shop-status${isBuilding ? ' soon' : ''}">${isBuilding ? 'Próximamente' : 'Reservas abiertas'}</span>`;
+    info.innerHTML = `<div class="shop-dir-name">${esc(s.name || 'Barbería')}</div><div class="shop-dir-sub">${addressHtml}</div>${statusHtml}`;
 
     const arrow = document.createElement('span');
     arrow.className = 'shop-dir-arrow';
@@ -2820,17 +2967,18 @@ function renderDirectoryList(filterText = ''){
 
 async function openDirectoryView(isInvalidSlug = false){
   document.body.classList.add('mode-directory');
+  document.documentElement.setAttribute('data-theme','dark');
   document.body.classList.remove('is-client');
   $('#heroHeader').classList.add('hidden');
   $('#pwaQuickBar').classList.add('hidden');
   $('#sideTicket')?.classList.add('hidden');
   $('#constructionView').classList.add('hidden');
   $('#bookingMain').classList.add('hidden');
-  $('#notFoundBadge').textContent = isInvalidSlug ? 'Aviso' : 'Directorio';
+  document.title = 'KAMAY — Encuentra tu barbería';
   $('#notFoundTitle').textContent = 'Encuentra tu barbería';
   $('#notFoundText').textContent = isInvalidSlug
-    ? 'Ese enlace no está disponible. Busca tu barbería aquí:'
-    : 'Busca por nombre o dirección para abrir la página de reservas.';
+    ? 'Ese enlace no está disponible. Busca tu barbería aquí.'
+    : 'Elige tu servicio y reserva un horario a tu medida.';
   $('#notFoundView').classList.remove('hidden');
 
   const listEl = $('#shopDirectoryList');
@@ -2851,7 +2999,7 @@ async function openDirectoryView(isInvalidSlug = false){
 async function selectDirectoryShop(slug){
   if(!slug) return;
   const clean = slug.toLowerCase();
-  const isHtmlFile = location.pathname.endsWith('.html');
+  const isHtmlFile = location.pathname.endsWith('.html') || onKamayPages;
   if(isHtmlFile){
     history.pushState(null, '', '#' + encodeURIComponent(clean));
   } else {
