@@ -1711,7 +1711,6 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
   .side .pwa-quick-card:not(.hidden){margin-top:10px;background:#100e0ba8}
   .is-client .side-inner{padding:clamp(22px,3vw,48px)}
   .is-client .shop-tools{padding-bottom:32px}
-  .is-client .side{background-image:linear-gradient(180deg,#0b090750,#0b0907ee 50%,#0b0907),var(--cover-chair)}
   .is-client .main-col{padding:clamp(10px,2.2vh,30px) clamp(8px,2vw,32px)}
   .is-client .wrap{max-width:800px;margin:auto}
 }
@@ -1731,7 +1730,6 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
   body:not(.is-client) .side .hero-brand{font-size:clamp(30px,8vw,44px);white-space:normal;overflow-wrap:anywhere}
   body:not(.is-client) .side .hero-logo{width:55px;height:55px;font-size:23px}
   body:not(.is-client) .side .hero-tagline{font-size:13px}
-  .is-client .side{background-image:linear-gradient(90deg,#100d0af2,#100d0a70),var(--cover-chair)}
   .auth-shop-strip{padding:0;border:0;background:none;font-size:12px;color:var(--text-muted);margin-bottom:20px}
   .auth-shop-chip{max-width:100%}
   .auth-inner{margin:0 auto}
@@ -1754,6 +1752,119 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
   body:not(.is-client) .side .hero{order:0;flex:1;margin:0}
   body:not(.is-client) .side .hero-tagline{display:none}
   .auth-shop-strip{display:none}
+}
+
+/* Portada de reservas con sesión iniciada */
+body.is-client:not(.mode-directory) .side{
+  background:radial-gradient(ellipse at top left,#38281a,transparent 82%),#100d0a;
+}
+.is-client .hero-logo img{object-fit:contain;padding:9%}
+.is-client .side-inner{position:relative;isolation:isolate}
+.is-client .side-inner::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:0 0 0 auto;aspect-ratio:1122/1402;max-width:100%;
+  background:var(--cover-chair) right center / contain no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);
+  mask-image:linear-gradient(90deg,transparent,#000 32%);
+}
+#clientArea > .privacy-links{gap:0;padding:0 8px 4px}
+#clientArea > .privacy-links a{
+  padding:7px 10px;color:var(--text-muted);font-weight:400;text-decoration:none;
+}
+#clientArea > .privacy-links a + a{position:relative}
+#clientArea > .privacy-links a + a::before{content:"·";position:absolute;left:-2px}
+#clientArea > .privacy-links a:is(:hover,:focus-visible){text-decoration:underline;color:var(--accent)}
+
+/* El botón sigue a la lista, incluso si hay un solo servicio. */
+#stepService,#stepService .step-scroll{flex:0 1 auto}
+#servicesContainer .option-name{white-space:normal;overflow-wrap:anywhere;font-size:15px}
+#servicesContainer .option-meta{font-size:12px;margin-top:4px}
+#servicesContainer .option-price{font-size:21px}
+#servicesContainer .option-item{min-width:0;min-height:clamp(58px,7.5svh,74px)}
+#servicesContainer:not(:has(> :nth-child(5))){grid-template-columns:minmax(0,1fr)}
+#servicesContainer:not(:has(> :nth-child(4))){
+  gap:clamp(6px,1.1svh,10px);
+  .option-item{min-height:clamp(58px,9svh,82px)}
+}
+@media(min-height:760px){
+  #stepService:has(.option-item:only-child){
+    .option-item{min-height:96px}
+    .option-name{font-size:17px}
+    .option-price{font-size:24px}
+    .service-glyph{height:46px;width:46px}
+  }
+}
+.is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden))
+  :is(.main-col,.wrap,#bookingMain,#clientArea,.stage-body,#tabBook){flex-basis:auto}
+@media(min-width:900px){
+  .is-client .hero-brand{overflow:visible;text-shadow:0 2px 12px #100b07}
+  .is-client .side-inner::before{
+    bottom:auto;height:min(76vh,100%);width:auto;
+    background-position:right top;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 45%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 45%,transparent);
+    mask-composite:intersect;
+  }
+  .is-client .wrap:has(#tabBook:not(.hidden) #stepService:not(.hidden)){flex:0 1 auto}
+  #stepService .section-head{margin:10px 0 20px}
+  #servicesContainer .option-item{padding:14px 18px}
+}
+@media(max-width:899px){
+  .is-client .side-inner::before{display:none}
+  /* La foto aprovecha la altura libre. Con muchos servicios se desplaza solo la lista. */
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
+    .side{
+      display:flex;flex:8 0 auto;max-height:49dvh;
+      padding:env(safe-area-inset-top) 0 0;overflow:hidden;
+    }
+    .side-inner{min-height:clamp(148px,23svh,200px);padding:16px 20px;align-items:flex-end}
+    .side-inner::after{
+      content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+      background:var(--cover-chair) left 38% / cover;filter:blur(7px);opacity:.24;
+    }
+    .side-inner::before{display:block}
+    .side-inner:has(#topInstallBtn:not(.hidden))::before{
+      right:26px;mask-image:linear-gradient(90deg,transparent,#000 27% 76%,transparent);
+    }
+    .top-actions{position:absolute;top:12px;right:12px;flex-direction:column}
+    .top-install-btn .btn-text{display:none}
+    .hero{flex-direction:column;align-items:flex-start;gap:14px;max-width:65%}
+    .hero-logo{height:50px;width:50px;font-size:24px}
+    .hero-info{flex:none;max-width:100%;text-shadow:0 1px 8px #0b0907}
+    .hero-brand{font-size:clamp(30px,9vw,46px);white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+    .hero-tagline{font-size:13px;margin-top:4px}
+    #tabBook{justify-content:center}
+    .stage-body{padding:16px 18px 8px}
+    .section-head{margin:4px 0 14px}
+    .card-title{font-size:28px}
+  }
+}
+@media(max-width:899px) and (max-height:690px){
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
+    .side-inner{min-height:clamp(102px,19svh,132px);padding:10px 14px}
+    .side-inner::before{right:34px;mask-image:linear-gradient(90deg,transparent,#000 25% 76%,transparent)}
+    .top-actions{top:50%;transform:translateY(-50%);right:8px}
+    .hero{flex-direction:row;align-items:center;max-width:70%;gap:10px}
+    .hero-info{flex:1}
+    .hero-logo{height:40px;width:40px;font-size:18px}
+    .hero-brand{font-size:25px}
+    .stage-body{padding:8px 14px}
+    .section-head{margin:0 0 8px}
+  }
+}
+@media(max-height:540px) and (max-width:899px){
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
+    overflow-y:auto;
+    .main-col{flex:none}
+    .side{max-height:none}
+  }
+}
+@media(max-height:590px) and (min-width:900px){
+  .is-client .main-col:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
+    overflow-y:auto;
+    .wrap{flex-shrink:0}
+  }
 }
 
 </style>
@@ -2061,7 +2172,6 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
             </button>
           </div>
 
-          <nav class="privacy-links" aria-label="Privacidad de KAMAY"><a href="https://pasteleriaprovzla.github.io/kamay/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a><a href="https://pasteleriaprovzla.github.io/kamay/eliminar-cuenta.html" target="_blank" rel="noopener noreferrer">Solicitar eliminación de cuenta y datos</a></nav>
           <!-- Dock único de avisos (solo 1 visible a la vez para no quitar espacio) -->
           <div class="banner-dock" id="bannerDock">
             <div id="rescheduleBanner" class="bio-banner hidden">
@@ -2295,6 +2405,10 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
             </div>
           </div>
 
+          <nav class="privacy-links" aria-label="Privacidad de KAMAY">
+            <a href="https://pasteleriaprovzla.github.io/kamay/privacidad.html" target="_blank" rel="noopener noreferrer" aria-label="Política de privacidad">Privacidad</a>
+            <a href="https://pasteleriaprovzla.github.io/kamay/eliminar-cuenta.html" target="_blank" rel="noopener noreferrer" aria-label="Solicitar eliminación de cuenta y datos">Eliminar cuenta y datos</a>
+          </nav>
         </section>
       </main>
 
