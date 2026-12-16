@@ -2036,11 +2036,12 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
               <button type="button" id="photoPick" autofocus class="link-btn" onclick="document.getElementById('photoFile').click()">Elegir foto</button>
               <p>Tu foto aparecerá aquí y en tu ficha de cliente de la barbería.</p>
               <div id="photoAccess" class="field">
-                <label for="photoPin">Pide al barbero el código para vincular este dispositivo.</label>
+                <label for="photoPin">Pide el código al barbero para recuperar tu foto o guardar una nueva en este dispositivo.</label>
                 <input id="photoPin" placeholder="Código de 10 caracteres" maxlength="10" autocomplete="off" spellcheck="false">
               </div>
               <input id="photoFile" type="file" class="hidden" accept="image/jpeg,image/png,image/webp" onchange="preparePhoto(this)">
               <div id="photoStatus" role="status"></div>
+              <button type="button" class="btn-primary hidden" id="photoRecover" onclick="saveProfilePhoto(true)">Recuperar mi foto</button>
               <button type="button" class="btn-primary" id="photoSave" onclick="saveProfilePhoto()" disabled>Guardar foto</button>
               <button type="button" class="link-btn" id="photoClose" onclick="document.getElementById('photoDialog').close()">Cancelar</button>
             </dialog>
@@ -3670,6 +3671,11 @@ function paintPhoto(target,blob){
 }
 let avatarKey=null;
 function photoCacheKey(key){return key+'.preview'}
+async function downloadProfilePhoto(file){
+ const {data,error}=await sb.storage.from('client-avatars').download(file,undefined,{cache:'no-store'});
+ if(error || !data?.size)throw error || Error('empty');
+ return data;
+}
 async function restorePhoto(){
  const key=profileKey(),file=photoPath(),run=++photoRun;
  if(!key || !file)return;
@@ -3682,14 +3688,19 @@ async function restorePhoto(){
    paintPhoto(avatar,cached.blob);
  }
  try{
-   const {data,error}=await sb.storage.from('client-avatars').download(file,undefined,{cache:'no-store'});
+   const data=await downloadProfilePhoto(file);
    if(!current())return;
-   if(error || !data?.size)throw error || Error('empty');
    paintPhoto(avatar,data);
    await saveIdbValue(cacheKey,{file,blob:data});
  }catch{
    if(current() && !avatar.querySelector('img'))showToast('No se pudo cargar la foto de perfil.','info');
  }
+}
+function updatePhotoButtons(){
+ const recover=!pendingPhoto && !$('#clientAvatar img')?.naturalWidth;
+ $('#photoRecover').classList.toggle('hidden',!recover);
+ $('#photoSave').classList.toggle('hidden',recover);
+ $('#photoSave').disabled=!pendingPhoto;
 }
 function openProfilePhoto(){
  if(!profileKey()){showToast('Espera a que se sincronice tu ficha de cliente.','info');return}
@@ -3707,7 +3718,8 @@ function openProfilePhoto(){
    const preview=new Image();preview.alt='';preview.src=canvas.toDataURL('image/jpeg');$('#photoPreview').replaceChildren(preview);
  }
  $('#photoStatus').textContent='';
- $('#photoSave').disabled=true;
+ updatePhotoButtons();
+ d.onclose=()=>{pendingPhoto=null;$('#photoPin').value='';$('#photoPreview').replaceChildren()};
  $('#photoPick').textContent=existing?'Cambiar foto':'Elegir foto';
  d.showModal();
 }
@@ -3736,7 +3748,7 @@ async function preparePhoto(input){
  input.value='';
  if(!file)return;
  pendingPhoto=null;
- $('#photoSave').disabled=$('#photoPick').disabled=true;
+ $('#photoRecover').disabled=$('#photoSave').disabled=$('#photoPick').disabled=true;
  $('#photoStatus').textContent='Preparando imagen…';
  const key=profileKey();
  try{
@@ -3745,18 +3757,17 @@ async function preparePhoto(input){
    pendingPhoto=blob;
    paintPhoto($('#photoPreview'),blob);
    $('#photoStatus').textContent='Vista previa · '+Math.ceil(blob.size/1024)+' KB';
-   $('#photoSave').disabled=false;
  }catch(err){$('#photoStatus').textContent=err.name==='EncodingError'?'No se pudo leer la imagen.':err.message}
- finally{$('#photoPick').disabled=false}
+ finally{$('#photoPick').disabled=$('#photoRecover').disabled=false;updatePhotoButtons()}
 }
-async function saveProfilePhoto(){
+async function saveProfilePhoto(recover=false){
  const d=$('#photoDialog'),key=profileKey(),status=$('#photoStatus');
- if(!pendingPhoto || !key || key!==d.dataset.key)return;
- const blob=pendingPhoto;
+ if(!d.open || !key || key!==d.dataset.key || (recover ? !!pendingPhoto : !pendingPhoto))return;
+ let blob=pendingPhoto;
  let filename=photoPath();
  const code=$('#photoPin').value.trim().toUpperCase();
  if(!filename && !/^[A-F0-9]{10}$/.test(code)){status.textContent='Introduce el código del barbero.';return}
- const busy=value=>{for(const id of ['photoSave','photoPick','photoClose'])$('#'+id).disabled=value};
+ const busy=value=>{for(const id of ['photoSave','photoRecover','photoPick','photoClose','photoPin'])$('#'+id).disabled=value};
  busy(true);
  d.oncancel=e=>e.preventDefault();
  try{
@@ -3770,9 +3781,14 @@ async function saveProfilePhoto(){
      localStorage.setItem(key,filename);
      $('#photoAccess').classList.add('hidden');
    }
-   status.textContent='Guardando foto…';
-   const {error}=await sb.storage.from('client-avatars').upload(filename,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'0'});
-   if(error)throw error;
+   if(recover){
+     status.textContent='Recuperando foto…';
+     blob=await downloadProfilePhoto(filename);
+   }else{
+     status.textContent='Guardando foto…';
+     const {error}=await sb.storage.from('client-avatars').upload(filename,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'0'});
+     if(error)throw error;
+   }
    if(key!==profileKey())return;
    ++photoRun;
    avatarKey=key;
@@ -3781,9 +3797,10 @@ async function saveProfilePhoto(){
    if(key!==profileKey())return;
    pendingPhoto=null;
    d.close();
-   showToast('Foto de perfil guardada','success');
- }catch{status.textContent='No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.'}
- finally{busy(false);d.oncancel=null}
+   showToast(recover?'Foto de perfil recuperada':'Foto de perfil guardada','success');
+ }catch{
+   status.textContent=recover?'No se pudo recuperar la foto. Revisa tu conexión o elige una foto si aún no tienes una.':'No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.';
+ }finally{busy(false);d.oncancel=null;updatePhotoButtons()}
 }
 function updateClientHeaderPill(){
   if(!pubState.client) return;
