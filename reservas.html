@@ -1760,12 +1760,28 @@ body.is-client:not(.mode-directory) .side{
 }
 .is-client .hero-logo img{object-fit:contain;padding:9%}
 .is-client .side-inner{position:relative;isolation:isolate}
-.is-client .side-inner::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  inset:0 0 0 auto;aspect-ratio:1122/1402;max-width:100%;
-  background:var(--cover-chair) right center / contain no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);
-  mask-image:linear-gradient(90deg,transparent,#000 32%);
+/* La altura la determinan los servicios. Medir solo el fondo evita alterar el formulario. */
+.shop-cover{
+  display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;
+  container:portada / size;
+}
+.shop-cover::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(12,8,5,.68),rgba(12,8,5,.38) 39%,transparent 64%),
+             var(--foto,url('./portada-alta.webp')) var(--encuadre,right 53%) / cover no-repeat;
+}
+@container portada (min-aspect-ratio:4/3){
+  .shop-cover::before{--foto:url('./portada-media.webp');--encuadre:60% 67%}
+}
+@container portada (min-aspect-ratio:19/10){
+  .shop-cover::before{--foto:url('./portada-compacta.webp');--encuadre:72% 70%}
+}
+/* En horizontal extremo, conservar dentro de la foto el cabezal y la base del sillón. */
+@container portada (min-aspect-ratio:16/5){
+  .shop-cover::before{
+    left:auto;width:320cqh;
+    mask-image:linear-gradient(90deg,transparent,#000 26%);
+  }
 }
 #clientArea > .privacy-links{gap:0;padding:0 8px 4px}
 #clientArea > .privacy-links a{
@@ -1798,20 +1814,15 @@ body.is-client:not(.mode-directory) .side{
   :is(.main-col,.wrap,#bookingMain,#clientArea,.stage-body,#tabBook){flex-basis:auto}
 @media(min-width:900px){
   .is-client .hero-brand{overflow:visible;text-shadow:0 2px 12px #100b07}
-  .is-client .side-inner::before{
-    bottom:auto;height:min(76vh,100%);width:auto;
-    background-position:right top;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 45%,transparent);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 45%,transparent);
-    mask-composite:intersect;
+  .is-client .shop-cover{
+    display:block;bottom:auto;height:min(76vh,52vw,100%);
+    mask-image:linear-gradient(#000 57%,transparent);
   }
   .is-client .wrap:has(#tabBook:not(.hidden) #stepService:not(.hidden)){flex:0 1 auto}
   #stepService .section-head{margin:10px 0 20px}
   #servicesContainer .option-item{padding:14px 18px}
 }
 @media(max-width:899px){
-  .is-client .side-inner::before{display:none}
   /* La foto aprovecha la altura libre. Con muchos servicios se desplaza solo la lista. */
   .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
     .side{
@@ -1819,14 +1830,7 @@ body.is-client:not(.mode-directory) .side{
       padding:env(safe-area-inset-top) 0 0;overflow:hidden;
     }
     .side-inner{min-height:clamp(148px,23svh,200px);padding:16px 20px;align-items:flex-end}
-    .side-inner::after{
-      content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-      background:var(--cover-chair) left 38% / cover;filter:blur(7px);opacity:.24;
-    }
-    .side-inner::before{display:block}
-    .side-inner:has(#topInstallBtn:not(.hidden))::before{
-      right:26px;mask-image:linear-gradient(90deg,transparent,#000 27% 76%,transparent);
-    }
+    .shop-cover{display:block}
     .top-actions{position:absolute;top:12px;right:12px;flex-direction:column}
     .top-install-btn .btn-text{display:none}
     .hero{flex-direction:column;align-items:flex-start;gap:14px;max-width:65%}
@@ -1843,7 +1847,6 @@ body.is-client:not(.mode-directory) .side{
 @media(max-width:899px) and (max-height:690px){
   .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)){
     .side-inner{min-height:clamp(102px,19svh,132px);padding:10px 14px}
-    .side-inner::before{right:34px;mask-image:linear-gradient(90deg,transparent,#000 25% 76%,transparent)}
     .top-actions{top:50%;transform:translateY(-50%);right:8px}
     .hero{flex-direction:row;align-items:center;max-width:70%;gap:10px}
     .hero-info{flex:1}
@@ -1979,6 +1982,7 @@ body.is-client:not(.mode-directory) .side{
 <div class="app-shell">
   <aside class="side" id="sidePanel">
     <div class="side-inner">
+      <div class="shop-cover" aria-hidden="true"></div>
       <div class="shop-tools">
         <a id="directoryBack" class="all-shops" href="./"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Barberías</a>
         <span class="kamay-wordmark"><img src="./icons/icon-192.png" width="39" height="39" alt="">KAMAY</span>
