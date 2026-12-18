@@ -575,7 +575,9 @@ input:focus,textarea:focus,select:focus{
 #photoDialog #photoPick{display:flex;justify-content:center;margin:0 auto;min-height:44px;color:var(--accent)}
 #photoPreview{width:108px;height:108px;margin:18px auto 0;font-size:42px}
 #photoDialog .link-btn{margin:8px auto}
-#photoPin{text-transform:uppercase;text-align:center;letter-spacing:2px;width:100%}
+#photoDialog #photoHelp{margin:0 auto 12px;color:var(--text);font-size:14px}
+#photoDialog #photoRecover{min-height:40px;justify-content:center;color:var(--accent)}
+#photoDialog #photoStatus:empty{display:none}
 #photoStatus{font-size:14px;line-height:1.4;margin:6px 0;color:var(--accent)}
 .client-pill-info{flex:1;min-width:0}
 .client-pill-top{display:flex;align-items:center;gap:7px;min-width:0}
@@ -2149,15 +2151,12 @@ body.is-client:not(.mode-directory) .side{
               <h3 id="photoTitle">Configuración de perfil</h3>
               <div id="photoPreview" class="client-avatar"></div>
               <button type="button" id="photoPick" autofocus class="link-btn" onclick="document.getElementById('photoFile').click()">Elegir foto</button>
-              <p>La foto es opcional. Se muestra en tu perfil y ficha, y puede aparecer en los avisos de reserva del equipo de tu barbería, incluso con el teléfono bloqueado.</p>
-              <div id="photoAccess" class="field">
-                <label for="photoPin">Pide el código al barbero para recuperar tu foto o guardar una nueva en este dispositivo.</label>
-                <input id="photoPin" placeholder="Código de 10 caracteres" maxlength="10" autocomplete="off" spellcheck="false">
-              </div>
+              <p id="photoHelp"></p>
+              <p>Tu foto es opcional. Puede aparecer en los avisos de tus próximas reservas, incluso en la pantalla de bloqueo del equipo de la barbería.</p>
               <input id="photoFile" type="file" class="hidden" accept="image/jpeg,image/png,image/webp" onchange="preparePhoto(this)">
-              <div id="photoStatus" role="status"></div>
-              <button type="button" class="btn-primary hidden" id="photoRecover" onclick="saveProfilePhoto(true)">Recuperar mi foto</button>
-              <button type="button" class="btn-primary" id="photoSave" onclick="saveProfilePhoto()" disabled>Guardar foto</button>
+              <div id="photoStatus" role="status" aria-live="polite"></div>
+              <button type="button" class="btn-primary hidden" id="photoSave" onclick="saveProfilePhoto()" disabled>Verificar y guardar</button>
+              <button type="button" class="link-btn" id="photoRecover" onclick="saveProfilePhoto(true)">Recuperar foto con mi llave</button>
               <button type="button" class="link-btn" id="photoClose" onclick="document.getElementById('photoDialog').close()">Cancelar</button>
             </dialog>
             <div class="client-pill-info">
@@ -3434,7 +3433,7 @@ async function loginWithClientBiometric(){
       const decoded = new TextDecoder().decode(assertion.response.userHandle);
       if(decoded.startsWith('kamay:')) digits = cleanDigits(decoded.slice(6));
     }
-    if(!digits && bioMeta?.digits) digits = bioMeta.digits;
+    if(!digits && bioMeta?.digits && bioMeta.credId===bufToB64Url(assertion.rawId)) digits = bioMeta.digits;
 
     let clientObj = null;
     if(digits){
@@ -3796,6 +3795,21 @@ async function downloadProfilePhoto(file){
 }
 async function restorePhoto(){
  const key=profileKey(),file=photoPath(),run=++photoRun;
+ const access=personalPhotoAccess(key);
+ if(key && access){
+   try{
+     const data=await requestPhotoAction({action:'read',shop:pubState.shop.id,client:pubState.client.id,viewer:access.viewer});
+     if(run===photoRun && key===profileKey() && personalPhotoAccess(key)?.viewer===access.viewer){
+       paintPhoto($('#clientAvatar'),personalBlob(data.photo));
+     }
+   }catch(err){
+     if(run===photoRun && key===profileKey() && err.message==='verify'){
+       try{localStorage.removeItem(key+'.passkey')}catch{}
+       showToast('Recupera tu foto usando tu llave de acceso.','info');
+     }
+   }
+   return;
+ }
  if(!key || !file)return;
  const current=()=>run===photoRun && key===profileKey() && file===photoPath();
  const avatar=$('#clientAvatar');
@@ -3815,9 +3829,8 @@ async function restorePhoto(){
  }
 }
 function updatePhotoButtons(){
- const recover=!pendingPhoto && !$('#clientAvatar img')?.naturalWidth;
- $('#photoRecover').classList.toggle('hidden',!recover);
- $('#photoSave').classList.toggle('hidden',recover);
+ $('#photoRecover').classList.toggle('hidden',!!pendingPhoto && !personalPhotoAccess());
+ $('#photoSave').classList.toggle('hidden',!pendingPhoto);
  $('#photoSave').disabled=!pendingPhoto;
 }
 function openProfilePhoto(){
@@ -3825,8 +3838,9 @@ function openProfilePhoto(){
  const d=$('#photoDialog');
  d.dataset.key=profileKey();
  pendingPhoto=null;
- $('#photoPin').value='';
- $('#photoAccess').classList.toggle('hidden',!!photoPath());
+ $('#photoHelp').textContent=personalPhotoAccess()
+   ?'Elige otra foto y confirma el cambio con tu huella, rostro o PIN.'
+   :'Elige una foto y crea una llave con tu huella, rostro o PIN. Si ya tienes una llave de foto, úsala para recuperarla.';
  $('#photoPreview').textContent=$('#clientAvatar').textContent;
  const existing=$('#clientAvatar img');
  if(existing && existing.complete && existing.naturalWidth){
@@ -3837,7 +3851,7 @@ function openProfilePhoto(){
  }
  $('#photoStatus').textContent='';
  updatePhotoButtons();
- d.onclose=()=>{pendingPhoto=null;$('#photoPin').value='';$('#photoPreview').replaceChildren()};
+ d.onclose=()=>{pendingPhoto=null;$('#photoPreview').replaceChildren()};
  $('#photoPick').textContent=existing?'Cambiar foto':'Elegir foto';
  d.showModal();
 }
@@ -3878,47 +3892,94 @@ async function preparePhoto(input){
  }catch(err){$('#photoStatus').textContent=err.name==='EncodingError'?'No se pudo leer la imagen.':err.message}
  finally{$('#photoPick').disabled=$('#photoRecover').disabled=false;updatePhotoButtons()}
 }
+// La sesión de reservas busca por teléfono. La llave de foto tiene autoridad solo sobre su propia imagen.
+function personalPhotoAccess(key=profileKey()){
+  if(!key)return null;
+  try{
+    const a=JSON.parse(localStorage.getItem(key+'.passkey')||'null');
+    return /^[\w-]{43}$/.test(a?.viewer)&&/^[\w-]{43}$/.test(a?.booking)?a:null;
+  }catch{return null}
+}
+async function requestPhotoAction(body){
+ const {data,error}=await sb.functions.invoke('kamay-avatar',{body});
+ if(error||!data){
+   if(error?.context?.status===403)throw Error('verify');
+   throw Error('network');
+ }
+ return data;
+}
+function personalBlob(value){
+ return new Blob([b64UrlToBuf(value)],{type:'image/jpeg'});
+}
+function photoAnswer(cred){
+ const r=cred.response, response={clientDataJSON:bufToB64Url(r.clientDataJSON)};
+ if(r.attestationObject){
+   response.attestationObject=bufToB64Url(r.attestationObject);
+   response.transports=r.getTransports?.()||[];
+ }else{
+   response.authenticatorData=bufToB64Url(r.authenticatorData);
+   response.signature=bufToB64Url(r.signature);
+   if(r.userHandle)response.userHandle=bufToB64Url(r.userHandle);
+ }
+ return {id:cred.id,rawId:bufToB64Url(cred.rawId),response,type:cred.type,
+   authenticatorAttachment:cred.authenticatorAttachment||undefined,clientExtensionResults:cred.getClientExtensionResults()};
+}
+async function verifyPersonalPhoto(options,register){
+ const publicKey={...options,challenge:b64UrlToBuf(options.challenge)};
+ if(publicKey.user)publicKey.user={...publicKey.user,id:b64UrlToBuf(publicKey.user.id)};
+ for(const prop of ['allowCredentials','excludeCredentials']){
+  if(publicKey[prop])publicKey[prop]=publicKey[prop].map(c=>({...c,id:b64UrlToBuf(c.id)}));
+ }
+ const cred=register?await navigator.credentials.create({publicKey}):await navigator.credentials.get({publicKey});
+ if(!cred)throw Error('verify');
+ return photoAnswer(cred);
+}
 async function saveProfilePhoto(recover=false){
  const d=$('#photoDialog'),key=profileKey(),status=$('#photoStatus');
- if(!d.open || !key || key!==d.dataset.key || (recover ? !!pendingPhoto : !pendingPhoto))return;
+ if(!d.open||!key||key!==d.dataset.key||d.dataset.busy||(!recover&&!pendingPhoto))return;
+ if(!window.isSecureContext||!window.PublicKeyCredential||!navigator.credentials){
+   status.textContent='Abre la página en Chrome o Safari con el bloqueo de pantalla activado.';return;
+ }
+ const access=personalPhotoAccess(key);
+ const action=recover?'recover':access?'change':'register';
+ const body={action,shop:pubState.shop.id,client:pubState.client.id,viewer:access?.viewer};
+ const current=()=>key===profileKey()&&d.open&&d.dataset.key===key;
  let blob=pendingPhoto;
- let filename=photoPath();
- const code=$('#photoPin').value.trim().toUpperCase();
- if(!filename && !/^[A-F0-9]{10}$/.test(code)){status.textContent='Introduce el código del barbero.';return}
- const busy=value=>{for(const id of ['photoSave','photoRecover','photoPick','photoClose','photoPin'])$('#'+id).disabled=value};
- busy(true);
- d.oncancel=e=>e.preventDefault();
+ const busy=value=>{for(const id of ['photoSave','photoRecover','photoPick','photoClose'])$('#'+id).disabled=value};
+ d.dataset.busy='1';busy(true);d.oncancel=e=>e.preventDefault();
  try{
-   if(!filename){
-     status.textContent='Verificando código…';
-     const {data,error}=await sb.rpc('kamay_avatar_claim',{p_shop:pubState.shop.id,p_client:pubState.client.id,p_code:code});
-     if(error)throw error;
-     if(!data){status.textContent='Código incorrecto o vencido. Pide otro al barbero.';return}
-     if(key!==profileKey())return;
-     filename=data;
-     localStorage.setItem(key,filename);
-     $('#photoAccess').classList.add('hidden');
+   status.textContent='Preparando verificación…';
+   let photo;
+   if(!recover){
+     const bytes=await blob.arrayBuffer();
+     body.image=bufToB64Url(await crypto.subtle.digest('SHA-256',bytes));
+     photo=bufToB64Url(bytes);
    }
-   if(recover){
-     status.textContent='Recuperando foto…';
-     blob=await downloadProfilePhoto(filename);
-   }else{
-     status.textContent='Guardando foto…';
-     const {error}=await sb.storage.from('client-avatars').upload(filename,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'0'});
-     if(error)throw error;
-   }
-   if(key!==profileKey())return;
+   const {options,expires,nonce,subject}=await requestPhotoAction({...body,phase:'begin'});
+   if(!current())return;
+   status.textContent=action==='register'?'Crea tu llave de acceso en el teléfono.':'Confirma tu identidad en el teléfono.';
+   const answer=await verifyPersonalPhoto(options,action==='register');
+   if(!current())return;
+   status.textContent=recover?'Recuperando tu foto…':'Guardando tu foto…';
+   const result=await requestPhotoAction({...body,phase:'finish',answer,expires,nonce,subject,photo});
+   if(!current())return;
+   if(recover)blob=personalBlob(result.photo);
+   const {viewer,booking}=result;
+   try{localStorage.setItem(key+'.passkey',JSON.stringify({viewer,booking}))}catch{throw Error('storage')}
    ++photoRun;
    avatarKey=key;
    paintPhoto($('#clientAvatar'),blob);
-   await saveIdbValue(photoCacheKey(key),{file:filename,blob});
-   if(key!==profileKey())return;
    pendingPhoto=null;
    d.close();
-   showToast(recover?'Foto de perfil recuperada':'Foto de perfil guardada','success');
- }catch{
-   status.textContent=recover?'No se pudo recuperar la foto. Revisa tu conexión o elige una foto si aún no tienes una.':'No se pudo guardar. Revisa tu conexión y vuelve a intentarlo.';
- }finally{busy(false);d.oncancel=null;updatePhotoButtons()}
+   showToast(recover?'Foto recuperada con tu llave':'Foto guardada para tus próximas reservas','success');
+ }catch(err){
+   if(!current())return;
+   if(err.name==='NotAllowedError'||err.name==='AbortError')status.textContent='Verificación cancelada. Tu foto sigue igual.';
+   else if(err.name==='NotSupportedError'||err.name==='SecurityError')status.textContent='Usa Chrome o Safari con el bloqueo de pantalla activado.';
+   else if(err.message==='storage')status.textContent='Foto guardada. Activa el almacenamiento de tu navegador y recupérala con tu llave.';
+   else if(err.message==='verify')status.textContent=recover?'Selecciona tu llave de foto de KAMAY para esta barbería.':'No pudimos verificar el cambio. Vuelve a intentarlo o recupera tu foto con tu llave.';
+   else status.textContent='No se pudo confirmar la operación. Revisa la conexión y vuelve a intentar.';
+ }finally{delete d.dataset.busy;busy(false);d.oncancel=null;updatePhotoButtons()}
 }
 function updateClientHeaderPill(){
   if(!pubState.client) return;
@@ -3946,7 +4007,7 @@ function switchClientAccount(){
   const key=profileKey();
   if(key){
     deleteIdbValue(photoCacheKey(key));
-    try{localStorage.removeItem(key)}catch{}
+    try{localStorage.removeItem(key);localStorage.removeItem(key+'.passkey')}catch{}
   }
   avatarKey=null;
   ++photoRun;
@@ -4804,6 +4865,8 @@ async function submitBooking(){
       notes
     };
 
+    const photoAccess=personalPhotoAccess();
+    if(photoAccess)payload.kamay_photo_ref=photoAccess.booking;
     let { error } = await sb.from('appointments').insert(payload);
     // Si appointments.barber_id apunta a profiles(id) y el barbero no tiene profile_id vinculado, reintentamos con barber_id = null conservando el nombre en notas
     if(error && (error.code === '23503' || String(error.message || '').includes('appointments_barber_id_fkey')) && barb){
