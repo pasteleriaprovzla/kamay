@@ -1829,7 +1829,12 @@ body.is-client:not(.mode-directory) .side{
 
 /* El logotipo conserva su silueta y su proporción original. */
 #shopInfoLogo{width:108px;height:108px;border:0;border-radius:0;box-shadow:none;background:none}
-#shopInfoLogo img,.hero-logo img,.loader-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:0}
+/* Redondear la imagen, no la caja cuadrada que reserva su espacio. */
+:is(#shopInfoLogo,#heroLogo,#loaderLogo) img{
+  display:block;width:100%;height:auto;max-height:100%;
+  object-fit:contain;padding:0;border-radius:20%;
+}
+:is(#shopInfoLogo,#heroLogo,#loaderLogo) img.brand-portrait{width:auto;height:100%;max-width:100%}
 #heroLogo,#loaderLogo,#shopInfoLogo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #heroLogo{font-size:clamp(25px,4vw,44px);text-shadow:0 2px 10px #0006}
 @media(max-width:899px){
@@ -2972,7 +2977,10 @@ function renderShopLogoSlot(el, logoUrl, brandName){
     const img = document.createElement('img');
     img.alt = brandName;
     img.decoding = 'async';
-    img.onload = () => img.classList.add('brand-loaded');
+    img.onload = () => {
+      img.classList.toggle('brand-portrait',img.naturalHeight > img.naturalWidth);
+      img.classList.add('brand-loaded');
+    };
     img.onerror = () => { if(img.parentNode === el) el.textContent = initials; };
     img.src = logoUrl;
     el.innerHTML = '';
