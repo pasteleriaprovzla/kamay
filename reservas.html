@@ -176,20 +176,13 @@ button:disabled{cursor:not-allowed}
   transition:opacity .28s ease, transform .45s cubic-bezier(.22,1,.36,1);
 }
 .page-loader.hidden .loader-inner{opacity:0;transform:translateY(-10px) scale(.975)}
-.loader-mark{position:relative;width:88px;height:88px;display:grid;place-items:center;margin-bottom:2px}
-.loader-mark::before,.loader-mark::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
-.loader-mark::before{inset:0;border:1px solid var(--accent-line)}
-.loader-mark::after{inset:7px;border:1px dashed color-mix(in srgb, var(--accent) 22%, transparent);animation:spin 22s linear infinite}
+.loader-mark{display:grid;place-items:center}
 .loader-logo{
-  width:58px;height:58px;border-radius:50%;overflow:hidden;
-  display:grid;place-items:center;
-  background:var(--panel-solid);color:var(--accent);
-  border:1px solid var(--accent-line-strong);
+  width:clamp(112px,32vw,158px);aspect-ratio:1;
+  display:grid;place-items:center;color:var(--accent);
   font-family:var(--font-display,'Instrument Serif',Georgia,serif);
-  font-size:23px;line-height:1;
-  box-shadow:inset 0 0 24px rgba(0,0,0,.45);
+  font-size:48px;line-height:1
 }
-.loader-logo img{width:100%;height:100%;object-fit:cover}
 .loader-logo .icon{width:24px;height:24px}
 .loader-brand{
   font-family:var(--font-display,'Instrument Serif',Georgia,serif);
@@ -264,22 +257,11 @@ button:disabled{cursor:not-allowed}
   cursor:pointer;
 }
 .hero-logo-wrap{position:relative;width:max-content;flex:none}
-.hero-logo-wrap::after{
-  content:'';position:absolute;inset:-3px;border-radius:50%;
-  border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-  pointer-events:none;
-}
 .hero-logo{
-  width:40px;height:40px;border-radius:50%;overflow:hidden;
   display:grid;place-items:center;
-  background:radial-gradient(120% 120% at 30% 15%, #221c15, #0a0806);
-  border:1px solid var(--accent-line-strong);
-  color:var(--accent);
-  font-family:var(--font-display,'Instrument Serif',Georgia,serif);
-  font-size:17px;line-height:1;
-  box-shadow:inset 0 0 14px rgba(0,0,0,.5);
+  color:var(--accent);font-family:var(--font-display,'Instrument Serif',Georgia,serif);
+  line-height:1;
 }
-.hero-logo img{width:100%;height:100%;object-fit:cover}
 .hero-info{min-width:0;flex:1}
 .hero-brand{
   font-family:var(--font-display,'Instrument Serif',Georgia,serif);
@@ -374,7 +356,6 @@ button:disabled{cursor:not-allowed}
   overflow:hidden;
   padding:0;
 }
-#bookingMain:not(.hidden){animation:panelIn .34s cubic-bezier(.22,1,.36,1) both}
 
 .card{padding:clamp(18px,4vw,28px)}
 
@@ -741,9 +722,6 @@ input:focus,textarea:focus,select:focus{
   overflow:hidden;
   padding:0;background:none;border:0;box-shadow:none;border-radius:0;
 }
-.wizard-screen.anim-next{animation:stepInNext .28s cubic-bezier(.22,1,.36,1) both}
-.wizard-screen.anim-prev{animation:stepInPrev .28s cubic-bezier(.22,1,.36,1) both}
-
 .section-head{
   flex:none;
   display:flex;align-items:center;gap:10px;
@@ -787,7 +765,7 @@ input:focus,textarea:focus,select:focus{
   padding-bottom:2px;
 }
 #barbersContainer.option-list{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
   gap:8px;
 }
 #barbersContainer .option-item.is-any{
@@ -867,17 +845,11 @@ input:focus,textarea:focus,select:focus{
   color:var(--accent);
 }
 .option-item.selected .barber-avatar.any{background:var(--accent-soft)}
-#barbersContainer .option-item:not(.is-any){
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:8px;
-  padding:11px;
-}
-#barbersContainer .option-item:not(.is-any) .option-left{width:100%}
-#barbersContainer .option-item:not(.is-any) .option-check{
-  position:absolute;top:10px;right:10px;
-}
+#barbersContainer .option-item{min-height:68px;padding:12px;gap:8px}
+#barbersContainer .option-name{font-size:15px}
+#barbersContainer .option-meta{margin-top:4px;font-size:12px}
+#barbersContainer :is(.option-name,.option-meta > span){white-space:normal;overflow-wrap:anywhere}
+#barbersContainer .option-check{flex:none}
 
 /* ---------------------------------------------------------------
    Date & Time (Pinned Strip + Period Filter + Dense 4-5 Col Grid)
@@ -1273,7 +1245,6 @@ input:focus,textarea:focus,select:focus{
 }
 .construction-card .btn-primary{max-width:300px;margin:0 auto}
 
-
 /* ---------------------------------------------------------------
    PWA Install & Shop Info Bottom Sheet Modals
    --------------------------------------------------------------- */
@@ -1429,11 +1400,6 @@ input:focus,textarea:focus,select:focus{
    --------------------------------------------------------------- */
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes poleShift{to{background-position:34px 0}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes panelIn{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
-@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes stepInNext{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes stepInPrev{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes checkPop{0%{transform:scale(.55)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
 @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 7%, transparent)}}
 @keyframes sealIn{0%{opacity:0;transform:scale(.72) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
@@ -1441,11 +1407,6 @@ input:focus,textarea:focus,select:focus{
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
-
-#registerView:not(.hidden),#clientArea:not(.hidden){animation:viewIn .32s cubic-bezier(.22,1,.36,1) both}
-#tabBook:not(.hidden),#tabMine:not(.hidden),#tabSuccess:not(.hidden){animation:paneIn .28s cubic-bezier(.22,1,.36,1) both}
-@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
 
 /* ---------------------------------------------------------------
    Responsive Multi-Column Space Optimization
@@ -1471,9 +1432,7 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
   .side::-webkit-scrollbar{display:none}
   .top-actions{display:none}
   .hero{display:block;cursor:default}
-  .hero-logo-wrap{margin-bottom:20px}
-  .hero-logo{width:86px;height:86px;font-size:30px}
-  .hero-logo-wrap::after{inset:-6px}
+
   .hero-brand{font-size:clamp(42px,4.5vw,58px);line-height:.94;letter-spacing:-.02em;white-space:normal}
   .hero-tagline{font-size:13px;margin-top:6px;white-space:normal}
   .hero-welcome{
@@ -1509,7 +1468,7 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
   .tabs-indicator{top:8px;bottom:8px;left:20px;width:calc(50% - 22px)}
   .stage-body{padding:16px 20px 18px}
   .slots-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-  #barbersContainer.option-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+
   .toast{bottom:24px}
 }
 
@@ -1536,7 +1495,6 @@ body.app-ready .side{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
   }
   .loader-pole{animation:none}
 }
-
 
 .privacy-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;line-height:1.45;text-align:center;padding:6px 0;flex:none}
 .privacy-links a{font:inherit;font-size:12px;font-weight:600;color:var(--accent);padding:7px 3px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -1700,8 +1658,7 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
   .shop-tools .kamay-wordmark{text-shadow:0 1px 5px #000,0 1px 12px #000}
   .shop-tools{display:flex;margin-bottom:auto;padding-bottom:clamp(96px,21vh,300px)}
   .hero{flex:none}
-  .hero-logo-wrap{margin-bottom:16px}
-  .hero-logo{width:72px;height:72px}
+
   .hero-brand{font-size:clamp(47px,4.5vw,82px);overflow-wrap:anywhere}
   .hero-tagline,.hero-welcome{font-size:15px}
   .hero-meta{margin-top:18px}
@@ -1730,7 +1687,6 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
   body:not(.is-client) .shop-tools .kamay-wordmark{display:none}
   body:not(.is-client) .side .hero{order:2;flex:1 0 100%;min-width:0;gap:15px;margin-top:clamp(50px,17svh,190px)}
   body:not(.is-client) .side .hero-brand{font-size:clamp(30px,8vw,44px);white-space:normal;overflow-wrap:anywhere}
-  body:not(.is-client) .side .hero-logo{width:55px;height:55px;font-size:23px}
   body:not(.is-client) .side .hero-tagline{font-size:13px}
   .auth-shop-strip{padding:0;border:0;background:none;font-size:12px;color:var(--text-muted);margin-bottom:20px}
   .auth-shop-chip{max-width:100%}
@@ -1745,7 +1701,6 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
 }
 @media(max-width:899px) and (max-height:650px){
   body:not(.is-client) .side .hero{margin-top:16px}
-  body:not(.is-client) .side .hero-logo{width:40px;height:40px}
   body:not(.is-client) .side .hero-brand{font-size:25px}
   body:not(.is-client):not(.mode-directory) .side{padding:10px 18px}
 }
@@ -1760,7 +1715,7 @@ body:not(.mode-directory) .side .top-icon-btn{background:#110e0ad9;color:#fff}
 body.is-client:not(.mode-directory) .side{
   background:radial-gradient(ellipse at top left,#38281a,transparent 82%),#100d0a;
 }
-.is-client .hero-logo img{object-fit:contain;padding:9%}
+
 .is-client .side-inner{position:relative;isolation:isolate}
 /* La altura la determinan los servicios. Medir solo el fondo evita alterar el formulario. */
 .shop-cover{
@@ -1836,7 +1791,7 @@ body.is-client:not(.mode-directory) .side{
     .top-actions{position:absolute;top:12px;right:12px;flex-direction:column}
     .top-install-btn .btn-text{display:none}
     .hero{flex-direction:column;align-items:flex-start;gap:14px;max-width:65%}
-    .hero-logo{height:50px;width:50px;font-size:24px}
+
     .hero-info{flex:none;max-width:100%;text-shadow:0 1px 8px #0b0907}
     .hero-brand{font-size:clamp(30px,9vw,46px);white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
     .hero-tagline{font-size:13px;margin-top:4px}
@@ -1852,7 +1807,7 @@ body.is-client:not(.mode-directory) .side{
     .top-actions{top:50%;transform:translateY(-50%);right:8px}
     .hero{flex-direction:row;align-items:center;max-width:70%;gap:10px}
     .hero-info{flex:1}
-    .hero-logo{height:40px;width:40px;font-size:18px}
+
     .hero-brand{font-size:25px}
     .stage-body{padding:8px 14px}
     .section-head{margin:0 0 8px}
@@ -1872,6 +1827,80 @@ body.is-client:not(.mode-directory) .side{
   }
 }
 
+/* El logotipo conserva su silueta y su proporción original. */
+#shopInfoLogo{width:108px;height:108px;border:0;border-radius:0;box-shadow:none;background:none}
+#shopInfoLogo img,.hero-logo img,.loader-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:0}
+#heroLogo,#loaderLogo,#shopInfoLogo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#heroLogo{font-size:clamp(25px,4vw,44px);text-shadow:0 2px 10px #0006}
+@media(max-width:899px){
+  body:not(.is-client) .side .hero-info{text-shadow:0 2px 8px #0b0907}
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)) .hero.long-brand .hero-brand{font-size:clamp(21px,5.9vw,32px)}
+  .side #heroLogo{width:46px;height:46px;font-size:22px}
+  body:not(.is-client) .side #heroLogo{width:clamp(74px,23vw,106px);height:auto;aspect-ratio:1;font-size:34px}
+  body:not(.is-client) .side .hero{margin-top:clamp(32px,13svh,155px);gap:14px}
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)) .hero{gap:9px}
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)) #heroLogo{
+    width:clamp(72px,10svh,98px);height:auto;aspect-ratio:1;font-size:34px
+  }
+}
+@media(max-width:899px) and (max-height:690px){
+  body:not(.is-client) .side .hero{margin-top:12px}
+  body:not(.is-client) .side #heroLogo{width:62px}
+  .is-client .app-shell:has(#tabBook:not(.hidden) #stepService:not(.hidden)) #heroLogo{width:58px;font-size:28px}
+}
+@media(max-width:899px) and (max-height:470px){
+  body:not(.is-client) .side .hero{margin:0}
+  body:not(.is-client) .side #heroLogo,.is-client .side #heroLogo{width:44px;height:44px}
+}
+@media(min-width:900px){
+  .side #heroLogo{width:clamp(100px,9vw,142px);height:auto;aspect-ratio:1}
+  .side .hero-logo-wrap{margin-bottom:12px}
+  .side .shop-tools{padding-bottom:clamp(44px,13vh,188px)}
+  .is-client .side .shop-tools{padding-bottom:24px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes brandFocus{
+    from{opacity:0;transform:scale(.89) translateY(5px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes brandType{
+    from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 100%)}
+    to{opacity:1;transform:none;clip-path:inset(-12%)}
+  }
+  @keyframes reserveBlock{
+    from{opacity:0;transform:translate3d(var(--enter-x,0px),var(--enter-y,8px),0)}
+    to{opacity:1;transform:none}
+  }
+  .hero-logo img:not(.brand-loaded),.loader-logo img:not(.brand-loaded){opacity:0}
+  .loader-logo img.brand-loaded,.app-ready .hero-logo img.brand-loaded,
+  .app-ready .hero-logo:not(:has(img)),#shopInfoLogo img.brand-loaded{
+    animation:brandFocus .52s cubic-bezier(.16,1,.3,1) backwards
+  }
+  .loader-mark:has(img) + .loader-brand,.app-ready .hero-brand{
+    animation:brandType .5s cubic-bezier(.2,.8,.2,1) .075s backwards
+  }
+  .app-ready .hero-tagline,.app-ready .hero-welcome,.app-ready .hero-meta{
+    animation:reserveBlock .4s cubic-bezier(.22,1,.36,1) .16s backwards
+  }
+  /* Los grupos entran en orden. Cambiar una hora o una foto no reinicia la pantalla. */
+  .wizard-screen.anim-next{--enter-x:12px;--enter-y:0px}
+  .wizard-screen.anim-prev{--enter-x:-12px;--enter-y:0px}
+  .app-ready :is(.auth-inner > .auth-title,.auth-inner > .card-sub,.auth-form,
+     #clientArea > .client-pill,#clientArea > .tabs,.wizard-bar,.wizard-screen > .section-head,
+     .wizard-screen > .datetime-controls,.wizard-screen > .step-scroll,.wizard-screen > .wizard-actions,
+     #tabMine .mine-section,#tabSuccess > .step-scroll,#tabSuccess .success-actions){
+    animation:reserveBlock .36s cubic-bezier(.22,1,.36,1) var(--enter-delay,0s) backwards
+  }
+  .auth-inner > .auth-title,#clientArea > .client-pill{--enter-delay:.09s}
+  .auth-inner > .card-sub,#clientArea > .tabs{--enter-delay:.14s}
+  .auth-form{--enter-delay:.19s}
+  .wizard-bar{--enter-delay:.05s}
+  .wizard-screen > .section-head{--enter-delay:.025s}
+  .wizard-screen > .datetime-controls{--enter-delay:.075s}
+  .wizard-screen > .step-scroll,#tabMine .mine-section + .mine-section,#tabSuccess > .step-scroll{--enter-delay:.095s}
+  #stepDatetime > .step-scroll{--enter-delay:.13s}
+  .wizard-screen > .wizard-actions,#tabSuccess .success-actions{--enter-delay:.155s}
+}
 </style>
 <script defer src="fotos-servicio.js"></script>
 </head>
@@ -2091,7 +2120,7 @@ body.is-client:not(.mode-directory) .side{
           <ol>
             <li>Busca tu barbería por nombre o dirección y toca el local.</li>
             <li>Ingresa tu teléfono. Si es tu primera visita, añade tu nombre.</li>
-            <li>Elige el servicio, el barbero y un horario disponible.</li>
+            <li>Elige el servicio y un horario disponible.</li>
             <li>Revisa los datos de tu cita y confirma la reserva.</li>
           </ol>
           <button type="button" class="btn-primary" onclick="this.closest('dialog').close()">Entendido</button>
@@ -2106,7 +2135,7 @@ body.is-client:not(.mode-directory) .side{
           <div class="auth-inner">
             <div id="authShopStrip" class="auth-shop-strip hidden"></div>
             <h2 class="card-title auth-title">Reserva tu cita</h2>
-            <p class="card-sub">Ingresa tu número para elegir servicio, barbero y horario.</p>
+            <p class="card-sub">Ingresa tu número para elegir servicio y horario.</p>
             <form id="registerForm" class="auth-form" novalidate>
               <div class="field">
                 <label for="regPhone">Teléfono o WhatsApp</label>
@@ -2251,7 +2280,7 @@ body.is-client:not(.mode-directory) .side{
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
                   Atrás
                 </button>
-                <span id="wizardStepLabel" class="wizard-step-label" aria-live="polite">Paso 1 de 4</span>
+                <span id="wizardStepLabel" class="wizard-step-label" aria-live="polite">Paso 1</span>
               </div>
               <div class="wizard-progress"><div id="wizardProgressFill" class="wizard-progress-fill"></div></div>
 
@@ -2480,6 +2509,7 @@ function showPageLoader(){
   const el = $('#pageLoader');
   if(!el) return;
   clearTimeout(loaderHideTimer);
+  document.body.classList.remove('app-ready');
   loaderShownAt = Date.now();
   el.classList.remove('hidden');
 }
@@ -2942,7 +2972,8 @@ function renderShopLogoSlot(el, logoUrl, brandName){
     const img = document.createElement('img');
     img.alt = brandName;
     img.decoding = 'async';
-    img.onerror = () => { el.textContent = initials; };
+    img.onload = () => img.classList.add('brand-loaded');
+    img.onerror = () => { if(img.parentNode === el) el.textContent = initials; };
     img.src = logoUrl;
     el.innerHTML = '';
     el.appendChild(img);
@@ -2974,6 +3005,7 @@ function applyBranding(){
   const logoUrl = (shop?.logo_url || '').trim();
   document.body.classList.remove('mode-directory');
   $('#heroName').textContent = brandName;
+  $('#heroHeader').classList.toggle('long-brand', brandName.length > 20);
   $('#directoryBack').href = location.protocol==='file:' ? location.pathname : (onKamayPages ? '/kamay/' : '/');
   document.title = `${brandName} — Reservas`;
   const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
@@ -3181,6 +3213,9 @@ async function loadPublicCatalog(){
   window.KamayCovers?.reset();
   pubState.services = (svcRes.data || []).filter(s => s.active !== false);
   pubState.barbers = (barbRes.data || []).filter(b => b.active !== false);
+  pubState.barberServices = [];
+  pubState.barberSchedules = [];
+  pubState.barberTimeOff = [];
 
   if(pubState.barbers.length){
     const ids = pubState.barbers.map(b => b.id);
@@ -4182,9 +4217,24 @@ function enterClientArea(){
   handlePendingNotificationActions();
 }
 
+// El mismo equipo determina los pasos, los horarios y el resumen.
+function eligibleBarbers(serviceId = pubState.selectedServiceId){
+  const team = pubState.barbers;
+  if(!serviceId || !pubState.barberServices.length) return team;
+  const allowed = new Set(pubState.barberServices
+    .filter(link => String(link.service_id) === String(serviceId))
+    .map(link => String(link.barber_id)));
+  return allowed.size ? team.filter(b => allowed.has(String(b.id))) : team;
+}
+
+function canChooseBarber(team = eligibleBarbers()){
+  if(pubState.config.show_barbers === false || team.length < 2) return false;
+  if(pubState.selectedServiceId || !pubState.services.length) return true;
+  return pubState.services.some(service => eligibleBarbers(service.id).length > 1);
+}
+
 function getWizardSteps(){
-  const showBarbers = pubState.config.show_barbers !== false && pubState.barbers.length > 0;
-  return showBarbers
+  return canChooseBarber()
     ? ['service', 'barber', 'datetime', 'confirm']
     : ['service', 'datetime', 'confirm'];
 }
@@ -4234,6 +4284,7 @@ function renderWizardStep(direction = 'next'){
 }
 
 function nextStep(){
+  clearTimeout(pubState.stepTimer);
   const steps = getWizardSteps();
   const current = steps[pubState.wizardStep];
   if(current === 'service' && !pubState.selectedServiceId){
@@ -4322,6 +4373,7 @@ function renderBookingForm(){
 
 function selectService(id){
   clearTimeout(pubState.stepTimer);
+  if(String(pubState.selectedServiceId) !== String(id)) pubState.selectedBarberId = '';
   pubState.selectedServiceId = id;
   pubState.selectedTime = '';
   renderBookingForm();
@@ -4329,13 +4381,15 @@ function selectService(id){
 }
 
 function renderBarberOptions(){
-  let barbers = pubState.barbers;
-  if(pubState.selectedServiceId && pubState.barberServices.length){
-    const allowed = new Set(pubState.barberServices.filter(x => String(x.service_id) === String(pubState.selectedServiceId)).map(x => String(x.barber_id)));
-    if(allowed.size) barbers = barbers.filter(b => allowed.has(String(b.id)));
-  }
-  if(pubState.selectedBarberId && !barbers.some(b => String(b.id) === String(pubState.selectedBarberId))){
+  const barbers = eligibleBarbers();
+  if(barbers.length === 1){
+    pubState.selectedBarberId = String(barbers[0].id);
+  } else if(!barbers.some(b => String(b.id) === String(pubState.selectedBarberId))){
     pubState.selectedBarberId = '';
+  }
+  if(!canChooseBarber(barbers)){
+    $('#barbersContainer').replaceChildren();
+    return;
   }
   const anySelected = !pubState.selectedBarberId;
   $('#barbersContainer').innerHTML =
@@ -4452,12 +4506,7 @@ function toHhmm(mins){
 
 function getEligibleBarberCount(ignoreSelectedBarber = false){
   if(pubState.selectedBarberId && !ignoreSelectedBarber) return 1;
-  let barbers = pubState.barbers || [];
-  if(pubState.selectedServiceId && pubState.barberServices.length){
-    const allowed = new Set(pubState.barberServices.filter(x => String(x.service_id) === String(pubState.selectedServiceId)).map(x => String(x.barber_id)));
-    if(allowed.size) barbers = barbers.filter(b => allowed.has(String(b.id)));
-  }
-  return Math.max(barbers.length, 1);
+  return Math.max(eligibleBarbers().length, 1);
 }
 
 function doesApptMatchBarber(appt, barber){
@@ -4534,7 +4583,7 @@ function renderTimeSlots(){
     if(row){
       if(row.active === false){
         if(legend) legend.classList.add('hidden');
-        $('#slotsContainer').innerHTML = `<div class="empty-note" style="grid-column:1/-1">${icon('calendar')}<strong>No atiende este día</strong><span>Prueba con otra fecha o elige otro barbero.</span></div>`;
+        $('#slotsContainer').innerHTML = `<div class="empty-note" style="grid-column:1/-1">${icon('calendar')}<strong>No atiende este día</strong><span>Prueba con otra fecha.</span></div>`;
         return;
       }
       if(row.start_time) startMin = toMin(row.start_time.slice(0,5));
@@ -4692,7 +4741,7 @@ function ticketMarkup({ svc, barb, confirmed = false, stampText = '', note = '',
   const dom = dateObj ? String(dateObj.getDate()).padStart(2,'0') : '··';
   const mon = dateObj ? dateObj.toLocaleDateString('es', { month:'short' }).replace('.','') : '';
   const duration = Number(svc?.duration_minutes) || 30;
-  const showBarber = pubState.config.show_barbers !== false && pubState.barbers.length > 0;
+  const showBarber = canChooseBarber();
   const barberName = barb?.full_name || 'Cualquiera disponible';
   const total = `${currency ? currency + ' ' : '$'}${Number(svc?.price || 0).toFixed(0)}`;
   const stamp = stampText || (confirmed ? 'Confirmada' : 'Por confirmar');
@@ -4739,7 +4788,7 @@ function updateSideTicket(){
 
   const svc = pubState.services.find(s => String(s.id) === String(pubState.selectedServiceId));
   const barb = pubState.barbers.find(b => String(b.id) === String(pubState.selectedBarberId));
-  const showBarber = pubState.config.show_barbers !== false && pubState.barbers.length > 0;
+  const showBarber = canChooseBarber();
 
   const entries = [];
   if(svc) entries.push(['Servicio', svc.name]);
